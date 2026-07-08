@@ -1,0 +1,2492 @@
+{
+  "md5": "48b55d517ee193ab4fb627b87f73b525",
+  "sha2": "9062f21a385bbe098d1717b8bcbf968633032763",
+  "sha256": "825777e2344eb87a18743dc062ae829b8a0333042ee37cf205da81d7068c6738",
+  "contents": {
+    "classes": {
+      "dev/firstdark/rpc/enums/ErrorCode.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "dev/firstdark/rpc/enums/ErrorCode",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;II)V",
+            "sig": "(I)V"
+          },
+          {
+            "nme": "getId",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "SUCCESS",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PIPE_CLOSED",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "READ_CORRUPT",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "UNKNOWN",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "USER_LOGOUT",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 18,
+            "nme": "id",
+            "dsc": "I"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/firstdark/rpc/enums/ErrorCode;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/enums/ActivityType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "dev/firstdark/rpc/enums/ActivityType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "PLAYING",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "STREAMING",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LISTENING",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "WATCHING",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CUSTOM",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "COMPETING",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/firstdark/rpc/enums/ActivityType;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/connection/UnixConnection.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "dev/firstdark/rpc/connection/UnixConnection",
+        "super": "dev/firstdark/rpc/connection/BaseConnection",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ldev/firstdark/rpc/DiscordRpc;)V"
+          },
+          {
+            "nme": "isOpen",
+            "acc": 0,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "open",
+            "acc": 0,
+            "dsc": "()Z",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/NoDiscordClientException"
+            ]
+          },
+          {
+            "nme": "tryOpenConnection",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "close",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "write",
+            "acc": 0,
+            "dsc": "([B)Z"
+          },
+          {
+            "nme": "read",
+            "acc": 0,
+            "dsc": "([BI)Z"
+          },
+          {
+            "nme": "register",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "registerSteamGame",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getTempPath",
+            "acc": 2,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getAdditionalPaths",
+            "acc": 2,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "mkdir",
+            "acc": 0,
+            "dsc": "(Ljava/lang/String;)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "unixBackend",
+            "dsc": "Ldev/firstdark/rpc/connection/unix/IUnixBackend;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/exceptions/UnsupportedOsType.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/exceptions/UnsupportedOsType",
+        "super": "java/lang/Exception",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/enums/OSType;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "serialVersionUID",
+            "dsc": "J",
+            "val": 1
+          }
+        ]
+      },
+      "dev/firstdark/rpc/DiscordRpc.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/DiscordRpc",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "init",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ldev/firstdark/rpc/handlers/DiscordEventHandler;Z)V",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/UnsupportedOsType",
+              "dev/firstdark/rpc/exceptions/PipeAccessDenied"
+            ]
+          },
+          {
+            "nme": "init",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ldev/firstdark/rpc/handlers/DiscordEventHandler;ZLjava/lang/String;)V",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/UnsupportedOsType",
+              "dev/firstdark/rpc/exceptions/PipeAccessDenied"
+            ]
+          },
+          {
+            "nme": "shutdown",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "updatePresence",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/models/DiscordRichPresence;)V"
+          },
+          {
+            "nme": "respond",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/models/User;Ldev/firstdark/rpc/enums/DiscordReply;)V"
+          },
+          {
+            "nme": "runCallbacks",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "registerSteamGame",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "register",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "registerForEvent",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "updateReconnectTime",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "discordRpcIo",
+            "acc": 2,
+            "dsc": "()V",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/NoDiscordClientException",
+              "dev/firstdark/rpc/exceptions/PipeAccessDenied"
+            ]
+          },
+          {
+            "nme": "signalIoActivity",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "updateConnection",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/NoDiscordClientException",
+              "dev/firstdark/rpc/exceptions/PipeAccessDenied"
+            ]
+          },
+          {
+            "nme": "getProcessId",
+            "acc": 2,
+            "dsc": "()J"
+          },
+          {
+            "nme": "printDebug",
+            "acc": 129,
+            "dsc": "(Ljava/lang/String;[Ljava/lang/Object;)V"
+          },
+          {
+            "nme": "setLogger",
+            "acc": 1,
+            "dsc": "(Lorg/slf4j/Logger;)V"
+          },
+          {
+            "nme": "getLogger",
+            "acc": 1,
+            "dsc": "()Lorg/slf4j/Logger;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "isDebugMode",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setDebugMode",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "lambda$init$2",
+            "acc": 4098,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$init$1",
+            "acc": 4098,
+            "dsc": "(Ldev/firstdark/rpc/enums/ErrorCode;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "lambda$init$0",
+            "acc": 4098,
+            "dsc": "(Ldev/firstdark/rpc/models/User;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "logger",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 2,
+            "nme": "isDebugMode",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "disableIoThread",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "pid",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "nonce",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "eventHandler",
+            "dsc": "Ldev/firstdark/rpc/handlers/DiscordEventHandler;"
+          },
+          {
+            "acc": 2,
+            "nme": "rpcConnection",
+            "dsc": "Ldev/firstdark/rpc/connection/RPCConnection;"
+          },
+          {
+            "acc": 18,
+            "nme": "reconnectTimeMs",
+            "dsc": "Ldev/firstdark/rpc/utils/Backoff;"
+          },
+          {
+            "acc": 2,
+            "nme": "nextConnect",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "joinGameSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "spectateGameSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "lastErrorCode",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 2,
+            "nme": "lastErrorMessage",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "lastDisconnectErrorCode",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 2,
+            "nme": "lastDisconnectErrorMessage",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "wasJustConnected",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "connectedUser",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicReference;",
+            "sig": "Ljava/util/concurrent/atomic/AtomicReference<Ldev/firstdark/rpc/models/User;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "wasJustDisconnected",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "gotErrorMessage",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "wasJoinGame",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "wasSpectateGame",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "isFirstConnect",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "sendQueue",
+            "dsc": "Ljava/util/Queue;",
+            "sig": "Ljava/util/Queue<[B>;"
+          },
+          {
+            "acc": 18,
+            "nme": "presenceQueue",
+            "dsc": "Ljava/util/Queue;",
+            "sig": "Ljava/util/Queue<[B>;"
+          },
+          {
+            "acc": 18,
+            "nme": "joinAskQueue",
+            "dsc": "Ljava/util/Queue;",
+            "sig": "Ljava/util/Queue<Ldev/firstdark/rpc/models/DiscordJoinRequest;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "keepRunning",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "waitForIoMutex",
+            "dsc": "Ljava/util/concurrent/locks/Lock;"
+          },
+          {
+            "acc": 18,
+            "nme": "waitForIOActivity",
+            "dsc": "Ljava/util/concurrent/locks/Condition;"
+          },
+          {
+            "acc": 2,
+            "nme": "ioThread",
+            "dsc": "Ljava/lang/Thread;"
+          },
+          {
+            "acc": 2,
+            "nme": "reconnectAttempts",
+            "dsc": "I"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/enums/DiscordReply.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "dev/firstdark/rpc/enums/DiscordReply",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/firstdark/rpc/enums/DiscordReply;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/enums/DiscordReply;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/firstdark/rpc/enums/DiscordReply;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "NO",
+            "dsc": "Ldev/firstdark/rpc/enums/DiscordReply;"
+          },
+          {
+            "acc": 16409,
+            "nme": "YES",
+            "dsc": "Ldev/firstdark/rpc/enums/DiscordReply;"
+          },
+          {
+            "acc": 16409,
+            "nme": "IGNORE",
+            "dsc": "Ldev/firstdark/rpc/enums/DiscordReply;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/firstdark/rpc/enums/DiscordReply;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/connection/RPCConnection$1.class": {
+        "ver": 60,
+        "acc": 4128,
+        "nme": "dev/firstdark/rpc/connection/RPCConnection$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$dev$firstdark$rpc$enums$OpCode",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/models/DiscordRichPresence$RPCButton.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/models/DiscordRichPresence$RPCButton",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "isValid",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "toJson",
+            "acc": 1,
+            "dsc": "()Lcom/google/gson/JsonObject;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;"
+          },
+          {
+            "nme": "getLabel",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getUrl",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "label",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "url",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/utils/Backoff.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/utils/Backoff",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(JJ)V"
+          },
+          {
+            "nme": "getDelay",
+            "acc": 1,
+            "dsc": "(II)J"
+          },
+          {
+            "nme": "formatDuration",
+            "acc": 9,
+            "dsc": "(J)Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "minAmount",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "maxAmount",
+            "dsc": "J"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/enums/PartyPrivacy.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "dev/firstdark/rpc/enums/PartyPrivacy",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "PRIVATE",
+            "dsc": "Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PUBLIC",
+            "dsc": "Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/connection/BaseConnection.class": {
+        "ver": 60,
+        "acc": 1057,
+        "nme": "dev/firstdark/rpc/connection/BaseConnection",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "createConnection",
+            "acc": 8,
+            "dsc": "(Ldev/firstdark/rpc/DiscordRpc;)Ldev/firstdark/rpc/connection/BaseConnection;",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/UnsupportedOsType"
+            ]
+          },
+          {
+            "nme": "destroyConnection",
+            "acc": 8,
+            "dsc": "(Ldev/firstdark/rpc/connection/BaseConnection;)V"
+          },
+          {
+            "nme": "isOpen",
+            "acc": 1024,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "open",
+            "acc": 1024,
+            "dsc": "()Z",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/NoDiscordClientException",
+              "dev/firstdark/rpc/exceptions/PipeAccessDenied"
+            ]
+          },
+          {
+            "nme": "close",
+            "acc": 1024,
+            "dsc": "()V"
+          },
+          {
+            "nme": "write",
+            "acc": 1024,
+            "dsc": "([B)Z"
+          },
+          {
+            "nme": "read",
+            "acc": 1024,
+            "dsc": "([BI)Z"
+          },
+          {
+            "nme": "register",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "registerSteamGame",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getRpc",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/DiscordRpc;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Ldev/firstdark/rpc/DiscordRpc;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "rpc",
+            "dsc": "Ldev/firstdark/rpc/DiscordRpc;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/enums/RPCState.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "dev/firstdark/rpc/enums/RPCState",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "DISCONNECTED",
+            "dsc": "Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SENT_HANDSHAKE",
+            "dsc": "Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "acc": 16409,
+            "nme": "AWAITING_RESPONSE",
+            "dsc": "Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CONNECTED",
+            "dsc": "Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/firstdark/rpc/enums/RPCState;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/connection/unix/IUnixBackend.class": {
+        "ver": 60,
+        "acc": 1537,
+        "nme": "dev/firstdark/rpc/connection/unix/IUnixBackend",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "openPipe",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "closePipe",
+            "acc": 1025,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1025,
+            "dsc": "([B)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "getAvailable",
+            "acc": 1025,
+            "dsc": "()I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1025,
+            "dsc": "([B)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "isConnected",
+            "acc": 1025,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": []
+      },
+      "dev/firstdark/rpc/connection/WinRegistry.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "dev/firstdark/rpc/connection/WinRegistry",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "createKey",
+            "acc": 8,
+            "dsc": "(Ljava/lang/String;)V",
+            "exs": [
+              "java/lang/IllegalArgumentException",
+              "java/lang/IllegalAccessException",
+              "java/lang/reflect/InvocationTargetException"
+            ]
+          },
+          {
+            "nme": "writeStringValue",
+            "acc": 8,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+            "exs": [
+              "java/lang/IllegalArgumentException",
+              "java/lang/IllegalAccessException",
+              "java/lang/reflect/InvocationTargetException"
+            ]
+          },
+          {
+            "nme": "readString",
+            "acc": 8,
+            "dsc": "()Ljava/lang/String;",
+            "exs": [
+              "java/lang/IllegalArgumentException",
+              "java/lang/IllegalAccessException",
+              "java/lang/reflect/InvocationTargetException"
+            ]
+          },
+          {
+            "nme": "createKey",
+            "acc": 10,
+            "dsc": "(Ljava/util/prefs/Preferences;ILjava/lang/String;)[I",
+            "exs": [
+              "java/lang/IllegalArgumentException",
+              "java/lang/IllegalAccessException",
+              "java/lang/reflect/InvocationTargetException"
+            ]
+          },
+          {
+            "nme": "writeStringValue",
+            "acc": 10,
+            "dsc": "(Ljava/util/prefs/Preferences;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+            "exs": [
+              "java/lang/IllegalArgumentException",
+              "java/lang/IllegalAccessException",
+              "java/lang/reflect/InvocationTargetException"
+            ]
+          },
+          {
+            "nme": "toCstr",
+            "acc": 10,
+            "dsc": "(Ljava/lang/String;)[B"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 24,
+            "nme": "HKEY_CURRENT_USER",
+            "dsc": "I",
+            "val": -2147483647
+          },
+          {
+            "acc": 26,
+            "nme": "REG_SUCCESS",
+            "dsc": "I",
+            "val": 0
+          },
+          {
+            "acc": 26,
+            "nme": "KEY_ALL_ACCESS",
+            "dsc": "I",
+            "val": 983103
+          },
+          {
+            "acc": 26,
+            "nme": "KEY_READ",
+            "dsc": "I",
+            "val": 131097
+          },
+          {
+            "acc": 24,
+            "nme": "userRoot",
+            "dsc": "Ljava/util/prefs/Preferences;"
+          },
+          {
+            "acc": 26,
+            "nme": "userClass",
+            "dsc": "Ljava/lang/Class;",
+            "sig": "Ljava/lang/Class<+Ljava/util/prefs/Preferences;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "regOpenKey",
+            "dsc": "Ljava/lang/reflect/Method;"
+          },
+          {
+            "acc": 26,
+            "nme": "regCloseKey",
+            "dsc": "Ljava/lang/reflect/Method;"
+          },
+          {
+            "acc": 26,
+            "nme": "regQueryValueEx",
+            "dsc": "Ljava/lang/reflect/Method;"
+          },
+          {
+            "acc": 26,
+            "nme": "regCreateKeyEx",
+            "dsc": "Ljava/lang/reflect/Method;"
+          },
+          {
+            "acc": 26,
+            "nme": "regSetValueEx",
+            "dsc": "Ljava/lang/reflect/Method;"
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/models/MessageFrame.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/models/MessageFrame",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/enums/OpCode;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "parseHeader",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "readInt",
+            "acc": 2,
+            "dsc": "(Ljava/io/InputStream;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "parseMessage",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "()Ljava/nio/ByteBuffer;"
+          },
+          {
+            "nme": "getHeaderBuffer",
+            "acc": 1,
+            "dsc": "()[B"
+          },
+          {
+            "nme": "getMessageBuffer",
+            "acc": 1,
+            "dsc": "()[B"
+          },
+          {
+            "nme": "getOpCode",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "nme": "getLength",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getMessage",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setOpCode",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/enums/OpCode;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 0,
+            "nme": "headerBuffer",
+            "dsc": "[B"
+          },
+          {
+            "acc": 0,
+            "nme": "messageBuffer",
+            "dsc": "[B"
+          },
+          {
+            "acc": 2,
+            "nme": "opCode",
+            "dsc": "Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "acc": 2,
+            "nme": "length",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "message",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/connection/WindowsConnection.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "dev/firstdark/rpc/connection/WindowsConnection",
+        "super": "dev/firstdark/rpc/connection/BaseConnection",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ldev/firstdark/rpc/DiscordRpc;)V"
+          },
+          {
+            "nme": "isOpen",
+            "acc": 0,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "open",
+            "acc": 0,
+            "dsc": "()Z",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/NoDiscordClientException",
+              "dev/firstdark/rpc/exceptions/PipeAccessDenied"
+            ]
+          },
+          {
+            "nme": "close",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "write",
+            "acc": 0,
+            "dsc": "([B)Z"
+          },
+          {
+            "nme": "read",
+            "acc": 0,
+            "dsc": "([BI)Z"
+          },
+          {
+            "nme": "register",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "registerSteamGame",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "pipe",
+            "dsc": "Ljava/io/RandomAccessFile;"
+          },
+          {
+            "acc": 2,
+            "nme": "opened",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/handlers/DiscordEventHandler.class": {
+        "ver": 60,
+        "acc": 1537,
+        "nme": "dev/firstdark/rpc/handlers/DiscordEventHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "ready",
+            "acc": 1025,
+            "dsc": "(Ldev/firstdark/rpc/models/User;)V"
+          },
+          {
+            "nme": "disconnected",
+            "acc": 1025,
+            "dsc": "(Ldev/firstdark/rpc/enums/ErrorCode;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "errored",
+            "acc": 1025,
+            "dsc": "(Ldev/firstdark/rpc/enums/ErrorCode;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "joinGame",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "spectateGame",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "joinRequest",
+            "acc": 1025,
+            "dsc": "(Ldev/firstdark/rpc/models/DiscordJoinRequest;)V"
+          }
+        ],
+        "flds": []
+      },
+      "dev/firstdark/rpc/connection/MacOsConnection.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "dev/firstdark/rpc/connection/MacOsConnection",
+        "super": "dev/firstdark/rpc/connection/UnixConnection",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ldev/firstdark/rpc/DiscordRpc;)V"
+          },
+          {
+            "nme": "register",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "registerSteamGame",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "registerCommand",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          }
+        ],
+        "flds": []
+      },
+      "dev/firstdark/rpc/connection/unix/NIOUnixBackend.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/connection/unix/NIOUnixBackend",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "openPipe",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "closePipe",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "([B)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "getAvailable",
+            "acc": 1,
+            "dsc": "()I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "([B)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "isConnected",
+            "acc": 1,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "channel",
+            "dsc": "Ljava/nio/channels/SocketChannel;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "state",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "details",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "startTimestamp",
+            "acc": 1,
+            "dsc": "(J)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "endTimestamp",
+            "acc": 1,
+            "dsc": "(J)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "largeImageKey",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "largeImageText",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "smallImageKey",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "smallImageText",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "partyId",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "partySize",
+            "acc": 1,
+            "dsc": "(I)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "partyMax",
+            "acc": 1,
+            "dsc": "(I)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "matchSecret",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "joinSecret",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "spectateSecret",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "instance",
+            "acc": 1,
+            "dsc": "(Z)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "privacy",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/enums/PartyPrivacy;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "activityType",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/enums/ActivityType;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "button",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "buttons",
+            "acc": 1,
+            "dsc": "(Ljava/util/Collection;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;",
+            "sig": "(Ljava/util/Collection<+Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;>;)Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "clearButtons",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "build",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/models/DiscordRichPresence;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "details",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "startTimestamp",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "endTimestamp",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "largeImageKey",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "largeImageText",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "smallImageKey",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "smallImageText",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "partyId",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "partySize",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "partyMax",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "matchSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "joinSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "spectateSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "instance",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "privacy$set",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "privacy$value",
+            "dsc": "Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "acc": 2,
+            "nme": "activityType$set",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "activityType$value",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 2,
+            "nme": "buttons",
+            "dsc": "Ljava/util/ArrayList;",
+            "sig": "Ljava/util/ArrayList<Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;>;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/models/User.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/models/User",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getUserId",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getUsername",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getDiscriminator",
+            "acc": 131073,
+            "dsc": "()Ljava/lang/String;",
+            "vanns": [
+              {
+                "dsc": "Ljava/lang/Deprecated;"
+              }
+            ]
+          },
+          {
+            "nme": "getGlobalName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getAvatar",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "userId",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "username",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 131074,
+            "nme": "discriminator",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "globalName",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "avatar",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/enums/OSType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "dev/firstdark/rpc/enums/OSType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "isWindows",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isLinux",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isMac",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isUnknown",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "WINDOWS",
+            "dsc": "Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LINUX",
+            "dsc": "Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "MAC",
+            "dsc": "Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "UNKNOWN",
+            "dsc": "Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/firstdark/rpc/enums/OSType;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/enums/OpCode.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "dev/firstdark/rpc/enums/OpCode",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;II)V",
+            "sig": "(I)V"
+          },
+          {
+            "nme": "getId",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "HANDSHAKE",
+            "dsc": "Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "FRAME",
+            "dsc": "Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CLOSE",
+            "dsc": "Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PING",
+            "dsc": "Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PONG",
+            "dsc": "Ldev/firstdark/rpc/enums/OpCode;"
+          },
+          {
+            "acc": 18,
+            "nme": "id",
+            "dsc": "I"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/firstdark/rpc/enums/OpCode;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/handlers/RPCEventHandler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/handlers/RPCEventHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "ready",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/models/User;)V"
+          },
+          {
+            "nme": "disconnected",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/enums/ErrorCode;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "errored",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/enums/ErrorCode;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "joinGame",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "spectateGame",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "joinRequest",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/models/DiscordJoinRequest;)V"
+          }
+        ],
+        "flds": []
+      },
+      "dev/firstdark/rpc/connection/unix/JUnixBackend.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/connection/unix/JUnixBackend",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "openPipe",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "closePipe",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "([B)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "getAvailable",
+            "acc": 1,
+            "dsc": "()I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "([B)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "isConnected",
+            "acc": 1,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "socket",
+            "dsc": "Lorg/newsclub/net/unix/AFUNIXSocket;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/models/DiscordRichPresence.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/models/DiscordRichPresence",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "addButton",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "clearButtons",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toJson",
+            "acc": 1,
+            "dsc": "(JJ)Lcom/google/gson/JsonObject;"
+          },
+          {
+            "nme": "isNotNullOrEmpty",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "$default$privacy",
+            "acc": 10,
+            "dsc": "()Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "nme": "$default$activityType",
+            "acc": 10,
+            "dsc": "()Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "nme": "builder",
+            "acc": 9,
+            "dsc": "()Ldev/firstdark/rpc/models/DiscordRichPresence$DiscordRichPresenceBuilder;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLdev/firstdark/rpc/enums/PartyPrivacy;Ldev/firstdark/rpc/enums/ActivityType;Ljava/util/List;)V",
+            "sig": "(Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLdev/firstdark/rpc/enums/PartyPrivacy;Ldev/firstdark/rpc/enums/ActivityType;Ljava/util/List<Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;>;)V"
+          },
+          {
+            "nme": "getState",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getDetails",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getStartTimestamp",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getEndTimestamp",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getLargeImageKey",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLargeImageText",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getSmallImageKey",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getSmallImageText",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getPartyId",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getPartySize",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getPartyMax",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getMatchSecret",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getJoinSecret",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getSpectateSecret",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "isInstance",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getPrivacy",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "nme": "getActivityType",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "nme": "getButtons",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;>;"
+          },
+          {
+            "nme": "lambda$toJson$0",
+            "acc": 4106,
+            "dsc": "(Lcom/google/gson/JsonArray;Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "details",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "startTimestamp",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "endTimestamp",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "largeImageKey",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "largeImageText",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "smallImageKey",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "smallImageText",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "partyId",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "partySize",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "partyMax",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "matchSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "joinSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "spectateSecret",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "instance",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "privacy",
+            "dsc": "Ldev/firstdark/rpc/enums/PartyPrivacy;"
+          },
+          {
+            "acc": 2,
+            "nme": "activityType",
+            "dsc": "Ldev/firstdark/rpc/enums/ActivityType;"
+          },
+          {
+            "acc": 2,
+            "nme": "buttons",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ldev/firstdark/rpc/models/DiscordRichPresence$RPCButton;>;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/exceptions/NoDiscordClientException.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/exceptions/NoDiscordClientException",
+        "super": "java/lang/Exception",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "serialVersionUID",
+            "dsc": "J",
+            "val": 1
+          }
+        ]
+      },
+      "dev/firstdark/rpc/exceptions/PipeAccessDenied.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/exceptions/PipeAccessDenied",
+        "super": "java/lang/RuntimeException",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          }
+        ],
+        "flds": []
+      },
+      "dev/firstdark/rpc/handlers/Callbacks$Disconnected.class": {
+        "ver": 60,
+        "acc": 1537,
+        "nme": "dev/firstdark/rpc/handlers/Callbacks$Disconnected",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "accept",
+            "acc": 1025,
+            "dsc": "(Ldev/firstdark/rpc/enums/ErrorCode;Ljava/lang/String;)V"
+          }
+        ],
+        "flds": []
+      },
+      "dev/firstdark/rpc/handlers/Callbacks$Connected.class": {
+        "ver": 60,
+        "acc": 1537,
+        "nme": "dev/firstdark/rpc/handlers/Callbacks$Connected",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "accept",
+            "acc": 1025,
+            "dsc": "(Ldev/firstdark/rpc/models/User;)V"
+          }
+        ],
+        "flds": []
+      },
+      "dev/firstdark/rpc/handlers/Callbacks.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/handlers/Callbacks",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/models/DiscordJoinRequest.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/models/DiscordJoinRequest",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/models/User;)V"
+          },
+          {
+            "nme": "getUser",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/models/User;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "user",
+            "dsc": "Ldev/firstdark/rpc/models/User;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/utils/OSDetector.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/utils/OSDetector",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "detectOs",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/enums/OSType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "INSTANCE",
+            "dsc": "Ldev/firstdark/rpc/utils/OSDetector;"
+          }
+        ]
+      },
+      "dev/firstdark/rpc/connection/RPCConnection.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "dev/firstdark/rpc/connection/RPCConnection",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Ldev/firstdark/rpc/DiscordRpc;)V",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/UnsupportedOsType"
+            ]
+          },
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;Ldev/firstdark/rpc/DiscordRpc;)Ldev/firstdark/rpc/connection/RPCConnection;",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/UnsupportedOsType"
+            ]
+          },
+          {
+            "nme": "destroy",
+            "acc": 9,
+            "dsc": "(Ldev/firstdark/rpc/connection/RPCConnection;)V"
+          },
+          {
+            "nme": "isOpen",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "writeHandshake",
+            "acc": 2,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "open",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "dev/firstdark/rpc/exceptions/NoDiscordClientException",
+              "dev/firstdark/rpc/exceptions/PipeAccessDenied"
+            ]
+          },
+          {
+            "nme": "close",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "([B)Z"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "(Lcom/google/gson/JsonObject;)Z"
+          },
+          {
+            "nme": "getBaseConnection",
+            "acc": 1,
+            "dsc": "()Ldev/firstdark/rpc/connection/BaseConnection;"
+          },
+          {
+            "nme": "setConnectedCallback",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/handlers/Callbacks$Connected;)V"
+          },
+          {
+            "nme": "setDisconnectedCallback",
+            "acc": 1,
+            "dsc": "(Ldev/firstdark/rpc/handlers/Callbacks$Disconnected;)V"
+          },
+          {
+            "nme": "lambda$read$1",
+            "acc": 4106,
+            "dsc": "(Lcom/google/gson/JsonObject;Ljava/util/Map$Entry;)V"
+          },
+          {
+            "nme": "lambda$read$0",
+            "acc": 4106,
+            "dsc": "(Lcom/google/gson/JsonObject;Ljava/util/Map$Entry;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "GSON",
+            "dsc": "Lcom/google/gson/Gson;"
+          },
+          {
+            "acc": 18,
+            "nme": "baseConnection",
+            "dsc": "Ldev/firstdark/rpc/connection/BaseConnection;"
+          },
+          {
+            "acc": 2,
+            "nme": "connectedCallback",
+            "dsc": "Ldev/firstdark/rpc/handlers/Callbacks$Connected;"
+          },
+          {
+            "acc": 2,
+            "nme": "disconnectedCallback",
+            "dsc": "Ldev/firstdark/rpc/handlers/Callbacks$Disconnected;"
+          },
+          {
+            "acc": 18,
+            "nme": "appId",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "lastErrorCode",
+            "dsc": "Ldev/firstdark/rpc/enums/ErrorCode;"
+          },
+          {
+            "acc": 2,
+            "nme": "lastErrorMessage",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Ldev/firstdark/rpc/enums/RPCState;"
+          },
+          {
+            "acc": 18,
+            "nme": "writeLock",
+            "dsc": "Ljava/util/concurrent/locks/Lock;"
+          },
+          {
+            "acc": 18,
+            "nme": "rpcClient",
+            "dsc": "Ldev/firstdark/rpc/DiscordRpc;"
+          }
+        ]
+      }
+    }
+  }
+}

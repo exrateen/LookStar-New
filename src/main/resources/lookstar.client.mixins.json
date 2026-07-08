@@ -1,0 +1,56 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.lookstar.client.mixin.client",
+  "plugin": "dev.lookstar.client.mixin.LookStarMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "AbstractContainerScreenMixin",
+    "AbstractSoundInstanceAccessor",
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "CameraMixin",
+    "ChatScreenMixin",
+    "ClientLevelDataMixin",
+    "ClientPacketListenerMixin",
+    "CommandSuggestionsMixin",
+    "DebugRendererMixin",
+    "DebugScreenOverlayMixin",
+    "EditBoxMixin",
+    "EntityRendererMixin",
+    "EquipmentLayerRendererMixin",
+    "GameRendererMixin",
+    "GuiGraphicsMixin",
+    "GuiMixin",
+    "ItemEntityRendererMixin",
+    "ItemInHandRendererMixin",
+    "KeyboardHandlerMixin",
+    "LevelRendererMixin",
+    "LightTextureMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftMixin",
+    "MixinClientPacketListener",
+    "MouseHandlerMixin",
+    "MultiPlayerGameModeMixin",
+    "OptionInstanceUnitDoubleMixin",
+    "OptionsMixin",
+    "OverlayTextureMixin",
+    "PlayerMixin",
+    "PlayerTabOverlayMixin",
+    "ShaderManagerCompilationCacheMixin",
+    "ShaderManagerMixin",
+    "SoundEngineMixin",
+    "TitleScreenMixin",
+    "WindowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "ObjectiveMixin"
+  ]
+}

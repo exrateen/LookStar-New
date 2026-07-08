@@ -1,0 +1,57 @@
+{
+  "armor_breaking": {
+    "category": "player",
+    "subtitle": "subtitles.lookstar.armor_breaking",
+    "sounds": [
+      "lookstar:hud_sounds/armor_breaking"
+    ]
+  },
+  "hit_sounds/bell": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/bell" ]
+  },
+  "hit_sounds/bonk": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/bonk" ]
+  },
+  "hit_sounds/bubble": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/bubble" ]
+  },
+  "hit_sounds/pop": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/pop" ]
+  },
+  "hit_sounds/uwu": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/uwu" ]
+  },
+  "hit_sounds/hit1": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/hit1" ]
+  },
+  "hit_sounds/hit2": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/hit2" ]
+  },
+  "hit_sounds/hit3": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/hit3" ]
+  },
+  "hit_sounds/moan1": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/moan1" ]
+  },
+  "hit_sounds/moan2": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/moan2" ]
+  },
+  "hit_sounds/moan3": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/moan3" ]
+  },
+  "hit_sounds/moan4": {
+    "category": "player",
+    "sounds": [ "lookstar:hit_sounds/moan4" ]
+  }
+}

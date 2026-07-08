@@ -1,0 +1,1764 @@
+{
+  "md5": "a7a7e1c5c349a58f660a153af1e43a05",
+  "sha2": "e5150a15ba39c3712510020ad164d424b6878551",
+  "sha256": "024667dd98536e29bdc7f959cbf89b66074d2ffb1cc2e184a74eaf8dce63f0b7",
+  "contents": {
+    "classes": {
+      "jnr/enxio/channels/NativeFileSelectorProvider$SingletonHolder.class": {
+        "ver": 52,
+        "acc": 48,
+        "nme": "jnr/enxio/channels/NativeFileSelectorProvider$SingletonHolder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 8,
+            "nme": "INSTANCE",
+            "dsc": "Ljnr/enxio/channels/NativeFileSelectorProvider;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/Native$LibC.class": {
+        "ver": 52,
+        "acc": 1537,
+        "nme": "jnr/enxio/channels/Native$LibC",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "close",
+            "acc": 1025,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "read",
+            "acc": 1025,
+            "dsc": "(ILjava/nio/ByteBuffer;J)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1025,
+            "dsc": "(I[BJ)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1025,
+            "dsc": "(ILjava/nio/ByteBuffer;J)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1025,
+            "dsc": "(I[BJ)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "fcntl",
+            "acc": 1025,
+            "dsc": "(III)I"
+          },
+          {
+            "nme": "poll",
+            "acc": 1025,
+            "dsc": "(Ljava/nio/ByteBuffer;II)I"
+          },
+          {
+            "nme": "poll",
+            "acc": 1025,
+            "dsc": "(Ljnr/ffi/Pointer;II)I"
+          },
+          {
+            "nme": "kqueue",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "kevent",
+            "acc": 1025,
+            "dsc": "(ILjava/nio/ByteBuffer;ILjava/nio/ByteBuffer;ILjnr/enxio/channels/Native$Timespec;)I"
+          },
+          {
+            "nme": "kevent",
+            "acc": 1025,
+            "dsc": "(ILjnr/ffi/Pointer;ILjnr/ffi/Pointer;ILjnr/enxio/channels/Native$Timespec;)I"
+          },
+          {
+            "nme": "pipe",
+            "acc": 1025,
+            "dsc": "([I)I"
+          },
+          {
+            "nme": "shutdown",
+            "acc": 1025,
+            "dsc": "(II)I"
+          },
+          {
+            "nme": "strerror",
+            "acc": 1025,
+            "dsc": "(I)Ljava/lang/String;",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/annotations/IgnoreError;"
+              }
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "F_GETFL",
+            "dsc": "I"
+          },
+          {
+            "acc": 25,
+            "nme": "F_SETFL",
+            "dsc": "I"
+          },
+          {
+            "acc": 25,
+            "nme": "O_NONBLOCK",
+            "dsc": "I"
+          }
+        ]
+      },
+      "jnr/enxio/channels/NativeDeviceChannel$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "jnr/enxio/channels/NativeDeviceChannel$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$jnr$constants$platform$Errno",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "jnr/enxio/channels/KQSelector$EventLayout.class": {
+        "ver": 52,
+        "acc": 1056,
+        "nme": "jnr/enxio/channels/KQSelector$EventLayout",
+        "super": "jnr/ffi/StructLayout",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljnr/ffi/Runtime;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(Ljnr/ffi/Runtime;Ljnr/enxio/channels/KQSelector$1;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "ident",
+            "dsc": "Ljnr/ffi/StructLayout$uintptr_t;"
+          },
+          {
+            "acc": 17,
+            "nme": "filter",
+            "dsc": "Ljnr/ffi/StructLayout$int16_t;"
+          },
+          {
+            "acc": 17,
+            "nme": "flags",
+            "dsc": "Ljnr/ffi/StructLayout$u_int16_t;"
+          },
+          {
+            "acc": 17,
+            "nme": "fflags",
+            "dsc": "Ljnr/ffi/StructLayout$u_int32_t;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/KQSelector.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "jnr/enxio/channels/KQSelector",
+        "super": "java/nio/channels/spi/AbstractSelector",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljnr/enxio/channels/NativeSelectorProvider;)V"
+          },
+          {
+            "nme": "implCloseSelector",
+            "acc": 4,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "register",
+            "acc": 4,
+            "dsc": "(Ljava/nio/channels/spi/AbstractSelectableChannel;ILjava/lang/Object;)Ljava/nio/channels/SelectionKey;"
+          },
+          {
+            "nme": "keys",
+            "acc": 1,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Ljava/nio/channels/SelectionKey;>;"
+          },
+          {
+            "nme": "selectedKeys",
+            "acc": 1,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Ljava/nio/channels/SelectionKey;>;"
+          },
+          {
+            "nme": "selectNow",
+            "acc": 1,
+            "dsc": "()I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "select",
+            "acc": 1,
+            "dsc": "(J)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "select",
+            "acc": 1,
+            "dsc": "()I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "poll",
+            "acc": 2,
+            "dsc": "(J)I"
+          },
+          {
+            "nme": "handleCancelledKeys",
+            "acc": 2,
+            "dsc": "()I"
+          },
+          {
+            "nme": "handleChangedKey",
+            "acc": 2,
+            "dsc": "(Ljnr/enxio/channels/KQSelector$Descriptor;)V"
+          },
+          {
+            "nme": "wakeupReceived",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "wakeup",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/Selector;"
+          },
+          {
+            "nme": "interestOps",
+            "acc": 0,
+            "dsc": "(Ljnr/enxio/channels/KQSelectionKey;I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "DEBUG",
+            "dsc": "Z",
+            "val": 0
+          },
+          {
+            "acc": 26,
+            "nme": "MAX_EVENTS",
+            "dsc": "I",
+            "val": 100
+          },
+          {
+            "acc": 26,
+            "nme": "EVFILT_READ",
+            "dsc": "I",
+            "val": -1
+          },
+          {
+            "acc": 26,
+            "nme": "EVFILT_WRITE",
+            "dsc": "I",
+            "val": -2
+          },
+          {
+            "acc": 26,
+            "nme": "EV_ADD",
+            "dsc": "I",
+            "val": 1
+          },
+          {
+            "acc": 26,
+            "nme": "EV_DELETE",
+            "dsc": "I",
+            "val": 2
+          },
+          {
+            "acc": 26,
+            "nme": "EV_ENABLE",
+            "dsc": "I",
+            "val": 4
+          },
+          {
+            "acc": 26,
+            "nme": "EV_DISABLE",
+            "dsc": "I",
+            "val": 8
+          },
+          {
+            "acc": 26,
+            "nme": "EV_CLEAR",
+            "dsc": "I",
+            "val": 32
+          },
+          {
+            "acc": 2,
+            "nme": "kqfd",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "runtime",
+            "dsc": "Ljnr/ffi/Runtime;"
+          },
+          {
+            "acc": 18,
+            "nme": "changebuf",
+            "dsc": "Ljnr/ffi/Pointer;"
+          },
+          {
+            "acc": 18,
+            "nme": "eventbuf",
+            "dsc": "Ljnr/ffi/Pointer;"
+          },
+          {
+            "acc": 18,
+            "nme": "io",
+            "dsc": "Ljnr/enxio/channels/KQSelector$EventIO;"
+          },
+          {
+            "acc": 18,
+            "nme": "pipefd",
+            "dsc": "[I"
+          },
+          {
+            "acc": 18,
+            "nme": "regLock",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 18,
+            "nme": "descriptors",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/Integer;Ljnr/enxio/channels/KQSelector$Descriptor;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "selected",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Ljava/nio/channels/SelectionKey;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "ZERO_TIMESPEC",
+            "dsc": "Ljnr/enxio/channels/Native$Timespec;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/KQSelector$LegacyEventLayout.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "jnr/enxio/channels/KQSelector$LegacyEventLayout",
+        "super": "jnr/enxio/channels/KQSelector$EventLayout",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljnr/ffi/Runtime;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(Ljnr/ffi/Runtime;Ljnr/enxio/channels/KQSelector$1;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "data",
+            "dsc": "Ljnr/ffi/StructLayout$intptr_t;"
+          },
+          {
+            "acc": 17,
+            "nme": "udata",
+            "dsc": "Ljnr/ffi/StructLayout$Pointer;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/Native$SingletonHolder.class": {
+        "ver": 52,
+        "acc": 48,
+        "nme": "jnr/enxio/channels/Native$SingletonHolder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 24,
+            "nme": "libc",
+            "dsc": "Ljnr/enxio/channels/Native$LibC;"
+          },
+          {
+            "acc": 24,
+            "nme": "runtime",
+            "dsc": "Ljnr/ffi/Runtime;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/KQSelector$EventIO.class": {
+        "ver": 52,
+        "acc": 48,
+        "nme": "jnr/enxio/channels/KQSelector$EventIO",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getInstance",
+            "acc": 9,
+            "dsc": "()Ljnr/enxio/channels/KQSelector$EventIO;"
+          },
+          {
+            "nme": "put",
+            "acc": 17,
+            "dsc": "(Ljnr/ffi/Pointer;IIII)V"
+          },
+          {
+            "nme": "size",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getFD",
+            "acc": 0,
+            "dsc": "(Ljnr/ffi/Pointer;I)I"
+          },
+          {
+            "nme": "putFilter",
+            "acc": 17,
+            "dsc": "(Ljnr/ffi/Pointer;II)V"
+          },
+          {
+            "nme": "getFilter",
+            "acc": 17,
+            "dsc": "(Ljnr/ffi/Pointer;I)I"
+          },
+          {
+            "nme": "putFlags",
+            "acc": 17,
+            "dsc": "(Ljnr/ffi/Pointer;II)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "INSTANCE",
+            "dsc": "Ljnr/enxio/channels/KQSelector$EventIO;"
+          },
+          {
+            "acc": 18,
+            "nme": "layout",
+            "dsc": "Ljnr/enxio/channels/KQSelector$EventLayout;"
+          },
+          {
+            "acc": 18,
+            "nme": "uintptr_t",
+            "dsc": "Ljnr/ffi/Type;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/Native$Timespec.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "jnr/enxio/channels/Native$Timespec",
+        "super": "jnr/ffi/Struct",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljnr/ffi/Runtime;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(JJ)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "tv_sec",
+            "dsc": "Ljnr/ffi/Struct$SignedLong;"
+          },
+          {
+            "acc": 17,
+            "nme": "tv_nsec",
+            "dsc": "Ljnr/ffi/Struct$SignedLong;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/NativeSocketChannel.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "jnr/enxio/channels/NativeSocketChannel",
+        "super": "java/nio/channels/spi/AbstractSelectableChannel",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(II)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/nio/channels/spi/SelectorProvider;II)V"
+          },
+          {
+            "nme": "implCloseSelectableChannel",
+            "acc": 4,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "implConfigureBlocking",
+            "acc": 4,
+            "dsc": "(Z)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "validOps",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getFD",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "shutdownInput",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "shutdownOutput",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "fd",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "validOps",
+            "dsc": "I"
+          },
+          {
+            "acc": 26,
+            "nme": "SHUT_RD",
+            "dsc": "I"
+          },
+          {
+            "acc": 26,
+            "nme": "SHUT_WR",
+            "dsc": "I"
+          }
+        ]
+      },
+      "jnr/enxio/channels/Native.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "jnr/enxio/channels/Native",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "libc",
+            "acc": 8,
+            "dsc": "()Ljnr/enxio/channels/Native$LibC;"
+          },
+          {
+            "nme": "getRuntime",
+            "acc": 8,
+            "dsc": "()Ljnr/ffi/Runtime;"
+          },
+          {
+            "nme": "close",
+            "acc": 9,
+            "dsc": "(I)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 9,
+            "dsc": "(ILjava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 9,
+            "dsc": "(ILjava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "setBlocking",
+            "acc": 9,
+            "dsc": "(IZ)V"
+          },
+          {
+            "nme": "shutdown",
+            "acc": 9,
+            "dsc": "(II)I"
+          },
+          {
+            "nme": "getLastErrorString",
+            "acc": 9,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLastError",
+            "acc": 9,
+            "dsc": "()Ljnr/constants/platform/Errno;"
+          }
+        ],
+        "flds": []
+      },
+      "jnr/enxio/channels/NativeException.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "jnr/enxio/channels/NativeException",
+        "super": "java/io/IOException",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljnr/constants/platform/Errno;)V"
+          },
+          {
+            "nme": "getErrno",
+            "acc": 1,
+            "dsc": "()Ljnr/constants/platform/Errno;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "errno",
+            "dsc": "Ljnr/constants/platform/Errno;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/KQSelector$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "jnr/enxio/channels/KQSelector$1",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "jnr/enxio/channels/NativeSocketChannel$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "jnr/enxio/channels/NativeSocketChannel$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$jnr$constants$platform$Errno",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "jnr/enxio/channels/NativeSelectorProvider.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "jnr/enxio/channels/NativeSelectorProvider",
+        "super": "java/nio/channels/spi/SelectorProvider",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getInstance",
+            "acc": 25,
+            "dsc": "()Ljava/nio/channels/spi/SelectorProvider;"
+          },
+          {
+            "nme": "openDatagramChannel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/DatagramChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openDatagramChannel",
+            "acc": 1,
+            "dsc": "(Ljava/net/ProtocolFamily;)Ljava/nio/channels/DatagramChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openPipe",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/Pipe;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openSelector",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/spi/AbstractSelector;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openServerSocketChannel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/ServerSocketChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openSocketChannel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/SocketChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "jnr/enxio/channels/KQSelectionKey.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "jnr/enxio/channels/KQSelectionKey",
+        "super": "java/nio/channels/spi/AbstractSelectionKey",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljnr/enxio/channels/KQSelector;Ljnr/enxio/channels/NativeSelectableChannel;I)V"
+          },
+          {
+            "nme": "getFD",
+            "acc": 0,
+            "dsc": "()I"
+          },
+          {
+            "nme": "channel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/SelectableChannel;"
+          },
+          {
+            "nme": "selector",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/Selector;"
+          },
+          {
+            "nme": "interestOps",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "interestOps",
+            "acc": 1,
+            "dsc": "(I)Ljava/nio/channels/SelectionKey;"
+          },
+          {
+            "nme": "readyOps",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "readyOps",
+            "acc": 0,
+            "dsc": "(I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "selector",
+            "dsc": "Ljnr/enxio/channels/KQSelector;"
+          },
+          {
+            "acc": 18,
+            "nme": "channel",
+            "dsc": "Ljnr/enxio/channels/NativeSelectableChannel;"
+          },
+          {
+            "acc": 2,
+            "nme": "interestOps",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "readyOps",
+            "dsc": "I"
+          }
+        ]
+      },
+      "jnr/enxio/channels/WinLibCAdapter.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "jnr/enxio/channels/WinLibCAdapter",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljnr/enxio/channels/WinLibCAdapter$LibMSVCRT;)V"
+          },
+          {
+            "nme": "close",
+            "acc": 1,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "(ILjava/nio/ByteBuffer;J)I"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "(I[BJ)I"
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "(ILjava/nio/ByteBuffer;J)I"
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "(I[BJ)I"
+          },
+          {
+            "nme": "pipe",
+            "acc": 1,
+            "dsc": "([I)I"
+          },
+          {
+            "nme": "strerror",
+            "acc": 1,
+            "dsc": "(I)Ljava/lang/String;"
+          },
+          {
+            "nme": "getRuntime",
+            "acc": 1,
+            "dsc": "()Ljnr/ffi/Runtime;"
+          },
+          {
+            "nme": "fcntl",
+            "acc": 1,
+            "dsc": "(III)I"
+          },
+          {
+            "nme": "poll",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;II)I"
+          },
+          {
+            "nme": "poll",
+            "acc": 1,
+            "dsc": "(Ljnr/ffi/Pointer;II)I"
+          },
+          {
+            "nme": "kqueue",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "kevent",
+            "acc": 1,
+            "dsc": "(ILjava/nio/ByteBuffer;ILjava/nio/ByteBuffer;ILjnr/enxio/channels/Native$Timespec;)I"
+          },
+          {
+            "nme": "kevent",
+            "acc": 1,
+            "dsc": "(ILjnr/ffi/Pointer;ILjnr/ffi/Pointer;ILjnr/enxio/channels/Native$Timespec;)I"
+          },
+          {
+            "nme": "shutdown",
+            "acc": 1,
+            "dsc": "(II)I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "win",
+            "dsc": "Ljnr/enxio/channels/WinLibCAdapter$LibMSVCRT;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/NativeFileSelectorProvider.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "jnr/enxio/channels/NativeFileSelectorProvider",
+        "super": "java/nio/channels/spi/SelectorProvider",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getInstance",
+            "acc": 25,
+            "dsc": "()Ljava/nio/channels/spi/SelectorProvider;"
+          },
+          {
+            "nme": "openDatagramChannel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/DatagramChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openDatagramChannel",
+            "acc": 1,
+            "dsc": "(Ljava/net/ProtocolFamily;)Ljava/nio/channels/DatagramChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openPipe",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/Pipe;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openSelector",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/spi/AbstractSelector;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openServerSocketChannel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/ServerSocketChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "openSocketChannel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/SocketChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "jnr/enxio/channels/NativeServerSocketChannel.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "jnr/enxio/channels/NativeServerSocketChannel",
+        "super": "java/nio/channels/spi/AbstractSelectableChannel",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/nio/channels/spi/SelectorProvider;II)V"
+          },
+          {
+            "nme": "implCloseSelectableChannel",
+            "acc": 4,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "implConfigureBlocking",
+            "acc": 4,
+            "dsc": "(Z)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "validOps",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getFD",
+            "acc": 17,
+            "dsc": "()I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "fd",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "validOps",
+            "dsc": "I"
+          }
+        ]
+      },
+      "jnr/enxio/channels/KQSelector$Descriptor.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "jnr/enxio/channels/KQSelector$Descriptor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "access$000",
+            "acc": 4104,
+            "dsc": "(Ljnr/enxio/channels/KQSelector$Descriptor;)Ljava/util/Set;"
+          },
+          {
+            "nme": "access$100",
+            "acc": 4104,
+            "dsc": "(Ljnr/enxio/channels/KQSelector$Descriptor;)Z"
+          },
+          {
+            "nme": "access$102",
+            "acc": 4104,
+            "dsc": "(Ljnr/enxio/channels/KQSelector$Descriptor;Z)Z"
+          },
+          {
+            "nme": "access$200",
+            "acc": 4104,
+            "dsc": "(Ljnr/enxio/channels/KQSelector$Descriptor;)Z"
+          },
+          {
+            "nme": "access$202",
+            "acc": 4104,
+            "dsc": "(Ljnr/enxio/channels/KQSelector$Descriptor;Z)Z"
+          },
+          {
+            "nme": "access$300",
+            "acc": 4104,
+            "dsc": "(Ljnr/enxio/channels/KQSelector$Descriptor;)I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "fd",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "keys",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Ljnr/enxio/channels/KQSelectionKey;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "write",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "read",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "jnr/enxio/channels/WinLibCAdapter$LibMSVCRT.class": {
+        "ver": 52,
+        "acc": 1537,
+        "nme": "jnr/enxio/channels/WinLibCAdapter$LibMSVCRT",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "_close",
+            "acc": 1025,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "_read",
+            "acc": 1025,
+            "dsc": "(ILjava/nio/ByteBuffer;J)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "_read",
+            "acc": 1025,
+            "dsc": "(I[BJ)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "_write",
+            "acc": 1025,
+            "dsc": "(ILjava/nio/ByteBuffer;J)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "_write",
+            "acc": 1025,
+            "dsc": "(I[BJ)I",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/types/ssize_t;"
+              }
+            ]
+          },
+          {
+            "nme": "_pipe",
+            "acc": 1025,
+            "dsc": "([I)I"
+          },
+          {
+            "nme": "_strerror",
+            "acc": 1025,
+            "dsc": "(I)Ljava/lang/String;",
+            "vanns": [
+              {
+                "dsc": "Ljnr/ffi/annotations/IgnoreError;"
+              }
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "jnr/enxio/channels/PollSelectionKey.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "jnr/enxio/channels/PollSelectionKey",
+        "super": "java/nio/channels/spi/AbstractSelectionKey",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljnr/enxio/channels/PollSelector;Ljnr/enxio/channels/NativeSelectableChannel;)V"
+          },
+          {
+            "nme": "setIndex",
+            "acc": 0,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "getIndex",
+            "acc": 0,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getFD",
+            "acc": 0,
+            "dsc": "()I"
+          },
+          {
+            "nme": "channel",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/SelectableChannel;"
+          },
+          {
+            "nme": "selector",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/Selector;"
+          },
+          {
+            "nme": "interestOps",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "interestOps",
+            "acc": 1,
+            "dsc": "(I)Ljava/nio/channels/SelectionKey;"
+          },
+          {
+            "nme": "readyOps",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "readyOps",
+            "acc": 0,
+            "dsc": "(I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "selector",
+            "dsc": "Ljnr/enxio/channels/PollSelector;"
+          },
+          {
+            "acc": 18,
+            "nme": "channel",
+            "dsc": "Ljnr/enxio/channels/NativeSelectableChannel;"
+          },
+          {
+            "acc": 2,
+            "nme": "interestOps",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "readyOps",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "index",
+            "dsc": "I"
+          }
+        ]
+      },
+      "jnr/enxio/channels/NativeSelectableChannel.class": {
+        "ver": 52,
+        "acc": 1537,
+        "nme": "jnr/enxio/channels/NativeSelectableChannel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getFD",
+            "acc": 1025,
+            "dsc": "()I"
+          }
+        ],
+        "flds": []
+      },
+      "jnr/enxio/channels/PollSelector.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "jnr/enxio/channels/PollSelector",
+        "super": "java/nio/channels/spi/AbstractSelector",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/nio/channels/spi/SelectorProvider;)V"
+          },
+          {
+            "nme": "putPollFD",
+            "acc": 2,
+            "dsc": "(II)V"
+          },
+          {
+            "nme": "putPollEvents",
+            "acc": 2,
+            "dsc": "(II)V"
+          },
+          {
+            "nme": "getPollFD",
+            "acc": 2,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "getPollEvents",
+            "acc": 2,
+            "dsc": "(I)S"
+          },
+          {
+            "nme": "getPollRevents",
+            "acc": 2,
+            "dsc": "(I)S"
+          },
+          {
+            "nme": "putPollRevents",
+            "acc": 2,
+            "dsc": "(II)V"
+          },
+          {
+            "nme": "implCloseSelector",
+            "acc": 4,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "register",
+            "acc": 4,
+            "dsc": "(Ljava/nio/channels/spi/AbstractSelectableChannel;ILjava/lang/Object;)Ljava/nio/channels/SelectionKey;"
+          },
+          {
+            "nme": "keys",
+            "acc": 1,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Ljava/nio/channels/SelectionKey;>;"
+          },
+          {
+            "nme": "selectedKeys",
+            "acc": 1,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Ljava/nio/channels/SelectionKey;>;"
+          },
+          {
+            "nme": "interestOps",
+            "acc": 0,
+            "dsc": "(Ljnr/enxio/channels/PollSelectionKey;I)V"
+          },
+          {
+            "nme": "add",
+            "acc": 2,
+            "dsc": "(Ljnr/enxio/channels/PollSelectionKey;)V"
+          },
+          {
+            "nme": "remove",
+            "acc": 2,
+            "dsc": "(Ljnr/enxio/channels/PollSelectionKey;)V"
+          },
+          {
+            "nme": "selectNow",
+            "acc": 1,
+            "dsc": "()I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "select",
+            "acc": 1,
+            "dsc": "(J)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "select",
+            "acc": 1,
+            "dsc": "()I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "poll",
+            "acc": 2,
+            "dsc": "(J)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "wakeupReceived",
+            "acc": 2,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "wakeup",
+            "acc": 1,
+            "dsc": "()Ljava/nio/channels/Selector;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "POLLFD_SIZE",
+            "dsc": "I",
+            "val": 8
+          },
+          {
+            "acc": 26,
+            "nme": "FD_OFFSET",
+            "dsc": "I",
+            "val": 0
+          },
+          {
+            "acc": 26,
+            "nme": "EVENTS_OFFSET",
+            "dsc": "I",
+            "val": 4
+          },
+          {
+            "acc": 26,
+            "nme": "REVENTS_OFFSET",
+            "dsc": "I",
+            "val": 6
+          },
+          {
+            "acc": 24,
+            "nme": "POLLIN",
+            "dsc": "I",
+            "val": 1
+          },
+          {
+            "acc": 24,
+            "nme": "POLLOUT",
+            "dsc": "I",
+            "val": 4
+          },
+          {
+            "acc": 24,
+            "nme": "POLLERR",
+            "dsc": "I",
+            "val": 8
+          },
+          {
+            "acc": 24,
+            "nme": "POLLHUP",
+            "dsc": "I",
+            "val": 16
+          },
+          {
+            "acc": 2,
+            "nme": "keyArray",
+            "dsc": "[Ljnr/enxio/channels/PollSelectionKey;"
+          },
+          {
+            "acc": 2,
+            "nme": "pollData",
+            "dsc": "Ljava/nio/ByteBuffer;"
+          },
+          {
+            "acc": 2,
+            "nme": "nfds",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "pipefd",
+            "dsc": "[I"
+          },
+          {
+            "acc": 18,
+            "nme": "regLock",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 18,
+            "nme": "keys",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/nio/channels/SelectionKey;Ljava/lang/Boolean;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "selected",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Ljava/nio/channels/SelectionKey;>;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/KQSelector$FreeBSD12EventLayout.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "jnr/enxio/channels/KQSelector$FreeBSD12EventLayout",
+        "super": "jnr/enxio/channels/KQSelector$EventLayout",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljnr/ffi/Runtime;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(Ljnr/ffi/Runtime;Ljnr/enxio/channels/KQSelector$1;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "data",
+            "dsc": "Ljnr/ffi/StructLayout$int64_t;"
+          },
+          {
+            "acc": 17,
+            "nme": "udata",
+            "dsc": "Ljnr/ffi/StructLayout$Pointer;"
+          },
+          {
+            "acc": 17,
+            "nme": "ext",
+            "dsc": "[Ljnr/ffi/StructLayout$u_int64_t;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/NativeSelectorProvider$SingletonHolder.class": {
+        "ver": 52,
+        "acc": 48,
+        "nme": "jnr/enxio/channels/NativeSelectorProvider$SingletonHolder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 8,
+            "nme": "INSTANCE",
+            "dsc": "Ljnr/enxio/channels/NativeSelectorProvider;"
+          }
+        ]
+      },
+      "jnr/enxio/channels/NativeDeviceChannel.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "jnr/enxio/channels/NativeDeviceChannel",
+        "super": "java/nio/channels/spi/AbstractSelectableChannel",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(IZ)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/nio/channels/spi/SelectorProvider;IIZ)V"
+          },
+          {
+            "nme": "selectorProvider",
+            "acc": 10,
+            "dsc": "(Z)Ljava/nio/channels/spi/SelectorProvider;"
+          },
+          {
+            "nme": "implCloseSelectableChannel",
+            "acc": 4,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "implConfigureBlocking",
+            "acc": 4,
+            "dsc": "(Z)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "validOps",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getFD",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "fd",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "validOps",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "isFile",
+            "dsc": "Z"
+          }
+        ]
+      }
+    }
+  }
+}

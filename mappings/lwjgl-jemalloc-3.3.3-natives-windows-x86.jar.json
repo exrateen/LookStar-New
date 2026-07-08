@@ -1,0 +1,16 @@
+{
+  "md5": "3272b6db8bd3e604a1a5c9a9f7c59470",
+  "sha2": "f6063b6e0f23be483c5c88d84ce51b39dc69126c",
+  "sha256": "d9b4e06e2a84205583fb05440d2238385a91cb01a060ddb1d376223ae225f14a",
+  "contents": {
+    "classes": {
+      "META-INF/versions/9/module-info.class": {
+        "ver": 53,
+        "acc": 32768,
+        "nme": "module-info",
+        "mthds": [],
+        "flds": []
+      }
+    }
+  }
+}

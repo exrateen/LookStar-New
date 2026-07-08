@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.lookstar.client.mixin.common",
+  "plugin": "dev.lookstar.client.mixin.LookStarMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BiomeMixin",
+    "ClientboundResourcePackPushPacketMixin",
+    "ConnectionMixin",
+    "EntityMixin",
+    "EnvironmentAttributeSystemMixin",
+    "ItemMixin",
+    "LevelMixin",
+    "LiteralContentsMixin",
+    "LivingEntityMixin",
+    "PackMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

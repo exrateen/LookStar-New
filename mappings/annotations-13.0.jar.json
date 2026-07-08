@@ -1,0 +1,973 @@
+{
+  "md5": "f4fb462172517b46b6cd90003508515a",
+  "sha2": "919f0dfe192fb4e063e7dacadee7f8bb9a2672a9",
+  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+  "contents": {
+    "classes": {
+      "org/intellij/lang/annotations/JdkConstants$CalendarMonth.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$CalendarMonth",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/jetbrains/annotations/Nullable.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/jetbrains/annotations/Nullable",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$ListSelectionMode.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$ListSelectionMode",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/JdkConstants$TitledBorderJustification.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$TitledBorderJustification",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/Pattern.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/Pattern",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/intellij/lang/annotations/Language;",
+                "vals": [
+                  "value",
+                  "RegExp"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "ANNOTATION_TYPE"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$FlowLayoutAlignment.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$FlowLayoutAlignment",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/PrintFormat.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/PrintFormat",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/intellij/lang/annotations/Pattern;",
+            "vals": [
+              "value",
+              "(?:[^%]|%%|(?:%(?:\\d+\\$)?(?:[-#+ 0,(<]*)?(?:\\d+)?(?:\\.\\d+)?(?:[tT])?(?:[a-zA-Z%])))*"
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$TreeSelectionMode.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$TreeSelectionMode",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/PrintFormatPattern.class": {
+        "ver": 49,
+        "acc": 32,
+        "nme": "org/intellij/lang/annotations/PrintFormatPattern",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "ARG_INDEX",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:\\d+\\$)?"
+          },
+          {
+            "acc": 26,
+            "nme": "FLAGS",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:[-#+ 0,(<]*)?"
+          },
+          {
+            "acc": 26,
+            "nme": "WIDTH",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:\\d+)?"
+          },
+          {
+            "acc": 26,
+            "nme": "PRECISION",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:\\.\\d+)?"
+          },
+          {
+            "acc": 26,
+            "nme": "CONVERSION",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:[tT])?(?:[a-zA-Z%])"
+          },
+          {
+            "acc": 26,
+            "nme": "TEXT",
+            "dsc": "Ljava/lang/String;",
+            "val": "[^%]|%%"
+          },
+          {
+            "acc": 24,
+            "nme": "PRINT_FORMAT",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:[^%]|%%|(?:%(?:\\d+\\$)?(?:[-#+ 0,(<]*)?(?:\\d+)?(?:\\.\\d+)?(?:[tT])?(?:[a-zA-Z%])))*"
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$FontStyle.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$FontStyle",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/JdkConstants$HorizontalAlignment.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$HorizontalAlignment",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/jetbrains/annotations/NonNls.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/jetbrains/annotations/NonNls",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "TYPE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PACKAGE"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$AdjustableOrientation.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$AdjustableOrientation",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/JdkConstants$TitledBorderTitlePosition.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$TitledBorderTitlePosition",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/RegExp.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/RegExp",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "prefix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "suffix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "ANNOTATION_TYPE"
+                ]
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/intellij/lang/annotations/Language;",
+            "vals": [
+              "value",
+              "RegExp"
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/Subst.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/Subst",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/Flow.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/Flow",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "source",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "sourceIsContainer",
+            "acc": 1025,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "target",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "targetIsContainer",
+            "acc": 1025,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "DEFAULT_SOURCE",
+            "dsc": "Ljava/lang/String;",
+            "val": "The method argument (if parameter was annotated) or this container (if instance method was annotated)"
+          },
+          {
+            "acc": 25,
+            "nme": "THIS_SOURCE",
+            "dsc": "Ljava/lang/String;",
+            "val": "this"
+          },
+          {
+            "acc": 25,
+            "nme": "DEFAULT_TARGET",
+            "dsc": "Ljava/lang/String;",
+            "val": "This container (if the parameter was annotated) or the return value (if instance method was annotated)"
+          },
+          {
+            "acc": 25,
+            "nme": "RETURN_METHOD_TARGET",
+            "dsc": "Ljava/lang/String;",
+            "val": "The return value of this method"
+          },
+          {
+            "acc": 25,
+            "nme": "THIS_TARGET",
+            "dsc": "Ljava/lang/String;",
+            "val": "this"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$TabPlacement.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$TabPlacement",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/Language.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/Language",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NonNls;"
+              }
+            ]
+          },
+          {
+            "nme": "prefix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NonNls;"
+              }
+            ]
+          },
+          {
+            "nme": "suffix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NonNls;"
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "ANNOTATION_TYPE"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/jetbrains/annotations/PropertyKey.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/jetbrains/annotations/PropertyKey",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "resourceBundle",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$InputEventMask.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$InputEventMask",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/JdkConstants$BoxLayoutAxis.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$BoxLayoutAxis",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/JdkConstants$TabLayoutPolicy.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$TabLayoutPolicy",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/JdkConstants$PatternFlags.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$PatternFlags",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/Identifier.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/Identifier",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/intellij/lang/annotations/Pattern;",
+            "vals": [
+              "value",
+              "\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*"
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/MagicConstant.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/MagicConstant",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "intValues",
+            "acc": 1025,
+            "dsc": "()[J"
+          },
+          {
+            "nme": "stringValues",
+            "acc": 1025,
+            "dsc": "()[Ljava/lang/String;"
+          },
+          {
+            "nme": "flags",
+            "acc": 1025,
+            "dsc": "()[J"
+          },
+          {
+            "nme": "valuesFromClass",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/Class;"
+          },
+          {
+            "nme": "flagsFromClass",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/Class;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "SOURCE"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "ANNOTATION_TYPE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/jetbrains/annotations/TestOnly.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/jetbrains/annotations/TestOnly",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "SOURCE"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "CONSTRUCTOR"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/jetbrains/annotations/Contract.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/jetbrains/annotations/Contract",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "pure",
+            "acc": 1025,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/jetbrains/annotations/Nls.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/jetbrains/annotations/Nls",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "TYPE"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PACKAGE"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/jetbrains/annotations/NotNull.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/jetbrains/annotations/NotNull",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "CLASS"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "FIELD"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "PARAMETER"
+                ],
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "LOCAL_VARIABLE"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "org/intellij/lang/annotations/JdkConstants$CursorType.class": {
+        "ver": 49,
+        "acc": 9729,
+        "nme": "org/intellij/lang/annotations/JdkConstants$CursorType",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/intellij/lang/annotations/JdkConstants.class": {
+        "ver": 49,
+        "acc": 33,
+        "nme": "org/intellij/lang/annotations/JdkConstants",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      }
+    }
+  }
+}

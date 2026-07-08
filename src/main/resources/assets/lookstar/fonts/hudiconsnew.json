@@ -1,0 +1,266 @@
+{
+  "atlas": {
+    "type": "mtsdf",
+    "distanceRange": 10,
+    "distanceRangeMiddle": 0,
+    "size": 42,
+    "width": 192,
+    "height": 192,
+    "yOrigin": "bottom"
+  },
+  "metrics": {
+    "emSize": 1,
+    "lineHeight": 1,
+    "ascender": 0.9375,
+    "descender": -0.0625,
+    "underlineY": 0,
+    "underlineThickness": 0
+  },
+  "glyphs": [
+    {
+      "unicode": 32,
+      "advance": 0.5
+    },
+    {
+      "unicode": 97,
+      "advance": 1,
+      "planeBounds": {
+        "left": 0.078450520833333343,
+        "bottom": -0.10714285714285714,
+        "right": 0.91178385416666663,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 149.5,
+        "bottom": 145.5,
+        "right": 184.5,
+        "top": 191.5
+      }
+    },
+    {
+      "unicode": 100,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.035714285714285712,
+        "bottom": -0.10714285714285714,
+        "right": 1.0357142857142856,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 46.5,
+        "bottom": 91.5,
+        "right": 91.5,
+        "top": 137.5
+      }
+    },
+    {
+      "unicode": 101,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.035714285714285712,
+        "bottom": -0.10714285714285714,
+        "right": 1.0357142857142856,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 92.5,
+        "bottom": 91.5,
+        "right": 137.5,
+        "top": 137.5
+      }
+    },
+    {
+      "unicode": 102,
+      "advance": 1,
+      "planeBounds": {
+        "left": 6.9388939039072284e-18,
+        "bottom": -0.10714285714285714,
+        "right": 1,
+        "top": 1.0357142857142856
+      },
+      "atlasBounds": {
+        "left": 106.5,
+        "bottom": 143.5,
+        "right": 148.5,
+        "top": 191.5
+      }
+    },
+    {
+      "unicode": 103,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.035714285714285712,
+        "bottom": -0.10714285714285714,
+        "right": 1.0357142857142856,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 46.5,
+        "bottom": 44.5,
+        "right": 91.5,
+        "top": 90.5
+      }
+    },
+    {
+      "unicode": 104,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.11904761904761903,
+        "bottom": -0.20238095238095238,
+        "right": 1.1190476190476191,
+        "top": 1.0595238095238095
+      },
+      "atlasBounds": {
+        "left": 0.5,
+        "bottom": 138.5,
+        "right": 52.5,
+        "top": 191.5
+      }
+    },
+    {
+      "unicode": 105,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.083333333333333329,
+        "bottom": -0.059523809523809521,
+        "right": 1.0833333333333335,
+        "top": 0.94047619047619047
+      },
+      "atlasBounds": {
+        "left": 0.5,
+        "bottom": 1.5,
+        "right": 49.5,
+        "top": 43.5
+      }
+    },
+    {
+      "unicode": 111,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.035714285714285712,
+        "bottom": -0.10714285714285714,
+        "right": 1.0357142857142856,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 0.5,
+        "bottom": 44.5,
+        "right": 45.5,
+        "top": 90.5
+      }
+    },
+    {
+      "unicode": 113,
+      "advance": 1,
+      "planeBounds": {
+        "left": 0.047619047619047623,
+        "bottom": -0.035714285714285712,
+        "right": 0.95238095238095233,
+        "top": 0.89285714285714279
+      },
+      "atlasBounds": {
+        "left": 98.5,
+        "bottom": 4.5,
+        "right": 136.5,
+        "top": 43.5
+      }
+    },
+    {
+      "unicode": 114,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.11904761904761903,
+        "bottom": -0.20238095238095238,
+        "right": 1.1190476190476191,
+        "top": 1.0595238095238095
+      },
+      "atlasBounds": {
+        "left": 53.5,
+        "bottom": 138.5,
+        "right": 105.5,
+        "top": 191.5
+      }
+    },
+    {
+      "unicode": 115,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.059523809523809521,
+        "bottom": -0.035714285714285712,
+        "right": 1.0595238095238095,
+        "top": 0.89285714285714279
+      },
+      "atlasBounds": {
+        "left": 50.5,
+        "bottom": 4.5,
+        "right": 97.5,
+        "top": 43.5
+      }
+    },
+    {
+      "unicode": 116,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.035714285714285712,
+        "bottom": -0.10714285714285714,
+        "right": 1.0357142857142856,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 0.5,
+        "bottom": 91.5,
+        "right": 45.5,
+        "top": 137.5
+      }
+    },
+    {
+      "unicode": 117,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.035714285714285712,
+        "bottom": -0.10714285714285714,
+        "right": 1.0357142857142856,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 138.5,
+        "bottom": 91.5,
+        "right": 183.5,
+        "top": 137.5
+      }
+    },
+    {
+      "unicode": 119,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.047619047619047616,
+        "bottom": 0.011904761904761904,
+        "right": 1.0476190476190474,
+        "top": 0.86904761904761896
+      },
+      "atlasBounds": {
+        "left": 137.5,
+        "bottom": 7.5,
+        "right": 183.5,
+        "top": 43.5
+      }
+    },
+    {
+      "unicode": 121,
+      "advance": 1,
+      "planeBounds": {
+        "left": -0.035714285714285712,
+        "bottom": -0.10714285714285714,
+        "right": 1.0357142857142856,
+        "top": 0.98809523809523792
+      },
+      "atlasBounds": {
+        "left": 92.5,
+        "bottom": 44.5,
+        "right": 137.5,
+        "top": 90.5
+      }
+    }
+  ],
+  "kerning": []
+}

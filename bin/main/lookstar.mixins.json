@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.lookstar.client.mixin.impl",
+  "plugin": "dev.lookstar.client.mixin.LookStarMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "net.minecraft.network.MixinConnection",
+    "net.minecraft.network.chat.contents.MixinLiteralContents",
+    "net.minecraft.network.protocol.common.MixinClientboundResourcePackPushPacket",
+    "net.minecraft.server.packs.repository.MixinPack",
+    "net.minecraft.world.attribute.MixinEnvironmentAttributeSystem",
+    "net.minecraft.world.entity.MixinEntity",
+    "net.minecraft.world.entity.MixinLivingEntity",
+    "net.minecraft.world.item.MixinCooldownInstance",
+    "net.minecraft.world.item.MixinItem",
+    "net.minecraft.world.item.MixinItemCooldowns",
+    "net.minecraft.world.level.MixinLevel",
+    "net.minecraft.world.level.biome.MixinBiome"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "net.minecraft.client.OptionsAccessor",
+    "net.minecraft.client.gui.screens.TitleScreenMixin"
+  ]
+}
