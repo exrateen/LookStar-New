@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.FormattedCharSequence;
 
+ 
 public class RenderChatLineEvent extends LookStarEvent {
     private final GuiGraphics graphics;
     private final FormattedCharSequence text;

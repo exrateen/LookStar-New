@@ -61,6 +61,7 @@ public class AutoInvisModule extends ClientModule {
         if (mc.player == null) return;
 
         mc.options.keyUse.setDown(false);
+
         if (oldSlot != -1) {
             mc.player.getInventory().setSelectedSlot(oldSlot);
             oldSlot = -1;

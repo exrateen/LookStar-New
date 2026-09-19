@@ -7,14 +7,15 @@
   "client": [
     "AbstractClientPlayerMixin",
     "AbstractContainerScreenMixin",
-    "AbstractSoundInstanceAccessor",
     "AvatarRendererMixin",
-    "BossHealthOverlayAccessor",
+    "BossHealthOverlayMixin",
     "CameraMixin",
     "ChatScreenMixin",
     "ClientLevelDataMixin",
     "ClientPacketListenerMixin",
     "CommandSuggestionsMixin",
+    "DeathScreenMixin",
+    "DebugEntrySystemSpecsMixin",
     "DebugRendererMixin",
     "DebugScreenOverlayMixin",
     "EditBoxMixin",
@@ -23,6 +24,7 @@
     "GameRendererMixin",
     "GuiGraphicsMixin",
     "GuiMixin",
+    "InventoryScreenMixin",
     "ItemEntityRendererMixin",
     "ItemInHandRendererMixin",
     "KeyboardHandlerMixin",
@@ -36,8 +38,11 @@
     "OptionInstanceUnitDoubleMixin",
     "OptionsMixin",
     "OverlayTextureMixin",
+    "ParticleEngineMixin",
     "PlayerMixin",
     "PlayerTabOverlayMixin",
+    "ScreenEffectRendererMixin",
+    "ServerListMixin",
     "ShaderManagerCompilationCacheMixin",
     "ShaderManagerMixin",
     "SoundEngineMixin",
@@ -49,8 +54,5 @@
   },
   "overwrites": {
     "requireAnnotations": true
-  },
-  "mixins": [
-    "ObjectiveMixin"
-  ]
+  }
 }

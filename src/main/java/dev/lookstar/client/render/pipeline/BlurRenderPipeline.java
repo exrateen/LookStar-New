@@ -12,7 +12,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.*;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import dev.lookstar.client.render.GuiRenderer;
+import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.shader.LookStarShaders;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;

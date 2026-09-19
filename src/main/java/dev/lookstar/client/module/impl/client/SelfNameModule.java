@@ -35,13 +35,7 @@ public class SelfNameModule extends ClientModule {
             return;
         }
 
-        Vec3 attachment = event.getEntity()
-                .getAttachments()
-                .getNullable(
-                        EntityAttachment.NAME_TAG,
-                        0,
-                        event.getEntity().getYRot(event.getTickProgress())
-                );
+        Vec3 attachment = event.getEntity().getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, event.getEntity().getYRot(event.getTickProgress()));
 
         if (attachment == null) {
             return;
@@ -49,9 +43,7 @@ public class SelfNameModule extends ClientModule {
 
         float scale = 1.0F;
 
-        ClientModule module = dev.lookstar.client.LookStarClient.getInstance()
-                .getModuleRegistry()
-                .getModule(ScaleF5Module.class);
+        ClientModule module = dev.lookstar.client.LookStarClient.getInstance().getModuleRegistry().getModule(ScaleF5Module.class);
 
         if (module instanceof ScaleF5Module scaleModule && scaleModule.isState()) {
             scale = scaleModule.getVisualScale();
@@ -59,10 +51,6 @@ public class SelfNameModule extends ClientModule {
 
         event.getState().nameTag = event.getEntity().getDisplayName();
 
-        event.getState().nameTagAttachment = new Vec3(
-                attachment.x,
-                attachment.y * scale,
-                attachment.z
-        );
+        event.getState().nameTagAttachment = new Vec3(attachment.x, attachment.y * scale, attachment.z);
     }
 }

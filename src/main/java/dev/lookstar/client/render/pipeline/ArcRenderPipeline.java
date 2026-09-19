@@ -10,19 +10,17 @@ import com.mojang.blaze3d.systems.CommandEncoder;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.logging.LogUtils;
+import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.render.shader.LookStarShaders;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryUtil;
-import org.slf4j.Logger;
 
 import java.nio.ByteBuffer;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
 public class ArcRenderPipeline {
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static final int UNIFORM_SIZE = 256;
     private static final int OUTLINE_UNIFORM_SIZE = 160;
     private static final int[] NORMALIZED_COLORS = new int[9];
@@ -53,7 +51,7 @@ public class ArcRenderPipeline {
                     UNIFORM_SIZE);
             dataBuffer = MemoryUtil.memAlloc(UNIFORM_SIZE);
         } catch (Exception e) {
-            LOGGER.error("[Arc2D] Failed to init", e);
+            LookStarClient.LOGGER.error("[Arc2D] Failed to init", e);
         }
     }
 
@@ -77,7 +75,7 @@ public class ArcRenderPipeline {
                     OUTLINE_UNIFORM_SIZE);
             outlineDataBuffer = MemoryUtil.memAlloc(OUTLINE_UNIFORM_SIZE);
         } catch (Exception e) {
-            LOGGER.error("[ArcOutline2D] Failed to init", e);
+            LookStarClient.LOGGER.error("[ArcOutline2D] Failed to init", e);
         }
     }
 
@@ -107,14 +105,13 @@ public class ArcRenderPipeline {
 
         RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
         var colorTexture = framebuffer.getColorTextureView();
-        var depthTexture = framebuffer.getDepthTextureView();
-        if (colorTexture == null || depthTexture == null) return;
+        if (colorTexture == null) return;
         try (RenderPass pass = encoder.createRenderPass(
                 () -> "Arc2D",
                 colorTexture,
                 OptionalInt.empty(),
-                depthTexture,
-                OptionalDouble.of(1.0))) {
+                null,
+                OptionalDouble.empty())) {
             pass.setPipeline(pipeline);
             pass.setUniform("Uniforms", uniformBuffer);
             pass.draw(0, 6);
@@ -145,14 +142,13 @@ public class ArcRenderPipeline {
 
         RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
         var colorTexture = framebuffer.getColorTextureView();
-        var depthTexture = framebuffer.getDepthTextureView();
-        if (colorTexture == null || depthTexture == null) return;
+        if (colorTexture == null) return;
         try (RenderPass pass = encoder.createRenderPass(
                 () -> "ArcOutline2D",
                 colorTexture,
                 OptionalInt.empty(),
-                depthTexture,
-                OptionalDouble.of(1.0))) {
+                null,
+                OptionalDouble.empty())) {
             pass.setPipeline(outlinePipeline);
             pass.setUniform("Uniforms", outlineUniformBuffer);
             pass.draw(0, 6);

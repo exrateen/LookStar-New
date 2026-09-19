@@ -36,9 +36,7 @@ public class WaveEffect {
         return System.currentTimeMillis() - start > durationMs;
     }
 
-    public void render(PoseStack matrices, Matrix4f combined, Vec3 camPos,
-                       WaveRenderer renderer, Color color1, Color color2,
-                       float fillAlpha, String shaderType) {
+    public void render(PoseStack matrices, Matrix4f combined, Vec3 camPos, WaveRenderer renderer, Color color1, Color color2, float fillAlpha, String shaderType) {
         if (mc.level == null) return;
 
         long time = System.currentTimeMillis() - start;
@@ -85,10 +83,7 @@ public class WaveEffect {
                 matrices.pushPose();
                 matrices.translate(dx, dy + top, dz);
 
-                renderer.renderBlock(new WaveRenderContext(
-                        matrices, combined, camPos, surfacePos, c, alpha,
-                        fillAlpha, shaderType, top, dx, dy, dz
-                ));
+                renderer.renderBlock(new WaveRenderContext(matrices, combined, camPos, surfacePos, c, alpha, fillAlpha, shaderType, top, dx, dy, dz));
 
                 matrices.popPose();
                 rendered++;
@@ -139,12 +134,7 @@ public class WaveEffect {
 
     private Color lerp(Color a, Color b, float t) {
         float s = (float) (Math.sin((t - 0.5f) * Math.PI) * 0.5f + 0.5f);
-        return new Color(
-                (int) (a.getRed() + (b.getRed() - a.getRed()) * s),
-                (int) (a.getGreen() + (b.getGreen() - a.getGreen()) * s),
-                (int) (a.getBlue() + (b.getBlue() - a.getBlue()) * s),
-                (int) (a.getAlpha() + (b.getAlpha() - a.getAlpha()) * s)
-        );
+        return new Color((int) (a.getRed() + (b.getRed() - a.getRed()) * s), (int) (a.getGreen() + (b.getGreen() - a.getGreen()) * s), (int) (a.getBlue() + (b.getBlue() - a.getBlue()) * s), (int) (a.getAlpha() + (b.getAlpha() - a.getAlpha()) * s));
     }
 
     private float easeOutCubic(float x) {

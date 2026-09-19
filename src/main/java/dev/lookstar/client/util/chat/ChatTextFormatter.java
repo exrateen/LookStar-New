@@ -23,31 +23,22 @@ public class ChatTextFormatter {
         }
 
         for (int i = 0; i < length; i++) {
-
-            float ratio = length > 1
-                    ? (float) i / (float) (length - 1)
-                    : 1;
+            float ratio = length > 1 ? (float) i / (float) (length - 1) : 1;
 
             int r = (int) (startColor.getRed() * (1 - ratio) + endColor.getRed() * ratio);
             int g = (int) (startColor.getGreen() * (1 - ratio) + endColor.getGreen() * ratio);
             int b = (int) (startColor.getBlue() * (1 - ratio) + endColor.getBlue() * ratio);
 
-            Style style = Style.EMPTY
-                    .withColor(TextColor.fromRgb(new Color(r, g, b).getRGB()))
-                    .withBold(true);
+            Style style = Style.EMPTY.withColor(TextColor.fromRgb(new Color(r, g, b).getRGB())).withBold(true);
 
-            result.append(
-                    Component.literal(String.valueOf(text.charAt(i)))
-                            .setStyle(style)
-            );
+            result.append(Component.literal(String.valueOf(text.charAt(i))).setStyle(style));
         }
 
         return result;
     }
 
     public static MutableComponent getClientPrefix() {
-        return getGradient("ʟᴏᴏᴋꜱᴛᴀʀ", new Color(255, 255, 255), new Color(103, 96, 96))
-                .append(Component.literal(" » ").withStyle(net.minecraft.ChatFormatting.GRAY));
+        return getGradient("ʟᴏᴏᴋꜱᴛᴀʀ", new Color(255, 255, 255), new Color(103, 96, 96)).append(Component.literal(" » ").withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 
     public static MutableComponent getCleanClientPrefix() {
@@ -58,26 +49,10 @@ public class ChatTextFormatter {
 
         return switch (role) {
 
-            case "Developer" -> getGradient(
-                    "Developer",
-                    new Color(255, 0, 80),
-                    new Color(255, 0, 128)
-            );
-
-            case "Tester" -> getGradient(
-                    "Tester",
-                    new Color(0, 255, 255),
-                    new Color(0, 120, 255)
-            );
-
-            case "Friend" -> getGradient(
-                    "Friend",
-                    new Color(0, 255, 120),
-                    new Color(0, 255, 200)
-            );
-
-            default -> Component.literal(role)
-                    .withStyle(net.minecraft.ChatFormatting.GRAY);
+            case "Developer" -> getGradient("Developer", new Color(255, 0, 80), new Color(255, 0, 128));
+            case "Tester" -> getGradient("Tester", new Color(0, 255, 255), new Color(0, 120, 255));
+            case "Friend" -> getGradient("Friend", new Color(0, 255, 120), new Color(0, 255, 200));
+            default -> Component.literal(role).withStyle(net.minecraft.ChatFormatting.GRAY);
         };
     }
     public static String formatNick(String name) {
@@ -104,7 +79,6 @@ public class ChatTextFormatter {
                 .replace("u", "ᴜ")
                 .replace("v", "ᴠ")
                 .replace("w", "ᴡ")
-                .replace("x", "x")
                 .replace("y", "ʏ")
                 .replace("z", "ᴢ");
     }

@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 
+ 
 public class RenderEffectsEvent extends LookStarEvent {
     private final GuiGraphics graphics;
     private final DeltaTracker delta;

@@ -47,7 +47,8 @@
     "sounds": [
       "lookstar:hit_sounds/huh"
     ]
-  },  "hit_sounds/gazonk": {
+  },
+  "hit_sounds/gazonk": {
     "category": "player",
     "sounds": [
       "lookstar:hit_sounds/gazonk"
@@ -111,6 +112,94 @@
     "category": "player",
     "sounds": [
       "lookstar:hit_sounds/moan4"
+    ]
+  },
+  "hit_sounds/boykisser/boykisser-1": {
+    "category": "player",
+    "sounds": [
+      "lookstar:hit_sounds/boykisser/boykisser-1"
+    ]
+  },
+  "hit_sounds/boykisser/boykisser-2": {
+    "category": "player",
+    "sounds": [
+      "lookstar:hit_sounds/boykisser/boykisser-2"
+    ]
+  },
+  "hit_sounds/boykisser/boykisser-3": {
+    "category": "player",
+    "sounds": [
+      "lookstar:hit_sounds/boykisser/boykisser-3"
+    ]
+  },
+  "hit_sounds/boykisser/boykisser-4": {
+    "category": "player",
+    "sounds": [
+      "lookstar:hit_sounds/boykisser/boykisser-4"
+    ]
+  },
+  "hit_sounds/boykisser/boykisser-5": {
+    "category": "player",
+    "sounds": [
+      "lookstar:hit_sounds/boykisser/boykisser-5"
+    ]
+  },
+  "hit_sounds/boykisser/boykisser-6": {
+    "category": "player",
+    "sounds": [
+      "lookstar:hit_sounds/boykisser/boykisser-6"
+    ]
+  },
+  "orthodox": {
+    "category": "players",
+    "sounds": [
+      "lookstar:orthodox"
+    ]
+  },
+  "death_player.kill": {
+    "category": "players",
+    "sounds": [
+      "lookstar:death_player/bezdar"
+    ]
+  },
+  "death_player.fears": {
+    "category": "players",
+    "sounds": [
+      "lookstar:death_player/fears"
+    ]
+  },
+  "death_player.awp": {
+    "category": "players",
+    "sounds": [
+      "lookstar:death_player/awp"
+    ]
+  },
+  "wasted": {
+    "category": "player",
+    "sounds": [
+      "lookstar:wasted"
+    ]
+  },
+  "track_common": {
+    "category": "player",
+    "sounds": ["lookstar:secret/track_common"
+    ]
+},
+  "track_rare": {
+  "category": "player",
+  "sounds": ["lookstar:secret/track_rare"
+]
+},
+  "track_secret": {
+  "category": "player",
+  "sounds": [
+  "lookstar:secret/track_secret"
+]
+},
+  "main_menu_click": {
+    "category": "player",
+    "sounds": [
+      "lookstar:main_menu_click/click_main_manu"
     ]
   }
 }

@@ -10,12 +10,16 @@ import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.restriction.ModuleVisibilityRule;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.module.setting.impl.ColorSetting;
+import dev.lookstar.client.module.setting.impl.ModeSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
+import dev.lookstar.client.render.LookStarRenderPipelines;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -42,6 +46,7 @@ import java.util.Optional;
 @ModuleMetadata(name = "Trajectory", description = "Показывает траекторию полета бросаемых предметов", category = ModuleCategory.UTILITIES)
 public class TrajectoryModule extends ClientModule {
 
+    public ModeSetting renderMode = new ModeSetting("Режим", "Линии", "Линии", "Прицел", "Хит");
     public BooleanSetting renderOffhand = new BooleanSetting("Offhand", true);
     public BooleanSetting bow = new BooleanSetting("Лук", true);
     public BooleanSetting crossbow = new BooleanSetting("Арбалет", true);
@@ -57,10 +62,12 @@ public class TrajectoryModule extends ClientModule {
     public NumberSetting lineWidth = new NumberSetting("Толщина линии", 1.0, 1.0, 10.0);
     public ColorSetting trajectoryColor = new ColorSetting("Цвет", new Color(0, 255, 200, 255));
 
+    private static final Identifier CROSSHAIR_TEXTURE = Identifier.fromNamespaceAndPath("lookstar", "textures/trajectory/crosshair.png");
+    private static final Identifier HIT_TEXTURE = Identifier.fromNamespaceAndPath("lookstar", "textures/trajectory/hit.png");
+
     public TrajectoryModule() {
         this.restriction = new ModuleVisibilityRule("space-times", "funtime", "Unknown", "singleplayer");
-        addSettings(renderOffhand, bow, crossbow, trident, snowball, egg, enderPearl, potion, xpBottle, fishingRod,
-                itemColors, markerSize, lineWidth, trajectoryColor);
+        addSettings(renderMode, renderOffhand, bow, crossbow, trident, snowball, egg, enderPearl, potion, xpBottle, fishingRod, itemColors, markerSize, lineWidth, trajectoryColor);
     }
 
     @SubscribeEvent
@@ -78,8 +85,7 @@ public class TrajectoryModule extends ClientModule {
         }
     }
 
-    private void renderHand(WorldRenderEvent event, Player player,
-                            ItemStack stack, InteractionHand hand, float partialTicks) {
+    private void renderHand(WorldRenderEvent event, Player player, ItemStack stack, InteractionHand hand, float partialTicks) {
         if (stack.isEmpty() || !isItemEnabled(stack.getItem()))
             return;
 
@@ -88,11 +94,28 @@ public class TrajectoryModule extends ClientModule {
             return;
 
         MultiBufferSource.BufferSource bufferSource = ClientModule.mc.renderBuffers().bufferSource();
-        VertexConsumer buffer = bufferSource.getBuffer(RenderTypes.lines());
-
         PoseStack matrices = event.getMatrices();
         Matrix4f matrix = matrices.last().pose();
         Vec3 camera = ClientModule.mc.gameRenderer.getMainCamera().position();
+
+        if (renderMode.is("Прицел") || renderMode.is("Хит")) {
+            Identifier texture = renderMode.is("Прицел") ? CROSSHAIR_TEXTURE : HIT_TEXTURE;
+            RenderType layer = LookStarRenderPipelines.WORLD_PARTICLES_GLOW.apply(texture);
+
+            for (ProjectileSpec spec : specs) {
+                PreviewImpact impact = calculateTrajectory(ClientModule.mc.level, player, spec);
+
+                if (!impact.hasHit)
+                    continue;
+
+                drawTextureMarker(bufferSource, layer, matrix, camera, impact.pos, impact.color, impact.side());
+            }
+
+            bufferSource.endBatch(layer);
+            return;
+        }
+
+        VertexConsumer buffer = bufferSource.getBuffer(RenderTypes.lines());
 
         for (ProjectileSpec spec : specs) {
             PreviewImpact impact = calculateTrajectory(ClientModule.mc.level, player, spec);
@@ -100,18 +123,42 @@ public class TrajectoryModule extends ClientModule {
             if (!impact.hasHit)
                 continue;
 
-            // Только маркер точки попадания
-            drawHighVisibilityMarker(
-                    buffer,
-                    matrix,
-                    camera,
-                    impact.pos,
-                    impact.color,
-                    impact.side()
-            );
+            drawHighVisibilityMarker(buffer, matrix, camera, impact.pos, impact.color, impact.side());
         }
 
         bufferSource.endBatch(RenderTypes.lines());
+    }
+
+    private void drawTextureMarker(MultiBufferSource.BufferSource bufferSource, RenderType layer, Matrix4f matrix, Vec3 cameraPos, Vec3 hitPos, Color color, Direction side) {
+        double offset = 0.02;
+        double posX = hitPos.x + (side.getStepX() * offset);
+        double posY = hitPos.y + (side.getStepY() * offset);
+        double posZ = hitPos.z + (side.getStepZ() * offset);
+
+        float x = (float) (posX - cameraPos.x);
+        float y = (float) (posY - cameraPos.y);
+        float z = (float) (posZ - cameraPos.z);
+
+        Quaternionf rotation = new Quaternionf();
+        if (side.getAxis().isVertical()) {
+            float angle = (side == Direction.DOWN) ? -90f : 90f;
+            rotation.rotationX((float) Math.toRadians(angle));
+        } else {
+            rotation.rotationY((float) Math.toRadians(-side.toYRot()));
+        }
+
+        float size = markerSize.getValue();
+        Vector3f v1 = new Vector3f(-size, -size, 0).rotate(rotation).add(x, y, z);
+        Vector3f v2 = new Vector3f(size, -size, 0).rotate(rotation).add(x, y, z);
+        Vector3f v3 = new Vector3f(size, size, 0).rotate(rotation).add(x, y, z);
+        Vector3f v4 = new Vector3f(-size, size, 0).rotate(rotation).add(x, y, z);
+
+        VertexConsumer buffer = bufferSource.getBuffer(layer);
+        int r = color.getRed(), g = color.getGreen(), b = color.getBlue(), a = color.getAlpha();
+        buffer.addVertex(matrix, v1.x(), v1.y(), v1.z()).setUv(0, 0).setColor(r, g, b, a);
+        buffer.addVertex(matrix, v2.x(), v2.y(), v2.z()).setUv(1, 0).setColor(r, g, b, a);
+        buffer.addVertex(matrix, v3.x(), v3.y(), v3.z()).setUv(1, 1).setColor(r, g, b, a);
+        buffer.addVertex(matrix, v4.x(), v4.y(), v4.z()).setUv(0, 1).setColor(r, g, b, a);
     }
 
     private List<ProjectileSpec> getProjectileSpecs(Player player, ItemStack stack, InteractionHand hand, float pt) {
@@ -154,10 +201,7 @@ public class TrajectoryModule extends ClientModule {
     }
 
     private List<ProjectileSpec> getCrossbowSpecs(Player player, ItemStack stack, Vec3 start, float pt, Color color) {
-        ChargedProjectiles charged = stack.getOrDefault(
-                DataComponents.CHARGED_PROJECTILES,
-                ChargedProjectiles.EMPTY
-        );
+        ChargedProjectiles charged = stack.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY);
 
         if (charged.isEmpty())
             return List.of();
@@ -176,17 +220,7 @@ public class TrajectoryModule extends ClientModule {
 
                 Vec3 velocity = shootCrossbow(player, pt, offsets[i]);
 
-                specs.add(new ProjectileSpec(
-                        start,
-                        velocity,
-                        0.05,
-                        0.99,
-                        0.6,
-                        PhysicsType.ARROW,
-                        false,
-                        false,
-                        color
-                ));
+                specs.add(new ProjectileSpec(start, velocity, 0.05, 0.99, 0.6, PhysicsType.ARROW, false, false, color));
             }
 
             return specs;
@@ -198,17 +232,7 @@ public class TrajectoryModule extends ClientModule {
 
             Vec3 velocity = shootCrossbow(player, pt, 0.0F);
 
-            specs.add(new ProjectileSpec(
-                    start,
-                    velocity,
-                    0.05,
-                    0.99,
-                    0.6,
-                    PhysicsType.ARROW,
-                    false,
-                    false,
-                    color
-            ));
+            specs.add(new ProjectileSpec(start, velocity, 0.05, 0.99, 0.6, PhysicsType.ARROW, false, false, color));
         }
 
         return specs;
@@ -342,32 +366,14 @@ public class TrajectoryModule extends ClientModule {
             ImpactHit hit = findImpact(level, player, pos, velocity, i);
             if (hit != null) {
                 path.add(hit.pos);
-                return new PreviewImpact(
-                        hit.pos,
-                        true,
-                        hit.side,
-                        List.copyOf(path),
-                        hit.type,
-                        hit.entityBox,
-                        spec.color,
-                        spec.dashed
-                );
+                return new PreviewImpact(hit.pos, true, hit.side, List.copyOf(path), hit.type, hit.entityBox, spec.color, spec.dashed);
             }
 
             pos = pos.add(velocity);
             path.add(pos);
 
             if (spec.stopsInWater && isInWater(level, pos)) {
-                return new PreviewImpact(
-                        pos,
-                        true,
-                        Direction.UP,
-                        List.copyOf(path),
-                        ImpactType.WATER,
-                        null,
-                        spec.color,
-                        spec.dashed
-                );
+                return new PreviewImpact(pos, true, Direction.UP, List.copyOf(path), ImpactType.WATER, null, spec.color, spec.dashed);
             }
 
             velocity = applyForces(level, pos, velocity, spec);
@@ -377,16 +383,7 @@ public class TrajectoryModule extends ClientModule {
             }
         }
 
-        return new PreviewImpact(
-                pos,
-                false,
-                Direction.UP,
-                List.copyOf(path),
-                ImpactType.NONE,
-                null,
-                spec.color,
-                spec.dashed
-        );
+        return new PreviewImpact(pos, false, Direction.UP, List.copyOf(path), ImpactType.NONE, null, spec.color, spec.dashed);
     }
 
     private ImpactHit findImpact(Level level, Player player, Vec3 pos, Vec3 velocity, int tick) {
@@ -439,9 +436,7 @@ public class TrajectoryModule extends ClientModule {
     }
 
     private Vec3 applyForces(Level level, Vec3 pos, Vec3 velocity, ProjectileSpec spec) {
-        double drag = isInWater(level, pos)
-                ? spec.waterDrag
-                : spec.drag;
+        double drag = isInWater(level, pos) ? spec.waterDrag : spec.drag;
 
         velocity = velocity.scale(drag);
 

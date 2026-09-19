@@ -3,6 +3,7 @@ package dev.lookstar.client.module.impl.visual.playerhat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.module.impl.visual.ChinaHatModule;
 import dev.lookstar.client.render.LookStarRenderPipelines;
 import dev.lookstar.client.util.color.ColorUtil;
@@ -15,6 +16,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
@@ -33,23 +35,33 @@ public class PlayerHatFeatureRenderer extends RenderLayer<AvatarRenderState, Pla
         ChinaHatModule chinaHat = ChinaHatModule.getInstance();
         if (chinaHat == null || !chinaHat.isState()) return;
 
+        if (mc.player == null || mc.level == null) return;
 
-        if (mc.player == null || state.id != mc.player.getId()) return;
+        boolean isSelf = state.id == mc.player.getId();
+        Player target = mc.player;
 
-
-        if (chinaHat.onlyF5.isEnabled() && mc.options.getCameraType().isFirstPerson()) return;
+        if (isSelf) {
+            if (!chinaHat.self.isEnabled()) return;
+            if (chinaHat.onlyF5.isEnabled() && mc.options.getCameraType().isFirstPerson()) return;
+        } else {
+            if (!chinaHat.friends.isEnabled()) return;
+            net.minecraft.world.entity.Entity entity = mc.level.getEntity(state.id);
+            if (!(entity instanceof Player player)) return;
+            String name = player.getName().getString().toLowerCase();
+            if (!LookStarClient.getInstance().getFriendManager().isFriend(name)) return;
+            target = player;
+        }
 
         matrixStack.pushPose();
 
 
         this.getParentModel().head.translateAndRotate(matrixStack);
 
-
         matrixStack.mulPose(Axis.XP.rotationDegrees(180f));
 
 
         float yOffset = 0.45f;
-        if (!mc.player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+        if (!target.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
             yOffset += 0.12f;
         }
         matrixStack.translate(0, yOffset, 0);

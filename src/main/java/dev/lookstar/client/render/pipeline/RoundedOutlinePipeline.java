@@ -55,9 +55,7 @@ public class RoundedOutlinePipeline {
         }
     }
 
-    public static void draw(Matrix4f matrix, float x, float y, float width, float height, float tl, float tr, float br,
-                            float bl, float thickness,
-                            float z, int... colors) {
+    public static void draw(Matrix4f matrix, float x, float y, float width, float height, float tl, float tr, float br, float bl, float thickness, float z, int... colors) {
         if (pipeline == null) {
             init();
         }
@@ -95,15 +93,14 @@ public class RoundedOutlinePipeline {
 
         RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
         GpuTextureView colorTexture = framebuffer.getColorTextureView();
-        GpuTextureView depthTexture = framebuffer.getDepthTextureView();
-        if (colorTexture == null || depthTexture == null) return;
+        if (colorTexture == null) return;
 
         try (RenderPass pass = encoder.createRenderPass(
                 () -> "Outline2D",
                 colorTexture,
                 OptionalInt.empty(),
-                depthTexture,
-                OptionalDouble.of(1.0))) {
+                null,
+                OptionalDouble.empty())) {
             pass.setPipeline(pipeline);
             pass.setUniform("Uniforms", uniformBuffer);
             pass.draw(0, 6);

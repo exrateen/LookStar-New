@@ -16,13 +16,13 @@ import org.joml.Vector4f;
 
 import java.awt.*;
 
-@ModuleMetadata(name = "Fog", description = "Controls fog color and distance", category = ModuleCategory.VISUAL)
+@ModuleMetadata(name = "Fog", description = "Цвет тумана", category = ModuleCategory.VISUAL)
 public class FogModule extends ClientModule {
 
     public static FogModule INSTANCE;
 
-    public final ColorSetting color = new ColorSetting("Color", new Color(200, 120, 90, 255));
-    public final NumberSetting distance = new NumberSetting("Distance", 0.5, 200.0, 200.0);
+    public final ColorSetting color = new ColorSetting("Цвет", new Color(200, 120, 90, 255));
+    public final NumberSetting distance = new NumberSetting("Радиус", 0.5, 200.0, 200.0);
 
     public FogModule() {
         INSTANCE = this;
@@ -31,12 +31,7 @@ public class FogModule extends ClientModule {
 
     public Vector4f getFogVectorColor() {
         Color c = color.getColor();
-        return new Vector4f(
-                c.getRed() / 255f,
-                c.getGreen() / 255f,
-                c.getBlue() / 255f,
-                1f
-        );
+        return new Vector4f(c.getRed() / 255f, c.getGreen() / 255f, c.getBlue() / 255f, 1f);
     }
 
 
@@ -59,9 +54,6 @@ public class FogModule extends ClientModule {
 
         var attr = e.getAttribute();
 
-        /*
-         * COLOR
-         */
         if (attr == EnvironmentAttributes.FOG_COLOR) {
             e.setValue(getFogPackedColor());
             e.cancel();
@@ -70,18 +62,12 @@ public class FogModule extends ClientModule {
 
         float dist = getFogDistanceValue();
 
-        /*
-         * START
-         */
         if (attr == EnvironmentAttributes.FOG_START_DISTANCE) {
             e.setValue(dist * 0.25f);
             e.cancel();
             return;
         }
 
-        /*
-         * END
-         */
         if (attr == EnvironmentAttributes.FOG_END_DISTANCE) {
             e.setValue(dist);
             e.cancel();

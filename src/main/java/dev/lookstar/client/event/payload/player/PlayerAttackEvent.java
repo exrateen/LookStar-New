@@ -3,6 +3,7 @@ package dev.lookstar.client.event.payload.player;
 import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.world.entity.Entity;
 
+ 
 public class PlayerAttackEvent extends LookStarEvent {
     private final Entity target;
     private final Stage stage;

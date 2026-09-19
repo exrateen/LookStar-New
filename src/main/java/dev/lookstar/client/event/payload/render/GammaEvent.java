@@ -2,6 +2,7 @@ package dev.lookstar.client.event.payload.render;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+ 
 public class GammaEvent extends LookStarEvent {
     private double gammaValue;
 

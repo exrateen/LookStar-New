@@ -19,7 +19,7 @@
     }
   ],
   "contact": {},
-  "license": "All Rights Reserved",
+  "license": "AGPL-3.0-only",
   "icon": "assets/lookstar/icon.png",
   "environment": "client",
   "accessWidener": "lookstar.accesswidener",

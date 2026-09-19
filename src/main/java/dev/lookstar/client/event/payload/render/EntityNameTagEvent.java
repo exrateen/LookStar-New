@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.entity.Entity;
 
+ 
 public final class EntityNameTagEvent extends LookStarEvent {
     private final Entity entity;
     private final EntityRenderState state;

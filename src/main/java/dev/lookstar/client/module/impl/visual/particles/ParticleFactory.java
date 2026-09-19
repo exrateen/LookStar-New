@@ -1,6 +1,7 @@
 package dev.lookstar.client.module.impl.visual.particles;
 
 import dev.lookstar.client.module.setting.impl.MultiBooleanSetting;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;

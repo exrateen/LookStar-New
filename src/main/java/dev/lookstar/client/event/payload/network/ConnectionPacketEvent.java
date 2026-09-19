@@ -3,6 +3,7 @@ package dev.lookstar.client.event.payload.network;
 import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.network.protocol.Packet;
 
+ 
 public class ConnectionPacketEvent extends LookStarEvent {
     private final Packet<?> packet;
     private final Type type;

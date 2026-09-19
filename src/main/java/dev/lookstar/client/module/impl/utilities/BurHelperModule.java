@@ -5,7 +5,7 @@ import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
-import dev.lookstar.client.render.WorldRenderQueue;
+import dev.lookstar.client.render.world.WorldRenderQueue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;

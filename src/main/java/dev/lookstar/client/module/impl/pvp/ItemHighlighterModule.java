@@ -44,10 +44,7 @@ public class ItemHighlighterModule extends ClientModule {
     }
 
     private void addTrackedItem(Item item, String name, Color defaultColor) {
-        ItemConfig config = new ItemConfig(
-                new BooleanSetting(name, true),
-                new ColorSetting(name + " Цвет", defaultColor)
-        );
+        ItemConfig config = new ItemConfig(new BooleanSetting(name, true), new ColorSetting(name + " Цвет", defaultColor));
         trackedItems.put(item, config);
         addSettings(config.enabled, config.color);
     }
@@ -85,7 +82,7 @@ public class ItemHighlighterModule extends ClientModule {
 
             ItemConfig config = trackedItems.get(stack.getItem());
             if (config != null && config.enabled.isEnabled()) {
-                int x = midX - 90 + m * 20 + 2; // Точная ванильная координата 'n'
+                int x = midX - 90 + m * 20 + 2;
                 event.getGuiGraphics().fill(x, y, x + 16, y + 16, config.color.getColor().getRGB());
             }
         }

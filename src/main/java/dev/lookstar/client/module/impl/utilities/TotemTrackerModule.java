@@ -62,8 +62,7 @@ public class TotemTrackerModule extends ClientModule {
         int count = popCounts.getOrDefault(uuid, 0) + 1;
         popCounts.put(uuid, count);
 
-        boolean enchanted = isEnchantedTotem(player.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND))
-                || isEnchantedTotem(player.getItemInHand(net.minecraft.world.InteractionHand.OFF_HAND));
+        boolean enchanted = isEnchantedTotem(player.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND)) || isEnchantedTotem(player.getItemInHand(net.minecraft.world.InteractionHand.OFF_HAND));
 
         sendPopMessage(player, count, enchanted);
     }
@@ -76,15 +75,13 @@ public class TotemTrackerModule extends ClientModule {
         MutableComponent msg = ChatTextFormatter.getClientPrefix();
 
         if (self) {
-            msg.append(Component.literal("Вам ").withStyle(ChatFormatting.GRAY))
-                    .append(Component.literal("сбили ").withStyle(ChatFormatting.WHITE));
+            msg.append(Component.literal("Вам ").withStyle(ChatFormatting.GRAY)).append(Component.literal("сбили ").withStyle(ChatFormatting.WHITE));
         } else {
             String name = player.isInvisible()
                     ? "Кто-то"
                     : player.getGameProfile().name();
 
-            msg.append(Component.literal(name).withStyle(ChatFormatting.GOLD))
-                    .append(Component.literal(" сбил ").withStyle(ChatFormatting.GRAY));
+            msg.append(Component.literal(name).withStyle(ChatFormatting.GOLD)).append(Component.literal(" сбил ").withStyle(ChatFormatting.GRAY));
         }
 
         if (enchanted) {
@@ -93,8 +90,7 @@ public class TotemTrackerModule extends ClientModule {
             msg.append(Component.literal("обычный ").withStyle(ChatFormatting.YELLOW));
         }
 
-        msg.append(Component.literal("тотем ").withStyle(ChatFormatting.GRAY))
-                .append(Component.literal("(" + count + ")").withStyle(ChatFormatting.RED));
+        msg.append(Component.literal("тотем ").withStyle(ChatFormatting.GRAY)).append(Component.literal("(" + count + ")").withStyle(ChatFormatting.RED));
 
         mc.gui.getChat().addMessage(msg);
     }

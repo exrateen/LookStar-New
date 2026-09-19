@@ -16,27 +16,19 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-@ModuleMetadata(
-        name = "ElytraSwap",
-        description = "Помощник с элитрами",
-        category = ModuleCategory.PVP
-)
+@ModuleMetadata(name = "ElytraSwap", description = "Помощник с элитрами", category = ModuleCategory.PVP)
 public class ElytraSwapModule extends ClientModule {
 
-    private final KeyBindSetting swapKey =
-            new KeyBindSetting("Swap Key", -1);
+    private final KeyBindSetting swapKey = new KeyBindSetting("Swap Key", -1);
 
 
-    private final BooleanSetting flyAfterSwap =
-            new BooleanSetting("Fly After Swap", true);
+    private final BooleanSetting flyAfterSwap = new BooleanSetting("Fly After Swap", true);
 
     private SwapTask swapTask;
 
     public ElytraSwapModule() {
         this.restriction = new ModuleVisibilityRule("funtime", "singleplayer", "Unknown", "thunderhack", "skytime" , "gulpvp");
-        addSettings(
-                swapKey,
-                flyAfterSwap
+        addSettings(swapKey, flyAfterSwap
         );
     }
 
@@ -64,16 +56,11 @@ public class ElytraSwapModule extends ClientModule {
 
         switch (swapTask.stage) {
             case 0 -> {
-                if (mc.screen == null) {
-                    mc.setScreen(new InventoryScreen(mc.player));
-                    swapTask.stage++;
-                    // Устанавливаем время первого действия
-                    swapTask.lastActionTime = System.currentTimeMillis();
+                if (mc.screen == null) {mc.setScreen(new InventoryScreen(mc.player));swapTask.stage++;swapTask.lastActionTime = System.currentTimeMillis();
                 }
             }
 
             case 1, 2, 3 -> {
-                // Задержка между кликами (в мс)
                 long delay = 5;
 
                 if (System.currentTimeMillis() - swapTask.lastActionTime >= delay) {
@@ -195,31 +182,13 @@ public class ElytraSwapModule extends ClientModule {
         final Slot from;
         final Slot chest;
         final boolean equipingElytra;
-        long lastActionTime; // Поле для задержки
+        long lastActionTime;
 
         SwapTask(Slot from, Slot chest, boolean equipingElytra) {
             this.from = from;
             this.chest = chest;
             this.equipingElytra = equipingElytra;
-            this.lastActionTime = System.currentTimeMillis(); // Инициализация
+            this.lastActionTime = System.currentTimeMillis();
         }
     }
-//    private static class SwapTask {
-//
-//        int stage;
-//
-//        final Slot from;
-//        final Slot chest;
-//        final boolean equipingElytra;
-//
-//        SwapTask(
-//                Slot from,
-//                Slot chest,
-//                boolean equipingElytra
-//        ) {
-//            this.from = from;
-//            this.chest = chest;
-//            this.equipingElytra = equipingElytra;
-//        }
-//    }
 }

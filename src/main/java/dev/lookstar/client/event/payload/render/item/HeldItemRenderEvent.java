@@ -5,6 +5,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
+ 
 public class HeldItemRenderEvent extends LookStarEvent {
     AbstractClientPlayer player;
     ItemStack stack;

@@ -13,14 +13,12 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+ 
 public final class EventBus {
     private static final MethodHandles.Lookup LOOKUP = MethodHandles.lookup();
     private static final MethodType NORMALIZED_HANDLER_TYPE = MethodType.methodType(void.class, LookStarEvent.class);
     private static final Handler[] EMPTY_HANDLERS = new Handler[0];
-    private static final Comparator<Handler> DISPATCH_ORDER = Comparator
-            .comparingInt(Handler::priority)
-            .reversed()
-            .thenComparingLong(Handler::order);
+    private static final Comparator<Handler> DISPATCH_ORDER = Comparator.comparingInt(Handler::priority).reversed().thenComparingLong(Handler::order);
     private static final ClassValue<HandlerDescriptor[]> DESCRIPTORS = new ClassValue<>() {
         @Override
         protected HandlerDescriptor[] computeValue(@NonNull Class<?> type) {
@@ -213,10 +211,7 @@ public final class EventBus {
         private Handler bind(Object subscriber, long order) {
             try {
                 MethodHandles.Lookup privateLookup = MethodHandles.privateLookupIn(method.getDeclaringClass(), LOOKUP);
-                MethodHandle handle = privateLookup
-                        .unreflect(method)
-                        .bindTo(subscriber)
-                        .asType(NORMALIZED_HANDLER_TYPE);
+                MethodHandle handle = privateLookup.unreflect(method).bindTo(subscriber).asType(NORMALIZED_HANDLER_TYPE);
 
                 return new Handler(eventType, priority, order, handle, method);
             } catch (IllegalAccessException e) {

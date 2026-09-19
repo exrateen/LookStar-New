@@ -2,6 +2,7 @@ package dev.lookstar.client.event.payload.input;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+
 public class KeyInputEvent extends LookStarEvent {
     private final int keyCode;
     private final int action;

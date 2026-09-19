@@ -2,6 +2,7 @@ package dev.lookstar.client.event.payload.game;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+ 
 public final class WindowTitleEvent extends LookStarEvent {
     private final String originalTitle;
     private String title;

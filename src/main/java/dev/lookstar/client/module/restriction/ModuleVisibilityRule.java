@@ -5,6 +5,7 @@ import dev.lookstar.client.util.server.ServerMatcher;
 import java.util.Arrays;
 import java.util.List;
 
+ 
 public class ModuleVisibilityRule {
     private final List<String> servers;
     private final boolean global;

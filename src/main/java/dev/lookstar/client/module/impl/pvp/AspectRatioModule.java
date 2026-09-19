@@ -1,5 +1,6 @@
 package dev.lookstar.client.module.impl.pvp;
 
+import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.player.LocalPlayerTickEvent;
 import dev.lookstar.client.event.payload.render.ProjectionMatrixEvent;
@@ -15,9 +16,10 @@ public class AspectRatioModule extends ClientModule {
 
     public final ModeSetting mode = new ModeSetting("Preset", "Custom", "Custom", "16:9", "16:10", "4:3", "5:4", "3:2", "21:9", "1:1");
 
-    public final NumberSetting ratio = new NumberSetting("Ratio", 0.1, 1.78, 5.0);
+    public final NumberSetting ratio = new NumberSetting("Ratio", 0.1, 1.78, 5.0).setVisible(() -> mode.is("Custom"));
 
     private float animatedRatio = 1.78F;
+    private boolean animatingBack;
 
     public AspectRatioModule() {
         addSettings(mode, ratio);
@@ -27,6 +29,12 @@ public class AspectRatioModule extends ClientModule {
     public void onEnable() {
         super.onEnable();
         animatedRatio = (float) mc.getWindow().getWidth() / (float) mc.getWindow().getHeight();
+        animatingBack = false;
+    }
+
+    @Override
+    public void onDisable() {
+        animatingBack = true;
     }
 
     @SubscribeEvent
@@ -50,7 +58,6 @@ public class AspectRatioModule extends ClientModule {
 
     @SubscribeEvent
     public void onProjectionMatrix(ProjectionMatrixEvent event) {
-
         float vanillaRatio = 1.78F;
         if (mc.getWindow().getHeight() > 0) {
             vanillaRatio = (float) mc.getWindow().getWidth() / (float) mc.getWindow().getHeight();
@@ -58,17 +65,22 @@ public class AspectRatioModule extends ClientModule {
 
         float target = isState() ? ratio.getValue() : vanillaRatio;
 
-
         mc.getDeltaTracker();
         float delta = mc.getDeltaTracker().getRealtimeDeltaTicks();
         animatedRatio += (target - animatedRatio) * 0.25F * delta;
 
         if (!isState() && Math.abs(animatedRatio - vanillaRatio) < 0.005F) {
+            if (animatingBack) {
+                animatingBack = false;
+                try {
+                    LookStarClient.getInstance().getEventBus().unsubscribe(this);
+                } catch (Exception ignored) {
+                }
+            }
             return;
         }
 
         float fovRad = (float) (event.getFovDegrees() * (Math.PI / 180.0));
-
         event.setMatrix(new Matrix4f().setPerspective(fovRad, animatedRatio, 0.05F, event.getRenderDistance() * 4.0F));
     }
 }

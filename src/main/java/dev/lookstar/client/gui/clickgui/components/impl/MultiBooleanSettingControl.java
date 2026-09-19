@@ -2,20 +2,24 @@ package dev.lookstar.client.gui.clickgui.components.impl;
 
 import dev.lookstar.client.gui.clickgui.components.SettingControl;
 import dev.lookstar.client.module.setting.impl.MultiBooleanSetting;
-import dev.lookstar.client.render.GuiRenderer;
+import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 
-import java.awt.*;
-
 import static dev.lookstar.client.gui.clickgui.ClickGuiStyle.*;
 
 public class MultiBooleanSettingControl extends SettingControl {
+    private final MultiBooleanSetting multiSetting;
 
     public MultiBooleanSettingControl(MultiBooleanSetting s) {
         super(s);
-        this.height = 18f + (s.getOptions().length * 14f);
+        this.multiSetting = s;
+    }
+
+    @Override
+    public float getHeight() {
+        return 18f + (multiSetting.getOptions().length * 14f);
     }
 
     @Override
@@ -36,7 +40,7 @@ public class MultiBooleanSettingControl extends SettingControl {
             GuiRenderer.drawRoundedRect(matrix, rx, sy, rs, rs, rs / 2f, COLOR_OUTLINE, false);
 
             if (active) {
-                GuiRenderer.drawRoundedRect(matrix, rx + 1.5f, sy + 1.5f, rs - 3, rs - 3, (rs - 3) / 2f, Color.WHITE.getRGB(), false);
+                GuiRenderer.drawRoundedRect(matrix, rx + 1.5f, sy + 1.5f, rs - 3, rs - 3, (rs - 3) / 2f, 0xFFFFFFFF, false);
             }
 
             sy += 14;

@@ -1,5 +1,7 @@
 package dev.lookstar.client.module.api;
 
+
+ 
 public enum ModuleCategory {
     VISUAL("Visuals", "V"),
     UTILITIES("Util", "J"),

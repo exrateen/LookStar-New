@@ -12,6 +12,7 @@ import dev.lookstar.client.module.setting.impl.ModeSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
@@ -25,8 +26,9 @@ public class CooldownOverlayModule extends ClientModule {
 
     public BooleanSetting shadow = new BooleanSetting("Shadow", true);
     public NumberSetting scale = new NumberSetting("Размер", 0.1, 0.85, 1.5);
-    public ColorSetting textColor = new ColorSetting("Цвет", new Color(255, 255, 255, 255));
     public ModeSetting colorMode = new ModeSetting("Режим цвета", "Кастомный", "Кастомный", "По кулдауну");
+    public ColorSetting textColor = new ColorSetting("Цвет", new Color(255, 255, 255, 255)).setVisible(() -> colorMode.is("Кастомный"));;;
+
 
     public CooldownOverlayModule() {
         addSettings(shadow, scale, colorMode, textColor);

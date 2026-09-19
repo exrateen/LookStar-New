@@ -7,22 +7,13 @@ import java.nio.ByteBuffer;
 public final class ShaderUniformWriter {
 
     public static final int UNIFORM_SIZE = 256;
-//    public static final int UNIFORM_SIZE = 128;
 
     private static final long START_TIME = System.nanoTime();
 
     private ShaderUniformWriter() {
     }
 
-    public static void writeStandardUniforms(
-            ByteBuffer buffer,
-            Matrix4f matrix,
-            float screenWidth,
-            float screenHeight,
-            float alpha,
-            int color,
-            int effectMode
-    ) {
+    public static void writeStandardUniforms(ByteBuffer buffer, Matrix4f matrix, float screenWidth, float screenHeight, float alpha, int color, int effectMode) {
 
         matrix.get(buffer);
 
@@ -31,9 +22,7 @@ public final class ShaderUniformWriter {
         buffer.putFloat(screenWidth);
         buffer.putFloat(screenHeight);
 
-        float time =
-                (System.nanoTime() - START_TIME)
-                        / 1_000_000_000.0f;
+        float time = (System.nanoTime() - START_TIME) / 1_000_000_000.0f;
 
         buffer.putFloat(time);
         buffer.putFloat(alpha);

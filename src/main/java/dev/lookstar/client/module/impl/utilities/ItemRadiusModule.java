@@ -11,7 +11,7 @@ import dev.lookstar.client.module.restriction.ModuleVisibilityRule;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
-import dev.lookstar.client.render.WorldRenderQueue;
+import dev.lookstar.client.render.world.WorldRenderQueue;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -190,11 +190,7 @@ public class ItemRadiusModule extends ClientModule {
 
         yaw = ((yaw % 360) + 360) % 360;
 
-        Vec3 eyePos = new Vec3(
-                Mth.lerp(pt, player.xo, player.getX()),
-                Mth.lerp(pt, player.yo, player.getY()) + player.getEyeHeight(),
-                Mth.lerp(pt, player.zo, player.getZ())
-        );
+        Vec3 eyePos = new Vec3(Mth.lerp(pt, player.xo, player.getX()), Mth.lerp(pt, player.yo, player.getY()) + player.getEyeHeight(), Mth.lerp(pt, player.zo, player.getZ()));
 
         Vec3 look = player.getLookAngle();
         Vec3 rawLook = eyePos.add(look.scale(3.0));
@@ -204,10 +200,8 @@ public class ItemRadiusModule extends ClientModule {
         double startZ = Math.floor(rawLook.z);
 
 
-        // \ud83d\udd25 КЛЮЧ: если смотришь вверх/вниз — НИКАКИХ диагоналей
         boolean verticalView = Math.abs(pitch) > 50.0f;
 
-        // направление по yaw (8 направлений)
         double rad = Math.toRadians(yaw);
 
         int stepX = (int) Math.round(-Math.sin(rad));
@@ -222,18 +216,9 @@ public class ItemRadiusModule extends ClientModule {
                 double x = startX + (i * stepX);
                 double z = startZ + (i * stepZ);
 
-                AABB part = new AABB(
-                        x,
-                        startY,
-                        z,
-                        x + 1,
-                        startY + 5,
-                        z + 1
-                );
+                AABB part = new AABB(x, startY, z, x + 1, startY + 5, z + 1);
 
-                Color c = isPlayerInsideBox(part)
-                        ? targetFoundColor.getColor()
-                        : driedKelpColor.getColor();
+                Color c = isPlayerInsideBox(part) ? targetFoundColor.getColor() : driedKelpColor.getColor();
 
                 if (fill && fillBuf != null) {
                     drawFilledBox(matrix, fillBuf, camera, part, c, alpha);
@@ -242,11 +227,7 @@ public class ItemRadiusModule extends ClientModule {
                 }
             }
         } else {
-            Vec3 snappedCenter = new Vec3(
-                    startX + 0.5,
-                    startY + 2.5,
-                    startZ + 0.5
-            );
+            Vec3 snappedCenter = new Vec3(startX + 0.5, startY + 2.5, startZ + 0.5);
 
             AABB wall = getKelpWallBox(player, snappedCenter);
 

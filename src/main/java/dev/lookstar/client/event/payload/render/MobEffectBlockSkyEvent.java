@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
 
+ 
 public class MobEffectBlockSkyEvent extends LookStarEvent {
     private final Camera camera;
     private final Entity entity;

@@ -1,5 +1,7 @@
 package dev.lookstar.client.event;
 
+
+
 public class LookStarEvent {
 
     private boolean cancelled;

@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.UUID;
 
+ 
 @Mixin(ClientboundResourcePackPushPacket.class)
 public abstract class ClientboundResourcePackPushPacketMixin {
 

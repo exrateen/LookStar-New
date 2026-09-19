@@ -5,6 +5,7 @@ import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.SpatialAttributeInterpolator;
 import net.minecraft.world.phys.Vec3;
 
+ 
 public class FogEvent extends LookStarEvent {
     private final EnvironmentAttribute<?> attribute;
     private final Vec3 pos;

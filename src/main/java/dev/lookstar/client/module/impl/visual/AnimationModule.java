@@ -26,17 +26,11 @@ import org.joml.Matrix3x2fStack;
 public class AnimationModule extends ClientModule {
 
     private final BooleanSetting tabEnabled = new BooleanSetting("Анимировать Таб", true);
-
     private final BooleanSetting hotbarEnabled = new BooleanSetting("Анимировать Хотбар", true);
-
     private final ModeSetting tabMode = new ModeSetting("Режим Таба", "Scale", "Scale", "Slide");
-
     private final NumberSetting tabDuration = new NumberSetting("Скорость Таба", 100.0, 300.0, 1000.0);
-
     private final NumberSetting hotbarDuration = new NumberSetting("Скорость Хотбара", 50.0, 250.0, 1000.0);
-
     private final Animation tabAnim = new Animation(300, Easing.CIRC_OUT);
-
     private final Animation hotbarAnim = new Animation(250, Easing.CUBIC_OUT);
 
     private int lastSlot = -1;

@@ -3,6 +3,7 @@ package dev.lookstar.client.event.payload.render;
 import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.world.inventory.ClickType;
 
+ 
 public class ContainerClickEvent extends LookStarEvent {
     private final int slot;
     private final int button;

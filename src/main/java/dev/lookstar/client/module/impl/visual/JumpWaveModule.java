@@ -56,12 +56,7 @@ public class JumpWaveModule extends ClientModule {
         boolean onGround = mc.player.onGround();
 
         if (!onGround && wasOnGround && mc.player.getDeltaMovement().y > 0) {
-            waveEffects.add(new WaveEffect(
-                    mc.player.blockPosition().below(),
-                    (long) duration.getValue(),
-                    radius.getValue(),
-                    speed.getValue()
-            ));
+            waveEffects.add(new WaveEffect(mc.player.blockPosition().below(), (long) duration.getValue(), radius.getValue(), speed.getValue()));
         }
         wasOnGround = onGround;
     }
@@ -69,7 +64,7 @@ public class JumpWaveModule extends ClientModule {
     @SubscribeEvent
     public void onRender(WorldRenderEvent event) {
         if (!isState()) return;
-        if (event.getStage() != WorldRenderEvent.Stage.AFTER_LEVEL) return;
+        if (event.getStage() != WorldRenderEvent.Stage.BEFORE_HAND) return;
         if (mc.player == null || mc.level == null) return;
 
         checkJump();
@@ -78,48 +73,85 @@ public class JumpWaveModule extends ClientModule {
         Camera camera = mc.gameRenderer.getMainCamera();
         Vec3 camPos = camera.position();
         PoseStack matrices = event.getMatrices();
-        Matrix4f combined = mode.is("Шейдер") ? getWorldProjectionMatrix(event, camera) : null;
+
+        Matrix4f combined = mode.is("Шейдер") ? event.getWorldProjectionMatrix() : null;
+        if (mode.is("Шейдер") && combined == null) {
+            return;
+        }
 
         WaveRenderer currentRenderer = mode.is("Шейдер") ? shaderRenderer : vanillaRenderer;
 
         synchronized (waveEffects) {
             Iterator<WaveEffect> it = waveEffects.iterator();
+
             currentRenderer.preRender();
 
             while (it.hasNext()) {
                 WaveEffect w = it.next();
+
                 if (w.isExpired()) {
                     it.remove();
                     continue;
                 }
 
-                w.render(matrices, combined, camPos, currentRenderer,
-                        color1.getColor(), color2.getColor(),
-                        fillAlpha.getValue(), shaderType.getCurrentMode());
+                w.render(matrices, combined, camPos, currentRenderer, color1.getColor(), color2.getColor(), fillAlpha.getValue(), shaderType.getCurrentMode());
             }
+
             currentRenderer.postRender();
         }
     }
-
-    private Matrix4f getWorldProjectionMatrix(WorldRenderEvent event, Camera camera) {
-        Matrix4f matrix = event.getWorldProjectionMatrix();
-        return matrix != null ? matrix : calculateCameraProjectionMatrix(camera);
-    }
-
-    private Matrix4f calculateCameraProjectionMatrix(Camera camera) {
-        float fov = mc.gameRenderer.getFov(camera, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), true);
-
-        float aspect = mc.getWindow().getWidth() / (float) mc.getWindow().getHeight();
-        AspectRatioModule aspectModule = LookStarClient.getInstance().getModuleRegistry().getModule(AspectRatioModule.class);
-
-        if (aspectModule != null && aspectModule.isState()) {
-            aspect = (float) aspectModule.ratio.getCurrent();
-        }
-
-        Matrix4f proj = new Matrix4f().setPerspective((float) Math.toRadians(fov), aspect, 0.05f, 1000f);
-        Matrix4f view = new Matrix4f().rotation(camera.rotation().conjugate());
-        return proj.mul(view);
-    }
+//    @SubscribeEvent
+//    public void onRender(WorldRenderEvent event) {
+//        if (!isState()) return;
+//        if (event.getStage() != WorldRenderEvent.Stage.AFTER_LEVEL) return;
+//        if (mc.player == null || mc.level == null) return;
+//
+//        checkJump();
+//        if (waveEffects.isEmpty()) return;
+//
+//        Camera camera = mc.gameRenderer.getMainCamera();
+//        Vec3 camPos = camera.position();
+//        PoseStack matrices = event.getMatrices();
+//        Matrix4f combined = mode.is("Шейдер") ? getWorldProjectionMatrix(event, camera) : null;
+//
+//        WaveRenderer currentRenderer = mode.is("Шейдер") ? shaderRenderer : vanillaRenderer;
+//
+//        synchronized (waveEffects) {
+//            Iterator<WaveEffect> it = waveEffects.iterator();
+//            currentRenderer.preRender();
+//
+//            while (it.hasNext()) {
+//                WaveEffect w = it.next();
+//                if (w.isExpired()) {
+//                    it.remove();
+//                    continue;
+//                }
+//
+//                w.render(matrices, combined, camPos, currentRenderer, color1.getColor(), color2.getColor(), fillAlpha.getValue(), shaderType.getCurrentMode());
+//            }
+//            currentRenderer.postRender();
+//        }
+//    }
+//
+//    private Matrix4f getWorldProjectionMatrix(WorldRenderEvent event, Camera camera) {
+//        Matrix4f matrix = event.getWorldProjectionMatrix();
+//        return matrix != null ? matrix : calculateCameraProjectionMatrix(camera);
+//    }
+//
+//    private Matrix4f calculateCameraProjectionMatrix(Camera camera) {
+//        float fov = mc.gameRenderer.getFov(camera, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), true);
+//
+//        float aspect = mc.getWindow().getWidth() / (float) mc.getWindow().getHeight();
+//        AspectRatioModule aspectModule = LookStarClient.getInstance().getModuleRegistry().getModule(AspectRatioModule.class);
+//
+//        if (aspectModule != null && aspectModule.isState()) {
+//            aspect = (float) aspectModule.ratio.getCurrent();
+//        }
+//
+//        Matrix4f proj = new Matrix4f().setPerspective((float) Math.toRadians(fov), aspect, 0.05f, 1000f);
+//        Matrix4f view = new Matrix4f().rotation(camera.rotation().conjugate());
+//        return proj.mul(view);
+//    }
 
     @Override
     public void onDisable() {

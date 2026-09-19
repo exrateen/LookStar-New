@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
+ 
 public final class CameraSetupEvent extends LookStarEvent {
     private final Level level;
     private final Entity focusedEntity;

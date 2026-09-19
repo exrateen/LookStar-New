@@ -20,6 +20,7 @@ public class MacePredictorModule extends ClientModule {
 
     @SubscribeEvent
     public void onRender2D(HudRenderEvent event) {
+        if (mc.options.hideGui) return;
         Player player = mc.player;
         if (player == null || !this.isState()) return;
 
@@ -36,7 +37,6 @@ public class MacePredictorModule extends ClientModule {
             ItemStack stack = player.getInventory().getItem(i);
 
             if (!stack.isEmpty() && stack.is(Items.MACE)) {
-
                 if (selectedSlot == i) {
                     if (handActiveTime[i] == 0) {
                         handActiveTime[i] = now;

@@ -5,6 +5,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
 
+ 
 public final class StatusEffectQueryEvent extends LookStarEvent {
     private final LivingEntity entity;
     private final Holder<MobEffect> effect;

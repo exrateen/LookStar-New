@@ -2,7 +2,7 @@ package dev.lookstar.client.gui.clickgui.components.impl;
 
 import dev.lookstar.client.gui.clickgui.components.SettingControl;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
-import dev.lookstar.client.render.GuiRenderer;
+import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
@@ -15,7 +15,11 @@ import static dev.lookstar.client.gui.clickgui.ClickGuiStyle.TEXT_COLOR;
 public class BooleanSettingControl extends SettingControl {
     public BooleanSettingControl(BooleanSetting s) {
         super(s);
-        this.height = 16f;
+    }
+
+    @Override
+    public float getHeight() {
+        return 16f;
     }
 
     @Override

@@ -13,7 +13,7 @@ public abstract class Command {
     private final String desc;
     private final String syntax;
 
-    public Command() {
+    protected Command() {
         CommandInfo info = this.getClass().getAnnotation(CommandInfo.class);
         Objects.requireNonNull(info, "CommandInfo annotation is missing on " + this.getClass().getSimpleName());
         this.name = info.name();

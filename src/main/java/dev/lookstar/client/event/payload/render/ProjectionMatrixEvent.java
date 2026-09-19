@@ -3,6 +3,7 @@ package dev.lookstar.client.event.payload.render;
 import dev.lookstar.client.event.LookStarEvent;
 import org.joml.Matrix4f;
 
+ 
 public final class ProjectionMatrixEvent extends LookStarEvent {
     private final float fovDegrees;
     private final float renderDistance;

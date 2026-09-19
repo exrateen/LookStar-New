@@ -8,6 +8,7 @@ import dev.lookstar.client.module.api.ClientModule;
 import java.util.List;
 import java.util.stream.Collectors;
 
+ 
 @CommandInfo(name = "toggle", description = "Переключает состояние модуля", syntax = ".toggle <module>")
 public class ToggleCommand extends Command {
 

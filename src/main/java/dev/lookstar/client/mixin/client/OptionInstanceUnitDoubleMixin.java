@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
+ 
 @Mixin(OptionInstance.UnitDouble.class)
 public abstract class OptionInstanceUnitDoubleMixin {
 

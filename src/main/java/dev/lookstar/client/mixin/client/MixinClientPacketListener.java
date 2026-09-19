@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Автор exrateen
  * Дата создания: 19.06.2026, в 18:27
  */
+
+ 
 @Mixin(ClientPacketListener.class)
 public class MixinClientPacketListener {
 

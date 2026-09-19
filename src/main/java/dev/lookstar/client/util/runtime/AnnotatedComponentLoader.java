@@ -1,6 +1,6 @@
 package dev.lookstar.client.util.runtime;
 
-import net.fabricmc.loader.api.FabricLoader;
+  import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import org.objectweb.asm.*;
 
@@ -17,6 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
+ 
 public final class AnnotatedComponentLoader {
     private static final MethodHandles.Lookup LOOKUP = MethodHandles.lookup();
     private static final Map<PackageScanKey, List<ClassCandidate>> SCAN_CACHE = new ConcurrentHashMap<>();
@@ -40,9 +41,7 @@ public final class AnnotatedComponentLoader {
         Objects.requireNonNull(order, "order");
         Objects.requireNonNull(componentLabel, "componentLabel");
 
-        ModContainer modContainer = FabricLoader.getInstance()
-                .getModContainer(modId)
-                .orElseThrow(() -> new IllegalStateException("Could not resolve Fabric mod container for " + modId));
+        ModContainer modContainer = FabricLoader.getInstance().getModContainer(modId).orElseThrow(() -> new IllegalStateException("Could not resolve Fabric mod container for " + modId));
 
         String packagePath = basePackage.replace('.', '/');
         ClassLoader classLoader = AnnotatedComponentLoader.class.getClassLoader();

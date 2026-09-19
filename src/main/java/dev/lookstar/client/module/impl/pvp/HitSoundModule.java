@@ -20,11 +20,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
-@SuppressWarnings("unused")
 @ModuleMetadata(name = "HitSound", description = "Проигрывает выбранный звук при ударе", category = ModuleCategory.PVP)
 public class HitSoundModule extends ClientModule {
 
-    private final ModeSetting sound = new ModeSetting("Звук", "None", "Crits", "Crunch", "Bell", "Bubble", "Pop", "Bonk", "Crits2", "Uwu", "Moan","VineBoom","Huh","Bwomp","Belt","Gazonk");
+    private final ModeSetting sound = new ModeSetting("Звук", "None", "Crits", "Crunch", "Bell", "Bubble", "Pop", "Bonk", "Crits2", "Uwu", "Moan", "VineBoom", "Huh", "Bwomp", "Belt", "Gazonk", "pancats");
     private final NumberSetting volume = new NumberSetting("Громкость", 1.0, 100.0, 100.0);
     private final NumberSetting pitch = new NumberSetting("Питч (Тон)", 0.5, 1.0, 2.0);
     private final BooleanSetting critOnly = new BooleanSetting("Только криты", false);
@@ -46,6 +45,7 @@ public class HitSoundModule extends ClientModule {
         labelToFile.put("Bwomp", "bwomp");
         labelToFile.put("Belt", "belt");
         labelToFile.put("Gazonk", "gazonk");
+        labelToFile.put("Pancats", "pancats");
 
         addSettings(sound, volume, pitch, critOnly, cancelVanilla);
     }
@@ -64,6 +64,8 @@ public class HitSoundModule extends ClientModule {
             String fileName;
             if (selected.equalsIgnoreCase("Moan")) {
                 fileName = "moan" + (random.nextInt(4) + 1);
+            } else if (selected.equalsIgnoreCase("pancats")) {
+                fileName = "boykisser/boykisser-" + (random.nextInt(6) + 1);
             } else {
                 fileName = labelToFile.getOrDefault(selected, selected.toLowerCase());
             }
@@ -73,14 +75,7 @@ public class HitSoundModule extends ClientModule {
 
             float minecraftVolume = (float) (volume.getValue() / 100.0);
 
-            mc.level.playSound(
-                    mc.player,
-                    mc.player.getX(), mc.player.getY(), mc.player.getZ(),
-                    soundEvent,
-                    SoundSource.PLAYERS,
-                    minecraftVolume,
-                    pitch.getValue()
-            );
+            mc.level.playSound(mc.player, mc.player.getX(), mc.player.getY(), mc.player.getZ(), soundEvent, SoundSource.PLAYERS, minecraftVolume, pitch.getValue());
         }
     }
 
@@ -92,11 +87,7 @@ public class HitSoundModule extends ClientModule {
         String path = event.getSound().getIdentifier().getPath();
 
         if (path.contains("entity.player.attack")) {
-            double distanceSq = mc.player.distanceToSqr(
-                    event.getSound().getX(),
-                    event.getSound().getY(),
-                    event.getSound().getZ()
-            );
+            double distanceSq = mc.player.distanceToSqr(event.getSound().getX(), event.getSound().getY(), event.getSound().getZ());
 
             if (distanceSq < 1.0) {
                 if (critOnly.isEnabled()) {
@@ -111,7 +102,6 @@ public class HitSoundModule extends ClientModule {
     }
 
     private boolean isCritical(Player p) {
-        return p.fallDistance > 0.0F && !p.onGround() && !p.onClimbable() && !p.isInWater()
-                && !p.hasEffect(MobEffects.BLINDNESS) && !p.isPassenger();
+        return p.fallDistance > 0.0F && !p.onGround() && !p.onClimbable() && !p.isInWater() && !p.hasEffect(MobEffects.BLINDNESS) && !p.isPassenger();
     }
 }

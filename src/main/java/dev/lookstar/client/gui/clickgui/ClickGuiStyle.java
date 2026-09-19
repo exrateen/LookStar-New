@@ -62,15 +62,13 @@ public class ClickGuiStyle {
 
 
     public static int mix(int color1, int color2, float ratio) {
-        Color c1 = new Color(color1, true);
-        Color c2 = new Color(color2, true);
         float r = Math.max(0, Math.min(1, ratio));
 
-        int red = (int) (c1.getRed() + (c2.getRed() - c1.getRed()) * r);
-        int green = (int) (c1.getGreen() + (c2.getGreen() - c1.getGreen()) * r);
-        int blue = (int) (c1.getBlue() + (c2.getBlue() - c1.getBlue()) * r);
-        int alpha = (int) (c1.getAlpha() + (c2.getAlpha() - c1.getAlpha()) * r);
+        int red = (int) (((color1 >> 16) & 0xFF) + ((((color2 >> 16) & 0xFF) - ((color1 >> 16) & 0xFF)) * r));
+        int green = (int) (((color1 >> 8) & 0xFF) + ((((color2 >> 8) & 0xFF) - ((color1 >> 8) & 0xFF)) * r));
+        int blue = (int) ((color1 & 0xFF) + (((color2 & 0xFF) - (color1 & 0xFF)) * r));
+        int alpha = (int) (((color1 >> 24) & 0xFF) + ((((color2 >> 24) & 0xFF) - ((color1 >> 24) & 0xFF)) * r));
 
-        return new Color(red, green, blue, alpha).getRGB();
+        return (alpha << 24) | (red << 16) | (green << 8) | blue;
     }
 }

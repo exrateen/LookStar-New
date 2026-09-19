@@ -5,6 +5,7 @@ import dev.lookstar.client.command.api.Command;
 import dev.lookstar.client.command.api.CommandInfo;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
 
+ 
 @CommandInfo(name = "help", description = "Выводит список всех доступных команд", syntax = ".help")
 public class HelpCommand extends Command {
 

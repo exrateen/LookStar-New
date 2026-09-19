@@ -2,9 +2,10 @@ package dev.lookstar.client.event.payload.render;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+ 
 public class ChatKeyEvent extends LookStarEvent {
-    private final int key; // Было keyCode
-    private final int scancode; // Было scanCode
+    private final int key;
+    private final int scancode;
     private final int modifiers;
 
     public ChatKeyEvent(final int key, final int scancode, final int modifiers) {

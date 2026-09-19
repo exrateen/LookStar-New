@@ -5,6 +5,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
+ 
 public class HeldItemTransformEvent extends LookStarEvent {
     PoseStack matrices;
     ItemStack stack;

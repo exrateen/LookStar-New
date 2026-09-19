@@ -9,14 +9,9 @@ import java.util.regex.Pattern;
 
 public final class EventManager {
 
-    private static final Pattern NEXT_EVENT_PATTERN =
-            Pattern.compile("(\\d+)\\s*мин\\s*(\\d+)\\s*сек");
-
-    private static final Pattern EVENT_PATTERN =
-            Pattern.compile("\\[([^\\]]+)]");
-
-    private static final Pattern COORD_PATTERN =
-            Pattern.compile("(-?\\d+)\\s+(-?\\d+)\\s+(-?\\d+)");
+    private static final Pattern NEXT_EVENT_PATTERN = Pattern.compile("(\\d+)\\s*мин\\s*(\\d+)\\s*сек");
+    private static final Pattern EVENT_PATTERN = Pattern.compile("\\[([^\\]]+)]");
+    private static final Pattern COORD_PATTERN = Pattern.compile("(-?\\d+)\\s+(-?\\d+)\\s+(-?\\d+)");
 
     private final List<ActiveEvent> activeEvents = new CopyOnWriteArrayList<>();
 
@@ -71,15 +66,7 @@ public final class EventManager {
 
         activeEvents.removeIf(event -> event.type() == type);
 
-        activeEvents.add(
-                new ActiveEvent(
-                        type,
-                        Integer.parseInt(coordMatcher.group(1)),
-                        Integer.parseInt(coordMatcher.group(2)),
-                        Integer.parseInt(coordMatcher.group(3)),
-                        System.currentTimeMillis()
-                )
-        );
+        activeEvents.add(new ActiveEvent(type, Integer.parseInt(coordMatcher.group(1)), Integer.parseInt(coordMatcher.group(2)), Integer.parseInt(coordMatcher.group(3)), System.currentTimeMillis()));
     }
 
     public List<ActiveEvent> getActiveEvents() {
@@ -90,9 +77,7 @@ public final class EventManager {
 
         clearExpired();
 
-        return activeEvents.isEmpty()
-                ? null
-                : activeEvents.getFirst();
+        return activeEvents.isEmpty() ? null : activeEvents.getFirst();
     }
 
     public long getNextEventRemaining() {
@@ -101,8 +86,7 @@ public final class EventManager {
             return -1;
         }
 
-        long remaining =
-                nextEventDelay - (System.currentTimeMillis() - nextEventTimestamp);
+        long remaining = nextEventDelay - (System.currentTimeMillis() - nextEventTimestamp);
 
         return Math.max(remaining, 0);
     }
@@ -111,13 +95,10 @@ public final class EventManager {
 
         long now = System.currentTimeMillis();
 
-        activeEvents.removeIf(event ->
-                now - event.spawnTime() >= event.type().getDuration()
-        );
+        activeEvents.removeIf(event -> now - event.spawnTime() >= event.type().getDuration());
     }
 
     private String sanitize(String text) {
-
         return text.replace("\n", " ")
                 .replaceAll("[^\\p{L}\\p{N}\\s\\[\\]:.-]", "")
                 .replaceAll("\\s{2,}", " ")

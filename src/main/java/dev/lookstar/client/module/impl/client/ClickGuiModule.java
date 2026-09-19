@@ -1,6 +1,7 @@
 package dev.lookstar.client.module.impl.client;
 
 import dev.lookstar.client.gui.clickgui.ClickGuiScreen;
+import dev.lookstar.client.gui.csgui.CsGuiScreen;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
@@ -18,6 +19,7 @@ public class ClickGuiModule extends ClientModule {
 
     public final KeyBindSetting key = new KeyBindSetting("Бинд", GLFW.GLFW_KEY_RIGHT_SHIFT, true);
 
+    public final ModeSetting guiType = new ModeSetting("Стиль GUI", "Modern", "Modern","CS:GO");
 
     public final BooleanSetting guiSounds = new BooleanSetting("Звуки GUI", true);
     public final BooleanSetting toggleSounds = new BooleanSetting("Звуки модулей", true);
@@ -27,23 +29,19 @@ public class ClickGuiModule extends ClientModule {
 
     public ClickGuiModule() {
         INSTANCE = this;
-        addSettings(key, soundMode, toggleSounds, guiVolume,moduleVolume, guiSounds);
+        addSettings(key, guiType, soundMode, toggleSounds, guiVolume,moduleVolume, guiSounds);
     }
 
     @Override
     public void toggle() {
-        if (mc.screen instanceof ClickGuiScreen) {
+        if (mc.screen instanceof ClickGuiScreen || mc.screen instanceof CsGuiScreen) {
             mc.setScreen(null);
         } else {
-            mc.setScreen(new ClickGuiScreen());
+            boolean csgo = guiType.getCurrentMode().equals("CS:GO");
+            mc.setScreen(csgo ? new CsGuiScreen() : new ClickGuiScreen());
             GuiSoundPlayer.playGuiSound(true);
         }
     }
-//    @Override
-//    public void toggle() {
-//        // Просто открываем GUI, минуя setState(true) и ModuleEffectHandler
-//        mc.execute(() -> mc.setScreen(new ClickGuiScreen()));
-//    }
 
     @Override
     public void onEnable() {

@@ -10,7 +10,7 @@ import net.minecraft.core.ClientAsset;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerSkin;
 
-@ModuleMetadata(name = "Cape", description = "Включает кастомный плащ и элитру LookStar для вашего персонажа", category = ModuleCategory.CLIENT)
+@ModuleMetadata(name = "Cape", description = "Включает кастомный плащ и элитру", category = ModuleCategory.CLIENT)
 public class CapeModule extends ClientModule {
 
     private static final Identifier LOOKSTAR_CAPE_ID = Identifier.fromNamespaceAndPath("lookstar", "capes/lookstar_cape");

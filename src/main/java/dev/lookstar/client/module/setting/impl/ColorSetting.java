@@ -21,6 +21,15 @@ public class ColorSetting extends ModuleSetting {
         return new Color(color, true);
     }
 
+    public int getColorARGB() {
+        return this.color;
+    }
+
+    public void setColorARGB(int argb) {
+        this.color = argb;
+        triggerSave();
+    }
+
     public void setColor(Color color) {
         this.color = color.getRGB();
         triggerSave();

@@ -2,6 +2,7 @@ package dev.lookstar.client.event.payload.render.item;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+ 
 public class CurrentSwingDurationEvent extends LookStarEvent {
     private float animation;
 

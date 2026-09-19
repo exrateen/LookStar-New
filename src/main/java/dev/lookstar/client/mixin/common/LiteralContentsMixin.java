@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+ 
 @Mixin(PlainTextContents.LiteralContents.class)
 public class LiteralContentsMixin {
 

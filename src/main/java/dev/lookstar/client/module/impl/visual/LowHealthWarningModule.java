@@ -12,25 +12,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import org.joml.Matrix3x2fStack;
 
-@ModuleMetadata(
-        name = "LowHealthWarning",
-        description = "Shows warning above crosshair on low hp",
-        category = ModuleCategory.VISUAL
-)
+@ModuleMetadata(name = "LowHealthWarning", description = "Shows warning above crosshair on low hp", category = ModuleCategory.VISUAL)
 public class LowHealthWarningModule extends ClientModule {
 
-    private static final Identifier HEART_BG =
-            Identifier.withDefaultNamespace("textures/gui/sprites/hud/heart/container.png");
+    private static final Identifier HEART_BG = Identifier.withDefaultNamespace("textures/gui/sprites/hud/heart/container.png");
+    private static final Identifier HEART_HALF = Identifier.withDefaultNamespace("textures/gui/sprites/hud/heart/half.png");
 
-    private static final Identifier HEART_HALF =
-            Identifier.withDefaultNamespace("textures/gui/sprites/hud/heart/half.png");
-
-
-    public final NumberSetting healthThreshold =
-            new NumberSetting("Health", 1, 10, 20);
-
-    public final NumberSetting size =
-            new NumberSetting("Size", 8, 18, 40);
+    public final NumberSetting healthThreshold = new NumberSetting("Health", 1, 10, 20);
+    public final NumberSetting size = new NumberSetting("Size", 8, 18, 40);
 
 
     private float alpha;
@@ -61,9 +50,7 @@ public class LowHealthWarningModule extends ClientModule {
 
         int iconSize = (int) size.getValue();
 
-        float pulse = shouldShow
-                ? 1.0f + (float) Math.sin(System.currentTimeMillis() / 120.0) * 0.12f
-                : 1.0f;
+        float pulse = shouldShow ? 1.0f + (float) Math.sin(System.currentTimeMillis() / 120.0) * 0.12f : 1.0f;
 
         Matrix3x2fStack matrices = context.pose();
         matrices.pushMatrix();
@@ -74,25 +61,9 @@ public class LowHealthWarningModule extends ClientModule {
         int alphaInt = (int) (alpha * 255);
         int color = ARGB.color(alphaInt, 255, 255, 255);
 
-        context.blit(
-                RenderPipelines.GUI_TEXTURED,
-                HEART_BG,
-                -iconSize / 2, -iconSize / 2,
-                0, 0,
-                iconSize, iconSize,
-                iconSize, iconSize,
-                color
-        );
+        context.blit(RenderPipelines.GUI_TEXTURED, HEART_BG, -iconSize / 2, -iconSize / 2, 0, 0, iconSize, iconSize, iconSize, iconSize, color);
 
-        context.blit(
-                RenderPipelines.GUI_TEXTURED,
-                HEART_HALF,
-                -iconSize / 2, -iconSize / 2,
-                0, 0,
-                iconSize, iconSize,
-                iconSize, iconSize,
-                color
-        );
+        context.blit(RenderPipelines.GUI_TEXTURED, HEART_HALF, -iconSize / 2, -iconSize / 2, 0, 0, iconSize, iconSize, iconSize, iconSize, color);
 
         matrices.popMatrix();
     }

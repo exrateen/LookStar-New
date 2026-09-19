@@ -52,11 +52,7 @@ public class LiquidGlassRenderPipeline {
         dataBuffer = MemoryUtil.memAlloc(UNIFORM_SIZE);
     }
 
-    public static void draw(Matrix4f matrix, float x, float y, float width, float height,
-                            float radiusTl, float radiusTr, float radiusBr, float radiusBl,
-                            int color, float globalAlpha, float fresnelPower, int fresnelColor, float baseAlpha,
-                            boolean fresnelInvert, float fresnelMix, float distortStrength, float squirt, float z) {
-
+    public static void draw(Matrix4f matrix, float x, float y, float width, float height, float radiusTl, float radiusTr, float radiusBr, float radiusBl, int color, float globalAlpha, float fresnelPower, int fresnelColor, float baseAlpha, boolean fresnelInvert, float fresnelMix, float distortStrength, float squirt, float z) {
         if (pipeline == null)
             init();
         if (pipeline == null || uniformBuffer == null || dataBuffer == null)

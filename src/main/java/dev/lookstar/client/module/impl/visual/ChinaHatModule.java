@@ -15,11 +15,13 @@ public class ChinaHatModule extends ClientModule {
     public final ColorSetting color1 = new ColorSetting("Цвет 1", new Color(131, 166, 232, 100));
     public final ColorSetting color2 = new ColorSetting("Цвет 2", new Color(100, 200, 255, 100));
     public final NumberSetting speedanim = new NumberSetting("Скорость анимации", 0.01, 0.05, 10.0);
+    public final BooleanSetting self = new BooleanSetting("На себя", true);
+    public final BooleanSetting friends = new BooleanSetting("На друзей", true);
     public final BooleanSetting onlyF5 = new BooleanSetting("Только F5", true);
 
     public ChinaHatModule() {
         instance = this;
-        addSettings(color1, color2, speedanim, onlyF5);
+        addSettings(color1, color2, speedanim, self, friends, onlyF5);
     }
 
     public static ChinaHatModule getInstance() {

@@ -2,7 +2,6 @@ package dev.lookstar.client.module.impl.visual.particles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import dev.lookstar.client.module.impl.visual.worldparticles.ParticleRenderer;
 import dev.lookstar.client.render.LookStarRenderPipelines;
 import dev.lookstar.client.util.animation.Animation;
@@ -21,6 +20,8 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class Particle3D {
     private static final Minecraft mc = Minecraft.getInstance();
+    private static final Matrix4f SCRATCH_MATRIX = new Matrix4f();
+    private static final BlockPos.MutableBlockPos SCRATCH_POS = new BlockPos.MutableBlockPos();
 
 
     private static final ParticleMode[] RANDOM_MODES = {
@@ -66,7 +67,6 @@ public class Particle3D {
             ParticleMode.SNOWBLAST1,
             ParticleMode.SNOWBRICH1
     };
-//    private static final ParticleMode[] RANDOM_MODES = {ParticleMode.CUBES, ParticleMode.CROWN, ParticleMode.CUBE_BLAST, ParticleMode.DOLLAR, ParticleMode.HEART, ParticleMode.LIGHTNING, ParticleMode.LINE, ParticleMode.RHOMBUS, ParticleMode.SNOWFLAKE, ParticleMode.STAR, ParticleMode.STAR_ALT, ParticleMode.TRIANGLE};
     private static final Identifier TEXTURE_CROWN = Identifier.fromNamespaceAndPath("lookstar", "textures/particles/world/crown.png");
     private static final Identifier TEXTURE_CUBE_BLAST = Identifier.fromNamespaceAndPath("lookstar", "textures/particles/world/cube_blast.png");
     private static final Identifier TEXTURE_DOLLAR = Identifier.fromNamespaceAndPath("lookstar", "textures/particles/world/dollar.png");
@@ -171,15 +171,13 @@ public class Particle3D {
         return this;
     }
 
-    public void update() {
-        long now = System.currentTimeMillis();
+    public void update(long now) {
         this.lastX = this.x;
         this.lastY = this.y;
         this.lastZ = this.z;
         if (physicsEnabled) {
             this.velocityY -= gravityStrength;
         }
-//        this.velocityY -= gravityStrength;
         if (collidesWithWorld && mc.level != null) {
             if (this.isHit(this.x + this.velocityX, this.y, this.z)) {
                 this.velocityX *= -0.8;
@@ -220,8 +218,8 @@ public class Particle3D {
 
     private boolean isHit(double px, double py, double pz) {
         if (mc.level == null) return false;
-        BlockPos pos = BlockPos.containing(px, py, pz);
-        return mc.level.getBlockState(pos).isCollisionShapeFullBlock(mc.level, pos);
+        SCRATCH_POS.set(px, py, pz);
+        return mc.level.getBlockState(SCRATCH_POS).isCollisionShapeFullBlock(mc.level, SCRATCH_POS);
     }
 
     public boolean isDead() {
@@ -268,12 +266,10 @@ public class Particle3D {
         };
     }
 
-    public void render(PoseStack matrices, MultiBufferSource immediate, float glowRadius, float partialTicks) {
+    public void render(PoseStack matrices, MultiBufferSource immediate, float glowRadius, float partialTicks,
+                       Vec3 cameraPos, float cameraYaw, float cameraPitch, float rotationAnim) {
         float alpha = this.getAlpha();
         if (alpha <= 0.01F) return;
-        Vec3 cameraPos = mc.gameRenderer.getMainCamera().position();
-        float cameraYaw = mc.gameRenderer.getMainCamera().yRot();
-        float cameraPitch = mc.gameRenderer.getMainCamera().xRot();
         double lerpX = Mth.lerp(partialTicks, this.lastX, this.x);
         double lerpY = Mth.lerp(partialTicks, this.lastY, this.y);
         double lerpZ = Mth.lerp(partialTicks, this.lastZ, this.z);
@@ -281,33 +277,28 @@ public class Particle3D {
         float relY = (float) (lerpY - cameraPos.y);
         float relZ = (float) (lerpZ - cameraPos.z);
         if (actualMode == ParticleMode.CUBES) {
-            renderCube(matrices, immediate, relX, relY, relZ, alpha, glowRadius, cameraYaw, cameraPitch);
+            renderCube(matrices, immediate, relX, relY, relZ, alpha, glowRadius, cameraYaw, cameraPitch, rotationAnim);
         } else {
             renderTextured(matrices, immediate, relX, relY, relZ, alpha, glowRadius, cameraYaw, cameraPitch);
         }
     }
 
-    private void renderCube(PoseStack matrices, MultiBufferSource immediate, float relX, float relY, float relZ, float alpha, float glowRadius, float cameraYaw, float cameraPitch) {
-        long now = System.currentTimeMillis();
-        float rotationAnim = (float) (now % 9000L) / 9000.0F * 360.0F;
+    private void renderCube(PoseStack matrices, MultiBufferSource immediate, float relX, float relY, float relZ, float alpha, float glowRadius, float cameraYaw, float cameraPitch, float rotationAnim) {
         float size = scale * 0.25F;
         float rotY = rotationAnim + this.phase;
         float rotX = rotationAnim * 0.5F;
-        matrices.pushPose();
-        matrices.translate(relX, relY, relZ);
-        matrices.mulPose(Axis.YP.rotationDegrees(rotY));
-        matrices.mulPose(Axis.XP.rotationDegrees(rotX));
-        Matrix4f mat = matrices.last().pose();
-        ParticleRenderer.drawCube(immediate.getBuffer(ParticleRenderer.getQuadsLayer()), mat, ColorUtil.multAlpha(color, alpha * 0.2F), size);
-        ParticleRenderer.drawLines(immediate.getBuffer(ParticleRenderer.getLinesLayer()), mat, ColorUtil.multAlpha(color, alpha * 0.4F), size);
-        matrices.popPose();
-        matrices.pushPose();
-        matrices.translate(relX, relY, relZ);
-        matrices.mulPose(Axis.YP.rotationDegrees(-cameraYaw));
-        matrices.mulPose(Axis.XP.rotationDegrees(cameraPitch));
-        Matrix4f gMat = matrices.last().pose();
-        renderGlowEffect(immediate, gMat, ColorUtil.multAlpha(color, alpha), alpha, size * glowRadius, size * (glowRadius / 3.0F));
-        matrices.popPose();
+        Matrix4f base = matrices.last().pose();
+        SCRATCH_MATRIX.set(base);
+        SCRATCH_MATRIX.translate(relX, relY, relZ);
+        SCRATCH_MATRIX.rotateY((float) Math.toRadians(rotY));
+        SCRATCH_MATRIX.rotateX((float) Math.toRadians(rotX));
+        ParticleRenderer.drawCube(immediate.getBuffer(ParticleRenderer.getQuadsLayer()), SCRATCH_MATRIX, ColorUtil.multAlpha(color, alpha * 0.2F), size);
+        ParticleRenderer.drawLines(immediate.getBuffer(ParticleRenderer.getLinesLayer()), SCRATCH_MATRIX, ColorUtil.multAlpha(color, alpha * 0.4F), size);
+        SCRATCH_MATRIX.set(base);
+        SCRATCH_MATRIX.translate(relX, relY, relZ);
+        SCRATCH_MATRIX.rotateY((float) Math.toRadians(-cameraYaw));
+        SCRATCH_MATRIX.rotateX((float) Math.toRadians(cameraPitch));
+        renderGlowEffect(immediate, SCRATCH_MATRIX, ColorUtil.multAlpha(color, alpha), alpha, size * glowRadius, size * (glowRadius / 3.0F));
     }
 
     private void renderTextured(PoseStack matrices, MultiBufferSource immediate, float relX, float relY, float relZ, float alpha, float glowRadius, float cameraYaw, float cameraPitch) {
@@ -319,27 +310,26 @@ public class Particle3D {
         int g = (glowCol >> 8) & 255;
         int b = glowCol & 255;
         int a = (int) (255 * alpha);
-        matrices.pushPose();
-        matrices.translate(relX, relY, relZ);
-        matrices.mulPose(Axis.YP.rotationDegrees(-cameraYaw));
-        matrices.mulPose(Axis.XP.rotationDegrees(cameraPitch));
-        if (spinning) matrices.mulPose(Axis.ZP.rotationDegrees(rotation));
-        Matrix4f mat = matrices.last().pose();
+        Matrix4f base = matrices.last().pose();
+        SCRATCH_MATRIX.set(base);
+        SCRATCH_MATRIX.translate(relX, relY, relZ);
+        SCRATCH_MATRIX.rotateY((float) Math.toRadians(-cameraYaw));
+        SCRATCH_MATRIX.rotateX((float) Math.toRadians(cameraPitch));
+        if (spinning) {
+            SCRATCH_MATRIX.rotateZ((float) Math.toRadians(rotation));
+        }
         RenderType layer = LookStarRenderPipelines.WORLD_PARTICLES_GLOW.apply(texture);
         VertexConsumer buffer = immediate.getBuffer(layer);
         float half = size / 2.0F;
-        buffer.addVertex(mat, -half, -half, 0).setUv(0, 0).setColor(r, g, b, a);
-        buffer.addVertex(mat, -half, half, 0).setUv(0, 1).setColor(r, g, b, a);
-        buffer.addVertex(mat, half, half, 0).setUv(1, 1).setColor(r, g, b, a);
-        buffer.addVertex(mat, half, -half, 0).setUv(1, 0).setColor(r, g, b, a);
-        matrices.popPose();
-        matrices.pushPose();
-        matrices.translate(relX, relY, relZ);
-        matrices.mulPose(Axis.YP.rotationDegrees(-cameraYaw));
-        matrices.mulPose(Axis.XP.rotationDegrees(cameraPitch));
-        Matrix4f gMat = matrices.last().pose();
-        renderGlowEffect(immediate, gMat, glowCol, alpha, size * glowRadius * 0.5F, size * glowRadius * 0.2F);
-        matrices.popPose();
+        buffer.addVertex(SCRATCH_MATRIX, -half, -half, 0).setUv(0, 0).setColor(r, g, b, a);
+        buffer.addVertex(SCRATCH_MATRIX, -half, half, 0).setUv(0, 1).setColor(r, g, b, a);
+        buffer.addVertex(SCRATCH_MATRIX, half, half, 0).setUv(1, 1).setColor(r, g, b, a);
+        buffer.addVertex(SCRATCH_MATRIX, half, -half, 0).setUv(1, 0).setColor(r, g, b, a);
+        SCRATCH_MATRIX.set(base);
+        SCRATCH_MATRIX.translate(relX, relY, relZ);
+        SCRATCH_MATRIX.rotateY((float) Math.toRadians(-cameraYaw));
+        SCRATCH_MATRIX.rotateX((float) Math.toRadians(cameraPitch));
+        renderGlowEffect(immediate, SCRATCH_MATRIX, glowCol, alpha, size * glowRadius * 0.5F, size * glowRadius * 0.2F);
     }
 
     private void renderGlowEffect(MultiBufferSource immediate, Matrix4f matrix, int color, float alpha, float sizePrimary, float sizeSecondary) {

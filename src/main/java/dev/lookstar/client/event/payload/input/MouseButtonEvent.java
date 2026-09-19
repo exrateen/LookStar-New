@@ -2,6 +2,7 @@ package dev.lookstar.client.event.payload.input;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+ 
 public class MouseButtonEvent extends LookStarEvent {
     private final int button;
     private final int action;

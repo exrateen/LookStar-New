@@ -2,6 +2,7 @@ package dev.lookstar.client.event.payload.game;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+ 
 public final class RainLevelEvent extends LookStarEvent {
     private final float delta;
     private float rainLevel;

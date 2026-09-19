@@ -6,7 +6,7 @@ import dev.lookstar.client.command.api.CommandInfo;
 import dev.lookstar.client.module.impl.visual.WaypointModule;
 import net.minecraft.world.phys.Vec3;
 
-@CommandInfo(name = "gps", description = "Устанавливает точку назначения с названием", syntax = ".gps <name> <x> <y> <z> | .gps off")
+@CommandInfo(name = "gps", description = "Устанавливает точку назначения с названием", syntax = ",gps <name> <x> <y> <z> | ,gps off")
 public class GpsCommand extends Command {
 
     @Override
@@ -51,6 +51,7 @@ public class GpsCommand extends Command {
             }
 
             sendMessage(String.format("GPS [§b%s§f] установлен на: §b%.1f %.1f %.1f", name, x, y, z));
+            sendMessage("§eЧтобы выключить, напиши: §f,gps off");
         } catch (NumberFormatException e) {
             error("Координаты должны быть числами!");
         }

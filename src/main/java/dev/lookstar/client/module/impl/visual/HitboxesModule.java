@@ -11,7 +11,7 @@ import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
-import dev.lookstar.client.render.WorldRenderQueue;
+import dev.lookstar.client.render.world.WorldRenderQueue;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer;

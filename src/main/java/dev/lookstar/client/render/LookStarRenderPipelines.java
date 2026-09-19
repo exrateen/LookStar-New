@@ -3,6 +3,7 @@ package dev.lookstar.client.render;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;
+import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -25,6 +26,7 @@ public class LookStarRenderPipelines {
                     .withSampler("Sampler0")
                     .withBlend(BlendFunction.LIGHTNING)
                     .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
+                    .withDepthWrite(false)
                     .withCull(false)
                     .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
                     .build()
@@ -85,6 +87,30 @@ public class LookStarRenderPipelines {
                         .bufferSize(1536)
                         .createRenderSetup();
                 return RenderType.create("wtex", setup);
+            });
+
+    public static final RenderPipeline GHOSTS_ESP_SMOKE_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+                    .withLocation("pipeline/wtex_smoke")
+                    .withVertexShader("core/position_tex_color")
+                    .withFragmentShader("core/position_tex_color")
+                    .withSampler("Sampler0")
+                    .withBlend(BlendFunction.TRANSLUCENT)
+                    .withDepthTestFunction(DepthTestFunction.LESS_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withCull(false)
+                    .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
+                    .build()
+    );
+
+    public static final Function<Identifier, RenderType> GHOSTS_ESP_SMOKE =
+            Util.memoize(texture -> {
+                RenderSetup setup = RenderSetup.builder(GHOSTS_ESP_SMOKE_PIPELINE)
+                        .withTexture("Sampler0", texture)
+                        .sortOnUpload()
+                        .bufferSize(1536)
+                        .createRenderSetup();
+                return RenderType.create("wtex_smoke", setup);
             });
 
     public static final RenderPipeline CHAIN_ESP_PIPELINE = RenderPipelines.register(
@@ -364,6 +390,27 @@ public class LookStarRenderPipelines {
                 return RenderType.create("romb_always", setup);
             });
 
+    public static final RenderPipeline CUBE_FILLED_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+                    .withLocation(Identifier.fromNamespaceAndPath("lookstar", "pipeline/esp_cube_filled"))
+                    .withVertexShader("core/position_color")
+                    .withFragmentShader("core/position_color")
+                    .withBlend(BlendFunction.TRANSLUCENT)
+                    .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withCull(false)
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+                    .build()
+    );
+
+    public static final RenderType CUBE_FILLED = RenderType.create(
+            "esp_cube_filled",
+            RenderSetup.builder(CUBE_FILLED_PIPELINE)
+                    .sortOnUpload()
+                    .bufferSize(8192)
+                    .createRenderSetup()
+    );
+
     public static final RenderPipeline PARTICLE_PIPELINE = RenderPipelines.register(
             RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
                     .withLocation("pipeline/wtex")
@@ -388,4 +435,173 @@ public class LookStarRenderPipelines {
 
                 return RenderType.create("wparticles", setup);
             });
+    private static final RenderPipeline FILL_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+                    .withLocation("pipeline/backsword_fill")
+                    .withVertexShader("core/position_color")
+                    .withFragmentShader("core/position_color")
+                    .withBlend(BlendFunction.TRANSLUCENT)
+                    .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withCull(false)
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+                    .build()
+    );
+    public static final RenderType FILL_TYPE = RenderType.create("backsword_fill", RenderSetup.builder(FILL_PIPELINE).sortOnUpload().bufferSize(8192).createRenderSetup());
+
+    private static final RenderPipeline GLOW_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+                    .withLocation("pipeline/backsword_glow")
+                    .withVertexShader("core/position_color")
+                    .withFragmentShader("core/position_color")
+                    .withBlend(BlendFunction.LIGHTNING)
+                    .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withCull(false)
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+                    .build()
+    );
+    public static final RenderType GLOW_TYPE = RenderType.create("backsword_glow", RenderSetup.builder(GLOW_PIPELINE).sortOnUpload().bufferSize(8192).createRenderSetup());
+
+    private static final RenderPipeline TRANSLUCENT_ENTITY_HIGHLIGHT_PIPELINE = RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+            .withCull(true)
+            .withLocation("translucent_entity_highlight")
+            .build();
+    private static final RenderPipeline WIREFRAME_PIPELINE = RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
+            .withCull(false)
+            .withLocation("wireframe_outline")
+            .build();
+    public static RenderType TRANSLUCENT_ENTITY_HIGHLIGHT = RenderType.create(
+            "translucent_entity_highlight",
+            RenderSetup.builder(TRANSLUCENT_ENTITY_HIGHLIGHT_PIPELINE)
+                    .sortOnUpload()
+                    .bufferSize(256)
+                    .createRenderSetup()
+    );
+    public static RenderType WIREFRAME = RenderType.create(
+            "wireframe_outline",
+            RenderSetup.builder(WIREFRAME_PIPELINE)
+                    .sortOnUpload()
+                    .bufferSize(256)
+                    .createRenderSetup()
+    );
+
+    private static final int WINGS_BUFFER_SIZE = 262144;
+
+    public static final RenderPipeline WINGS_TRIANGLES_ADDITIVE_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+                    .withLocation(Identifier.fromNamespaceAndPath("lookstar", "pipeline/world/wings_triangles_additive"))
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
+                    .withCull(false)
+                    .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withBlend(BlendFunction.LIGHTNING)
+                    .build());
+
+    public static final RenderPipeline WINGS_TRIANGLES_TRANSLUCENT_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+                    .withLocation(Identifier.fromNamespaceAndPath("lookstar", "pipeline/world/wings_triangles_translucent"))
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
+                    .withCull(false)
+                    .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withBlend(BlendFunction.TRANSLUCENT)
+                    .build());
+
+    public static final RenderPipeline WINGS_LINES_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+                    .withLocation(Identifier.fromNamespaceAndPath("lookstar", "pipeline/world/wings_lines"))
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.DEBUG_LINES)
+                    .withCull(false)
+                    .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withBlend(BlendFunction.LIGHTNING)
+                    .build());
+
+    public static final RenderType WING_GLOW_LAYER = RenderType.create(
+            "lookstar:wings_glow",
+            RenderSetup.builder(WINGS_TRIANGLES_ADDITIVE_PIPELINE)
+                    .bufferSize(WINGS_BUFFER_SIZE)
+                    .createRenderSetup());
+
+    public static final RenderType WING_FILL_LAYER = RenderType.create(
+            "lookstar:wings_fill",
+            RenderSetup.builder(WINGS_TRIANGLES_TRANSLUCENT_PIPELINE)
+                    .bufferSize(WINGS_BUFFER_SIZE)
+                    .createRenderSetup());
+
+    public static final RenderType WING_LINES_LAYER = RenderType.create(
+            "lookstar:wings_lines",
+            RenderSetup.builder(WINGS_LINES_PIPELINE)
+                    .bufferSize(WINGS_BUFFER_SIZE)
+                    .createRenderSetup());
+
+    private static final int LINEGLYPHS_BUFFER_SIZE = 262144;
+
+    public static final RenderPipeline LINEGLYPHS_STRIP_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+                    .withLocation(Identifier.fromNamespaceAndPath("lookstar", "pipeline/world/lineglyphs_strip"))
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.DEBUG_LINE_STRIP)
+                    .withCull(false)
+                    .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withBlend(BlendFunction.LIGHTNING)
+                    .build());
+
+    public static final RenderPipeline LINEGLYPHS_LINES_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+                    .withLocation(Identifier.fromNamespaceAndPath("lookstar", "pipeline/world/lineglyphs_lines"))
+                    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.DEBUG_LINES)
+                    .withCull(false)
+                    .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withBlend(BlendFunction.LIGHTNING)
+                    .build());
+
+    public static final RenderType LINEGLYPHS_STRIP_LAYER = RenderType.create(
+            "lookstar:lineglyphs_strip",
+            RenderSetup.builder(LINEGLYPHS_STRIP_PIPELINE)
+                    .bufferSize(LINEGLYPHS_BUFFER_SIZE)
+                    .createRenderSetup());
+
+public static final RenderType LINEGLYPHS_LINES_LAYER = RenderType.create(
+            "lookstar:lineglyphs_lines",
+            RenderSetup.builder(LINEGLYPHS_LINES_PIPELINE)
+                    .bufferSize(LINEGLYPHS_BUFFER_SIZE)
+                    .createRenderSetup());
+
+    public static final RenderPipeline SKYSHADER_WATER_PIPELINE = skyShaderPipeline("skyshader_water");
+    public static final RenderPipeline SKYSHADER_CAUSTIC_PIPELINE = skyShaderPipeline("skyshader_caustic");
+    public static final RenderPipeline SKYSHADER_NEBULA_PIPELINE = skyShaderPipeline("skyshader_nebula");
+    public static final RenderPipeline SKYSHADER_END_PIPELINE = skyShaderPipeline("skyshader_end");
+    public static final RenderPipeline SKYSHADER_COBWEB_PIPELINE = skyShaderPipeline("skyshader_cobweb");
+    public static final RenderPipeline SKYSHADER_AURORA_PIPELINE = skyShaderPipeline("skyshader_aurora");
+    public static final RenderPipeline SKYSHADER_AURORA2_PIPELINE = skyShaderPipeline("skyshader_aurora2");
+    public static final RenderPipeline SKYSHADER_NEBULASKY_PIPELINE = skyShaderPipeline("skyshader_nebulasky");
+    public static final RenderPipeline SKYSHADER_SOLARFLARE_PIPELINE = skyShaderPipeline("skyshader_solarflare");
+    public static final RenderPipeline SKYSHADER_GALAXY_PIPELINE = skyShaderPipeline("skyshader_galaxy");
+    public static final RenderPipeline SKYSHADER_STARFALL_PIPELINE = skyShaderPipeline("skyshader_starfall");
+    public static final RenderPipeline SKYSHADER_CUSTOMSKY_PIPELINE = skyShaderPipeline("skyshader_customsky");
+    public static final RenderPipeline SKYSHADER_OVERCAST_PIPELINE = skyShaderPipeline("skyshader_overcast");
+    public static final RenderPipeline SKYSHADER_PURPLE_PIPELINE = skyShaderPipeline("skyshader_purple");
+    public static final RenderPipeline SKYSHADER_AQUA_PIPELINE = skyShaderPipeline("skyshader_aqua");
+    public static final RenderPipeline SKYSHADER_GRADIENT_PIPELINE = skyShaderPipeline("skyshader_gradient");
+
+    private static RenderPipeline skyShaderPipeline(String shaderName) {
+        return RenderPipeline.builder()
+                .withLocation(Identifier.fromNamespaceAndPath("lookstar", "sky/" + shaderName))
+                .withVertexShader(Identifier.fromNamespaceAndPath("lookstar", "world/sky/" + shaderName))
+                .withFragmentShader(Identifier.fromNamespaceAndPath("lookstar", "world/sky/" + shaderName))
+                .withVertexFormat(DefaultVertexFormat.POSITION, VertexFormat.Mode.TRIANGLES)
+                .withBlend(BlendFunction.TRANSLUCENT)
+                .withDepthWrite(false)
+                .withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
+                .withCull(false)
+                .withUniform("uTime", UniformType.UNIFORM_BUFFER)
+                .withUniform("uResolution", UniformType.UNIFORM_BUFFER)
+                .withUniform("uColor", UniformType.UNIFORM_BUFFER)
+                .withUniform("uParams", UniformType.UNIFORM_BUFFER)
+                .withUniform("uCamera", UniformType.UNIFORM_BUFFER)
+                .build();
+    }
 }

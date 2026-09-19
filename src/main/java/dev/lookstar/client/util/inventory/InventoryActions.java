@@ -20,58 +20,44 @@ public class InventoryActions {
     private static final Minecraft mc = Minecraft.getInstance();
 
     public static int toContainerSlot(int slot) {
-
         if (slot >= 0 && slot <= 8) {
             return slot + 36;
         }
-
         return slot;
     }
 
     public static int findItem(Item item) {
-
         if (mc.player == null) {
             return -1;
         }
 
         for (int i = 0; i < 45; i++) {
-
-            ItemStack stack =
-                    mc.player.getInventory().getItem(i);
-
+            ItemStack stack = mc.player.getInventory().getItem(i);
             if (stack.is(item)) {
                 return toContainerSlot(i);
             }
         }
-
         return -1;
     }
 
     public static int findSphere() {
-
         if (mc.player == null) {
             return -1;
         }
 
         for (int i = 0; i < 45; i++) {
-
-            ItemStack stack =
-                    mc.player.getInventory().getItem(i);
-
+            ItemStack stack = mc.player.getInventory().getItem(i);
             if (!stack.isEmpty() && stack.is(Items.PLAYER_HEAD)) {
                 return toContainerSlot(i);
             }
         }
-
         return -1;
     }
 
     public static void pickupSwap(int slot, int target) {
 
         click(slot);
-
         click(target);
-
         click(slot);
     }
 
@@ -81,37 +67,14 @@ public class InventoryActions {
             return;
         }
 
-        Int2ObjectMap<HashedStack> changed =
-                new Int2ObjectOpenHashMap<>();
-
+        Int2ObjectMap<HashedStack> changed = new Int2ObjectOpenHashMap<>();
         changed.put(slot, HashedStack.EMPTY);
-
-        mc.player.connection.send(
-                new ServerboundContainerClickPacket(
-                        mc.player.containerMenu.containerId,
-                        mc.player.containerMenu.getStateId(),
-
-                        (short) slot, // FIX
-                        (byte) 0,     // FIX
-
-                        ClickType.PICKUP,
-                        changed,
-                        HashedStack.EMPTY
-                )
-        );
+        mc.player.connection.send(new ServerboundContainerClickPacket(mc.player.containerMenu.containerId, mc.player.containerMenu.getStateId(), (short) slot, (byte) 0, ClickType.PICKUP, changed, HashedStack.EMPTY));
     }
 
     public static void click(int slot, int button, ClickType type) {
         if (mc.player == null || mc.gameMode == null || slot == -1) return;
-
-        // Вызываем ванильный обработчик, который сам создаст нужный пакет и обновит клиент!
-        mc.gameMode.handleInventoryMouseClick(
-                mc.player.containerMenu.containerId,
-                slot,
-                button,
-                type,
-                mc.player
-        );
+        mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, slot, button, type, mc.player);
     }
 
     public static void fastSwap(int hotbarSlot) {
@@ -120,33 +83,15 @@ public class InventoryActions {
             return;
         }
 
-        int oldSlot =
-                mc.player.getInventory().getSelectedSlot(); // FIX
-
+        int oldSlot = mc.player.getInventory().getSelectedSlot();
         if (hotbarSlot != oldSlot) {
-
-            mc.player.connection.send(
-                    new ServerboundSetCarriedItemPacket(
-                            hotbarSlot
-                    )
-            );
+            mc.player.connection.send(new ServerboundSetCarriedItemPacket(hotbarSlot));
         }
 
-        mc.player.connection.send(
-                new ServerboundPlayerActionPacket(
-                        ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND,
-                        BlockPos.ZERO,
-                        Direction.DOWN
-                )
-        );
+        mc.player.connection.send(new ServerboundPlayerActionPacket(ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ZERO, Direction.DOWN));
 
         if (hotbarSlot != oldSlot) {
-
-            mc.player.connection.send(
-                    new ServerboundSetCarriedItemPacket(
-                            oldSlot
-                    )
-            );
+            mc.player.connection.send(new ServerboundSetCarriedItemPacket(oldSlot));
         }
     }
 }

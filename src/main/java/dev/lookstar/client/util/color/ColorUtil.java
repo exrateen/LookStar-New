@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.chars.Char2IntArrayMap;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import org.joml.Vector4i;
+import org.jspecify.annotations.NonNull;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
@@ -596,7 +597,7 @@ public final class ColorUtil {
         }
 
         @Override
-        public int compareTo(Delayed other) {
+        public int compareTo(@NonNull Delayed other) {
             if (other instanceof CacheEntry) {
                 return Long.compare(this.expirationTime, ((CacheEntry) other).expirationTime);
             }

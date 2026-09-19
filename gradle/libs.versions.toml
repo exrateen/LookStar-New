@@ -1,16 +1,18 @@
 [versions]
-fabric-loom = "1.16.3"
+fabric-loom = "1.17.20"
 minecraft-version = "1.21.11"
 minecraft-dependency = "1.21.11"
 fabric-loader = "0.19.2"
 jetbrains-annotations = "26.1.0"
 java = "21"
-discord-rpc = "1.0.3"
+discord-rpc = "1.0.6"
 media-player-info = "0.1.0"
 
 [libraries]
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
+discord-rpc = { module = "dev.firstdark:discord-rpc", version.ref = "discord-rpc" }
+media-player-info = { module = "dev.redstones.mediaplayerinfo:media-player-info", version.ref = "media-player-info" }
 
 [plugins]
 fabric-loom = { id = "fabric-loom", version.ref = "fabric-loom" }

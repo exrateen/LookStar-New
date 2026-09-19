@@ -8,6 +8,7 @@ import dev.lookstar.client.util.chat.ChatTextFormatter;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.commands.SharedSuggestionProvider;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -19,62 +20,43 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+ 
 @Mixin(CommandSuggestions.class)
 public abstract class CommandSuggestionsMixin {
 
-    @Shadow
-    @Final
-    EditBox input;
-    @Shadow
-    private CompletableFuture<Suggestions> pendingSuggestions;
-
-    @Shadow
-    public abstract void showSuggestions(boolean bl);
-
-    @Shadow
-    public abstract void hide();
+    @Shadow @Final EditBox input;
+    @Shadow private CompletableFuture<Suggestions> pendingSuggestions;
+    @Shadow @Nullable private CommandSuggestions.SuggestionsList suggestions;
+    @Shadow public abstract void showSuggestions(boolean narrateFirstSuggestion);
 
     @Inject(method = "updateCommandInfo", at = @At("TAIL"))
     private void onUpdateCommandInfo(CallbackInfo ci) {
         String text = this.input.getValue();
+        if (!text.startsWith(ChatTextFormatter.COMMAND_PREFIX)) return;
+        if (LookStarClient.getInstance().getCommandRegistry() == null) return;
+        if (this.suggestions != null) return;
 
-        if (text.startsWith(ChatTextFormatter.COMMAND_PREFIX)) {
-            if (LookStarClient.getInstance().getCommandRegistry() == null) return;
+        List<String> list;
+        int startWord;
 
-            List<String> suggestions;
-            int startWord;
-
-            if (!text.contains(" ")) {
-                suggestions = LookStarClient.getInstance().getCommandRegistry().getCommandSuggestions();
-                startWord = 0;
-            } else {
-                startWord = text.lastIndexOf(' ') + 1;
-                suggestions = getLookStarArgs(text);
-            }
-
-            String currentWord = text.substring(startWord);
-            if (!currentWord.isEmpty()) {
-                suggestions = suggestions.stream()
-                        .filter(suggestion -> !suggestion.equalsIgnoreCase(currentWord))
-                        .toList();
-            }
-
-            SuggestionsBuilder builder = new SuggestionsBuilder(text, startWord);
-            CompletableFuture<Suggestions> future = SharedSuggestionProvider.suggest(suggestions, builder);
-            this.pendingSuggestions = future;
-
-            future.thenAccept(result -> {
-                if (this.pendingSuggestions != future) {
-                    return;
-                }
-
-                if (result.getList().isEmpty()) {
-                    this.hide();
-                } else {
-                    this.showSuggestions(true);
-                }
-            });
+        if (!text.contains(" ")) {
+            list = LookStarClient.getInstance().getCommandRegistry().getCommandSuggestions();
+            startWord = 0;
+        } else {
+            startWord = text.lastIndexOf(' ') + 1;
+            list = getLookStarArgs(text);
         }
+
+        SuggestionsBuilder builder = new SuggestionsBuilder(text, startWord);
+        CompletableFuture<Suggestions> future = SharedSuggestionProvider.suggest(list, builder);
+        this.pendingSuggestions = future;
+        this.suggestions = null;
+
+        future.thenRun(() -> {
+            if (this.pendingSuggestions == future && this.suggestions == null) {
+                this.showSuggestions(false);
+            }
+        });
     }
 
     @Unique

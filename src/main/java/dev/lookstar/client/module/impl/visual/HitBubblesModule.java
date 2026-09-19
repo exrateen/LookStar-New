@@ -14,7 +14,7 @@ import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
 import dev.lookstar.client.render.LookStarRenderPipelines;
-import dev.lookstar.client.render.WorldRenderQueue;
+import dev.lookstar.client.render.world.WorldRenderQueue;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;

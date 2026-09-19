@@ -11,16 +11,8 @@ public class NotificationManager {
         notifications.add(notification);
     }
 
-    public void post(String title,
-                     String description,
-                     NotificationType type) {
-
-        post(new Notification(
-                title,
-                description,
-                type,
-                3000
-        ));
+    public void post(String title, String description, NotificationType type) {
+        post(new Notification(title, description, type, 3000));
     }
 
 

@@ -2,7 +2,7 @@ package dev.lookstar.client.gui.mainmenu.components;
 
 import dev.lookstar.client.gui.mainmenu.actions.MenuAction;
 import dev.lookstar.client.gui.mainmenu.data.MainMenuIcons;
-import dev.lookstar.client.render.GuiRenderer;
+import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.gui.GuiGraphics;

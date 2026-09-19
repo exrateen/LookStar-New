@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.world.InteractionHand;
 
+ 
 public class HeldItemSwingEvent extends LookStarEvent {
     PoseStack matrices;
     InteractionHand hand;

@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.player.PlayerSkin;
 
+ 
 public final class PlayerSkinEvent extends LookStarEvent {
     private final AbstractClientPlayer player;
     private final PlayerSkin originalSkin;

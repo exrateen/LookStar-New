@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+ 
 @CommandInfo(name = "config", description = "Управление конфигурациями клиента", syntax = ".config <save | load | list | open> [name]")
 public class ConfigCommand extends Command {
 

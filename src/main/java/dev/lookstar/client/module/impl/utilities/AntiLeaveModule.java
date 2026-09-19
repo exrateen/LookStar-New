@@ -1,13 +1,13 @@
 package dev.lookstar.client.module.impl.utilities;
 
 import dev.lookstar.client.event.SubscribeEvent;
+import dev.lookstar.client.event.payload.game.QuitWorldEvent;
 import dev.lookstar.client.event.payload.network.ChatSendEvent;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.service.CombatStateService;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.network.chat.Component;
 
@@ -27,22 +27,29 @@ public class AntiLeaveModule extends ClientModule {
         }
 
         String command = normalizeCommand(event.getMessage());
-        if (!isGuardedCommand(command) || !shouldPrompt()) {
+        if (!isGuardedCommand(command) || shouldPrompt()) {
             return;
         }
-        showConfirmation(mc, () -> {
+
+        event.cancel();
+        showConfirmation(() -> {
             if (mc.player != null) {
                 mc.player.connection.sendCommand(command);
             }
         });
+    }
+
+    @SubscribeEvent
+    public void onQuitWorld(QuitWorldEvent event) {
+        if (shouldPrompt()) {
+            return;
+        }
         event.cancel();
+        showConfirmation(() -> mc.disconnectFromWorld(event.getReason()));
     }
 
     public boolean shouldPrompt() {
-        if (!this.isState() || this.bypassGuard) {
-            return false;
-        }
-        return CombatStateService.INSTANCE.isInPvp();
+        return !this.isState() || this.bypassGuard || !CombatStateService.INSTANCE.isInPvp();
     }
 
     public boolean isGuardedCommand(String message) {
@@ -57,24 +64,25 @@ public class AntiLeaveModule extends ClientModule {
         return GUARDED_COMMANDS.contains(firstWord);
     }
 
-    public void showConfirmation(Minecraft client, Runnable confirmedAction) {
-        if (client == null) return;
+    public void showConfirmation(Runnable confirmedAction) {
 
         ConfirmScreen confirmScreen = new ConfirmScreen(result -> {
+            mc.setScreen(null);
             if (result) {
                 this.bypassGuard = true;
-                confirmedAction.run();
-                this.bypassGuard = false;
-            } else {
-                client.setScreen(null);
+                try {
+                    confirmedAction.run();
+                } finally {
+                    this.bypassGuard = false;
+                }
             }
         },
-                Component.literal("§c§lВНИМАНИЕ! §r§7(CombatLeaveGuardModule)"),
+                Component.literal("§c§lВНИМАНИЕ! §r§7(AntiLeave)"),
                 Component.literal("§fВы находитесь в §cрежиме боя§f.\n§7Использование команд или выход может привести к потере вещей.\n\n§fВы уверены?"),
                 Component.translatable("gui.yes"),
                 Component.translatable("gui.no"));
 
-        client.setScreen(confirmScreen);
+        mc.setScreen(confirmScreen);
     }
 
     private String normalizeCommand(String message) {
@@ -83,13 +91,15 @@ public class AntiLeaveModule extends ClientModule {
         }
 
         String command = message.trim();
-        if (command.startsWith(ChatTextFormatter.COMMAND_PREFIX)) {
-            command = command.substring(ChatTextFormatter.COMMAND_PREFIX.length());
-        }
+
         if (command.startsWith("/")) {
             command = command.substring(1);
         }
 
-        return command;
+        if (command.startsWith(ChatTextFormatter.COMMAND_PREFIX)) {
+            command = command.substring(ChatTextFormatter.COMMAND_PREFIX.length());
+        }
+
+        return command.trim();
     }
 }

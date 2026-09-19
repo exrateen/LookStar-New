@@ -3,10 +3,11 @@ package dev.lookstar.client.event.payload.render;
 import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.gui.GuiGraphics;
 
+ 
 public class RenderChatEvent extends LookStarEvent {
     private final GuiGraphics graphics;
     private final boolean chatOpen;
-    private float offsetY; // Модуль установит это значение
+    private float offsetY;
 
     public RenderChatEvent(GuiGraphics graphics, boolean chatOpen) {
         this.graphics = graphics;

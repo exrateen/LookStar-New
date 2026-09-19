@@ -13,10 +13,7 @@ public class Notification {
     private final long startTime;
     private final long duration;
 
-    public Notification(String title,
-                        String description,
-                        NotificationType type,
-                        long duration) {
+    public Notification(String title, String description, NotificationType type, long duration) {
 
         this.title = title;
         this.description = description;
@@ -30,15 +27,15 @@ public class Notification {
 
     public String getPrefix() {
         String desc = this.description.toLowerCase();
-        int index = desc.lastIndexOf(" was "); // Ищем последнее " was "
-        if (index != -1) return this.description.substring(0, index + 5); // +5 чтобы захватить " was "
+        int index = desc.lastIndexOf(" was ");
+        if (index != -1) return this.description.substring(0, index + 5);
         return this.description;
     }
 
     public String getStatus() {
         String desc = this.description.toLowerCase();
         int index = desc.lastIndexOf(" was ");
-        if (index != -1) return this.description.substring(index + 5); // Возвращает "enabled" или "disabled"
+        if (index != -1) return this.description.substring(index + 5);
         return "";
     }
 
@@ -52,10 +49,7 @@ public class Notification {
     }
 
     public float getProgress() {
-        return Math.min(
-                1F,
-                (System.currentTimeMillis() - startTime) / (float) duration
-        );
+        return Math.min(1F, (System.currentTimeMillis() - startTime) / (float) duration);
     }
 
     public String getTitle() {

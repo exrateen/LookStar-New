@@ -136,8 +136,8 @@ public class TrapCooldownTracker {
     private TrapType detectTrap(LocalPlayer p, Level w) {
         BlockPos pos = p.blockPosition();
 
-        int small = countNetherite(w, pos, 1); // 3x3
-        int big = countNetherite(w, pos, 3);   // 7x7
+        int small = countNetherite(w, pos, 1);
+        int big = countNetherite(w, pos, 3);
 
         if (big == 0) return TrapType.NORMAL;
 

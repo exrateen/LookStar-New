@@ -3,6 +3,7 @@ package dev.lookstar.client.event.payload.input;
 import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.gui.screens.Screen;
 
+ 
 public class MouseTweaksEvent extends LookStarEvent {
     private final Screen screen;
     private final double mouseX;

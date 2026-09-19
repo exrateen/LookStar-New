@@ -4,6 +4,7 @@ import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.player.LocalPlayerTickEvent;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
+import dev.lookstar.client.module.impl.utilities.macro.ItemMacroModule;
 import dev.lookstar.client.module.restriction.ModuleVisibilityRule;
 import net.minecraft.world.item.Items;
 

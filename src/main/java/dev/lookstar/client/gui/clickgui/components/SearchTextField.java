@@ -1,6 +1,6 @@
 package dev.lookstar.client.gui.clickgui.components;
 
-import dev.lookstar.client.render.GuiRenderer;
+import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.CharacterEvent;
@@ -96,4 +96,7 @@ public class SearchTextField {
     public boolean isFocused() {
         return this.focused;
     }
+
+    public float getY() { return y; }
+    public float getHeight() { return h; }
 }

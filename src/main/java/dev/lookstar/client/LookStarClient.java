@@ -7,10 +7,15 @@ import dev.lookstar.client.friend.FriendManager;
 import dev.lookstar.client.hud.notifications.NotificationManager;
 import dev.lookstar.client.irc.IrcManager;
 import dev.lookstar.client.module.registry.ModuleRegistry;
+import dev.lookstar.client.rpc.RpcManager;
+import dev.lookstar.client.service.DiscordAvatarService;
+import dev.lookstar.client.service.GifCacheService;
 import dev.lookstar.client.service.ModuleKeybindListener;
+import dev.lookstar.client.service.PotionEffectService;
+
 import dev.lookstar.client.theme.ThemeManager;
 import dev.lookstar.client.util.events.EventManager;
-import dev.lookstar.client.util.player.LookStarPlayerTracker;
+//import dev.lookstar.client.util.player.LookStarPlayerTracker;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
 import org.slf4j.Logger;
@@ -52,26 +57,20 @@ public final class LookStarClient implements ClientModInitializer {
     private static Services createServices() {
 
         EventBus eventBus = new EventBus();
-
         ThemeManager themeManager = new ThemeManager();
-
         CommandRegistry commandRegistry = new CommandRegistry();
-
         ModuleRegistry moduleRegistry = new ModuleRegistry();
-
         ConfigManager configManager = new ConfigManager();
-
         FriendManager friendManager = new FriendManager();
-
         ModuleKeybindListener moduleKeybindListener = new ModuleKeybindListener(moduleRegistry);
-
         NotificationManager notificationManager = new NotificationManager();
-
         EventManager eventManager = new EventManager();
-
         IrcManager ircManager = new IrcManager();
-
-        LookStarPlayerTracker playerTracker = new LookStarPlayerTracker();
+        RpcManager rpcManager = new RpcManager();
+//        LookStarPlayerTracker playerTracker = new LookStarPlayerTracker();
+        PotionEffectService potionEffectService = new PotionEffectService();
+        GifCacheService gifStorageService = new GifCacheService();
+        DiscordAvatarService discordAvatarService = new DiscordAvatarService();
 
         return new Services(
                 eventBus,
@@ -84,17 +83,20 @@ public final class LookStarClient implements ClientModInitializer {
                 eventManager,
                 friendManager,
                 ircManager,
-                playerTracker
+                rpcManager,
+//                playerTracker,
+                potionEffectService,
+                gifStorageService,
+                discordAvatarService
         );
     }
 
     private static void subscribeEventHandlers(Services services) {
 
         services.eventBus().subscribe(services.moduleRegistry());
-
         services.eventBus().subscribe(services.moduleKeybindListener());
-
-        services.eventBus().subscribe(services.playerTracker());
+//        services.eventBus().subscribe(services.playerTracker());
+        services.eventBus().subscribe(services.potionEffectService());
     }
 
     @Override
@@ -108,13 +110,12 @@ public final class LookStarClient implements ClientModInitializer {
 
         subscribeEventHandlers(this.services);
 
-        Minecraft.getInstance().execute(() ->
-                this.services.configManager().loadConfig(
-                        this.services.configManager().getCurrentConfigName()
-                )
-        );
+        this.services.gifStorageService().preloadGifs();
+
+        Minecraft.getInstance().execute(() -> this.services.configManager().loadConfig(this.services.configManager().getCurrentConfigName()));
 
         this.services.ircManager().start();
+        this.services.rpcManager().start();
 
         LOGGER.info("{} client initialized", MOD_ID);
     }
@@ -155,8 +156,24 @@ public final class LookStarClient implements ClientModInitializer {
         return services().ircManager();
     }
 
-    public LookStarPlayerTracker getLookStarPlayerTracker() {
-        return services().playerTracker();
+    public RpcManager getRpcManager() {
+        return services().rpcManager();
+    }
+
+//    public LookStarPlayerTracker getLookStarPlayerTracker() {
+//        return services().playerTracker();
+//    }
+
+    public PotionEffectService getPotionEffectService() {
+        return services().potionEffectService();
+    }
+
+    public GifCacheService getGifStorageService() {
+        return services().gifStorageService();
+    }
+
+    public DiscordAvatarService getDiscordAvatarService() {
+        return services().discordAvatarService();
     }
 
 
@@ -182,7 +199,11 @@ public final class LookStarClient implements ClientModInitializer {
             EventManager eventManager,
             FriendManager friendManager,
             IrcManager ircManager,
-            LookStarPlayerTracker playerTracker
+            RpcManager rpcManager,
+//            LookStarPlayerTracker playerTracker,
+            PotionEffectService potionEffectService,
+            GifCacheService gifStorageService,
+            DiscordAvatarService discordAvatarService
     ) {
     }
 }

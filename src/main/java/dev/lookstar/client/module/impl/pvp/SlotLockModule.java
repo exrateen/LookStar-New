@@ -28,8 +28,7 @@ public class SlotLockModule extends ClientModule {
     private final BooleanSetting protectEnchantedTotem = new BooleanSetting("Защита талисмана", true);
 
 
-    private final BooleanSetting[] slots =
-            new BooleanSetting[9];
+    private final BooleanSetting[] slots = new BooleanSetting[9];
 
     public SlotLockModule() {
         addSettings(onlyInPvp, protectSword, protectHeads, protectEnchantedTotem, lockInventory);

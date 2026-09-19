@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 
+ 
 public final class ArmorRenderTypeEvent extends LookStarEvent {
     private final Identifier identifier;
     private final boolean takingDamage;

@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+ 
 @Mixin(GuiGraphics.class)
 public abstract class GuiGraphicsMixin {
 
@@ -32,24 +33,16 @@ public abstract class GuiGraphicsMixin {
     @Inject(method = "renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V", at = @At("HEAD"))
     private void onDecorationsPre(Font font, ItemStack stack, int x, int y, CallbackInfo ci) {
         if (!LookStarClient.isInitialized()) return;
-        LookStarClient.getInstance().getEventBus().post(new ItemCooldownDecorationEvent(
-                (GuiGraphics) (Object) this, font, stack, x, y, ItemCooldownDecorationEvent.Phase.PRE
-        ));
+        LookStarClient.getInstance().getEventBus().post(new ItemCooldownDecorationEvent((GuiGraphics) (Object) this, font, stack, x, y, ItemCooldownDecorationEvent.Phase.PRE));
     }
 
-    // POST: Срабатывает после отрисовки ванильного кулдауна
-    @Inject(
-            method = "renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V",
-            at = @At("TAIL")
-    )
+    @Inject(method = "renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V", at = @At("TAIL"))
     private void onDecorationsPost(Font font, ItemStack stack, int x, int y, String string, CallbackInfo ci) {
         if (!LookStarClient.isInitialized()) return;
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && mc.player.getCooldowns().isOnCooldown(stack)) {
-            LookStarClient.getInstance().getEventBus().post(new ItemCooldownDecorationEvent(
-                    (GuiGraphics) (Object) this, font, stack, x, y, ItemCooldownDecorationEvent.Phase.POST
-            ));
+            LookStarClient.getInstance().getEventBus().post(new ItemCooldownDecorationEvent((GuiGraphics) (Object) this, font, stack, x, y, ItemCooldownDecorationEvent.Phase.POST));
         }
     }
 }

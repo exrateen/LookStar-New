@@ -5,6 +5,7 @@ import net.minecraft.server.packs.repository.Pack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+ 
 @Mixin(Pack.class)
 public class PackMixin {
 

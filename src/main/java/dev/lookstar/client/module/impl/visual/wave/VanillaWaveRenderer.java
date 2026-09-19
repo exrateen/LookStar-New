@@ -1,7 +1,7 @@
 package dev.lookstar.client.module.impl.visual.wave;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import dev.lookstar.client.render.WorldRenderQueue;
+import dev.lookstar.client.render.world.WorldRenderQueue;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import org.joml.Matrix4f;

@@ -1,5 +1,6 @@
 package dev.lookstar.client.gui.mainmenu.data;
 
+
 public final class SocialLinks {
 
     public static final String DISCORD = "https://discord.gg/kF7vJtn5bV";

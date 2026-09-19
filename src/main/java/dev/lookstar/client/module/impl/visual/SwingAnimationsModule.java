@@ -19,8 +19,7 @@ import net.minecraft.world.entity.HumanoidArm;
 @ModuleMetadata(name = "SwingAnimations", description = "Настраивает анимацию взмаха руки и предмета", category = ModuleCategory.VISUAL)
 public class SwingAnimationsModule extends ClientModule {
 
-    public ModeSetting swingType = new ModeSetting("Тип взмаха", "Chop",
-            "Chop", "Swipe", "Down", "Smooth", "Smooth 2", "Power", "Feast", "Twist", "Default");
+    public ModeSetting swingType = new ModeSetting("Тип взмаха", "Chop", "Chop", "Swipe", "Down", "Smooth", "Smooth 2", "Power", "Feast", "Twist", "Default");
 
     public NumberSetting hitStrength = new NumberSetting("Сила взмаха", 0.5, 1.0, 3.0);
     public NumberSetting swingSpeed = new NumberSetting("Длительность взмаха", 0.5, 1.0, 4.0);
@@ -126,9 +125,7 @@ public class SwingAnimationsModule extends ClientModule {
 
             e.cancel();
         } else {
-            float i = (e.getHand() == InteractionHand.MAIN_HAND ?
-                    (mc.player.getMainArm() == HumanoidArm.RIGHT ? 1.0F : -1.0F) :
-                    (mc.player.getMainArm() == HumanoidArm.RIGHT ? -1.0F : 1.0F));
+            float i = (e.getHand() == InteractionHand.MAIN_HAND ? (mc.player.getMainArm() == HumanoidArm.RIGHT ? 1.0F : -1.0F) : (mc.player.getMainArm() == HumanoidArm.RIGHT ? -1.0F : 1.0F));
             matrix.translate(i * 0.56F, -0.52F, -0.72F);
         }
     }

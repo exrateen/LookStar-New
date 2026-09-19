@@ -84,18 +84,10 @@ public class CoordSenderModule extends ClientModule {
     }
 
     private void printError() {
-        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix()
-                .append(Component.literal("Ошибка: " + "Ник не указан!")
-                        .withStyle(style -> style.withColor(Color.RED.getRGB())))
-        );
+        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix().append(Component.literal("Ошибка: " + "Ник не указан!").withStyle(style -> style.withColor(Color.RED.getRGB()))));
     }
 
     private void printSuccess(String destination) {
-        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix()
-                .append(Component.literal("Отправлено в ")
-                        .withStyle(style -> style.withColor(Color.WHITE.getRGB())))
-                .append(Component.literal(destination)
-                        .withStyle(style -> style.withColor(new Color(0, 255, 255).getRGB())))
-        );
+        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix().append(Component.literal("Отправлено в ").withStyle(style -> style.withColor(Color.WHITE.getRGB()))).append(Component.literal(destination).withStyle(style -> style.withColor(new Color(0, 255, 255).getRGB()))));
     }
 }

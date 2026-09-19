@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
  * Автор exrateen
  * Дата создания: 27.06.2026, в 13:47
  */
+ 
 public class BlockDamageEvent extends LookStarEvent {
     private final BlockPos pos;
     private final Direction direction;

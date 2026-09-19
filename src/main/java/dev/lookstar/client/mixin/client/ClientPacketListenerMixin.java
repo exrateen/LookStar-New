@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+ 
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerMixin {
 
@@ -39,7 +40,19 @@ public class ClientPacketListenerMixin {
 
     @Inject(method = "sendCommand", at = @At("HEAD"), cancellable = true)
     private void lookstar$onSendCommand(String command, CallbackInfo ci) {
-        if (lookstar$handle(ChatTextFormatter.COMMAND_PREFIX + command)) {
+        if (LookStarClient.getInstance().getCommandRegistry() == null) return;
+
+        String message = ChatTextFormatter.COMMAND_PREFIX + command;
+        ChatSendEvent event = new ChatSendEvent(true, message);
+        LookStarClient.getInstance().getEventBus().post(event);
+
+        if (event.isCancelled()) {
+            ci.cancel();
+            return;
+        }
+
+        boolean handled = LookStarClient.getInstance().getCommandRegistry().handleCommand(event.getMessage());
+        if (handled) {
             ci.cancel();
         }
     }
@@ -106,7 +119,11 @@ public class ClientPacketListenerMixin {
         }
 
         if (event.isCmd()) {
-            return LookStarClient.getInstance().getCommandRegistry().handleCommand(event.getMessage());
+            String msg = event.getMessage();
+            if (msg.startsWith(ChatTextFormatter.COMMAND_PREFIX + "/")) {
+                return false;
+            }
+            return LookStarClient.getInstance().getCommandRegistry().handleCommand(msg);
         }
 
         return false;

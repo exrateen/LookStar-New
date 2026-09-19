@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 import java.util.*;
 
+ 
 public final class LookStarMixinPlugin implements IMixinConfigPlugin {
     private static final Logger LOGGER = LoggerFactory.getLogger("LookStarMixinPlugin");
 
@@ -57,7 +58,9 @@ public final class LookStarMixinPlugin implements IMixinConfigPlugin {
     );
 
     private static final Map<String, MixinRule> MIXIN_RULES = Map.of(
-            "MouseHandlerMixin", new MixinRule(Set.of(ClientProfile.LUNAR, ClientProfile.LABYMOD), "Lunar/LabyMod can patch mouse input handling"),
+            "MouseHandlerMixin", new MixinRule(Set.of(ClientProfile.LUNAR
+                    , ClientProfile.LABYMOD
+            ), "Lunar/LabyMod can patch mouse input handling"),
             "TitleScreenMixin", new MixinRule(Set.of(ClientProfile.LUNAR, ClientProfile.LABYMOD), "Lunar/LabyMod can patch mouse input handling"),
             "LivingEntityRendererMixin", new MixinRule(Set.of(ClientProfile.LUNAR), "Lunar can patch living entity render state extraction"));
 

@@ -1,7 +1,10 @@
 package dev.lookstar.client.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.lookstar.client.LookStarClient;
+import dev.lookstar.client.event.payload.render.ArmorColorEvent;
 import dev.lookstar.client.event.payload.render.ArmorLightEvent;
 import dev.lookstar.client.event.payload.render.ArmorOverlayEvent;
 import dev.lookstar.client.event.payload.render.ArmorRenderTypeEvent;
@@ -92,5 +95,11 @@ public class EquipmentLayerRendererMixin {
         ArmorLightEvent event = new ArmorLightEvent(light);
         LookStarClient.getInstance().getEventBus().post(event);
         return event.getLight();
+    }
+    @ModifyExpressionValue(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;getColorForLayer(Lnet/minecraft/client/resources/model/EquipmentClientInfo$Layer;I)I"))
+    private int lookstar$modifyArmorColor(int original, @Local(argsOnly = true) ItemStack stack) {
+        ArmorColorEvent event = new ArmorColorEvent(stack, original);
+        LookStarClient.getInstance().getEventBus().post(event);
+        return event.getColor();
     }
 }

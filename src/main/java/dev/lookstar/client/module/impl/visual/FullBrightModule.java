@@ -63,8 +63,7 @@ public class FullBrightModule extends ClientModule {
 
         if (isEffectMode()) {
             if (!mc.player.hasEffect(MobEffects.NIGHT_VISION)) {
-                mc.player.addEffect(
-                        new MobEffectInstance(MobEffects.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
+                mc.player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
             }
         }
     }
@@ -97,8 +96,7 @@ public class FullBrightModule extends ClientModule {
 
         if (isEffectMode()) {
             if (!mc.player.hasEffect(MobEffects.NIGHT_VISION)) {
-                mc.player.addEffect(
-                        new MobEffectInstance(MobEffects.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
+                mc.player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
             }
         } else {
             removeNightVision();

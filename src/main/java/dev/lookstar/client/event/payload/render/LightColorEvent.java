@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.util.ARGB;
 import org.joml.Vector3f;
 
+ 
 public final class LightColorEvent extends LookStarEvent {
     private final int skyColorRgb;
     private Vector3f color;

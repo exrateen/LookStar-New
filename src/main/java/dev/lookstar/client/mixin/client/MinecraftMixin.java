@@ -4,9 +4,11 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.event.payload.game.ClientTickEvent;
+import dev.lookstar.client.event.payload.game.QuitWorldEvent;
 import dev.lookstar.client.render.texture.LookStarTextureLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.main.GameConfig;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWImage;
@@ -23,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
+ 
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
 
@@ -32,6 +35,18 @@ public abstract class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void onTick(CallbackInfo ci) {
         LookStarClient.getInstance().getEventBus().post(new ClientTickEvent());
+    }
+
+    @Inject(method = "disconnectFromWorld", at = @At("HEAD"), cancellable = true)
+    private void onDisconnectFromWorld(Component reason, CallbackInfo ci) {
+        if (!LookStarClient.isInitialized()) {
+            return;
+        }
+        QuitWorldEvent event = new QuitWorldEvent(reason);
+        LookStarClient.getInstance().getEventBus().post(event);
+        if (event.isCancelled()) {
+            ci.cancel();
+        }
     }
 
     @Inject(method = "<init>", at = @At(value = "RETURN"))

@@ -3,6 +3,7 @@ package dev.lookstar.client.event.payload.item;
 import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.world.item.Item;
 
+ 
 public final class ItemMaxStackSizeEvent extends LookStarEvent {
     private final Item item;
     private int maxStackSize;

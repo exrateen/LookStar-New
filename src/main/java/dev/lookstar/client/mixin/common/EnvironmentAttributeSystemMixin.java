@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+ 
 @Mixin(EnvironmentAttributeSystem.class)
 public class EnvironmentAttributeSystemMixin {
 
@@ -21,15 +22,8 @@ public class EnvironmentAttributeSystemMixin {
         return (T) value;
     }
 
-    @Inject(
-            method = "getDimensionValue",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    private <T> void onGetDimensionValue(
-            EnvironmentAttribute<T> attribute,
-            CallbackInfoReturnable<T> cir
-    ) {
+    @Inject(method = "getDimensionValue", at = @At("HEAD"), cancellable = true)
+    private <T> void onGetDimensionValue(EnvironmentAttribute<T> attribute, CallbackInfoReturnable<T> cir) {
 
         FogEvent event = new FogEvent(attribute, null, null);
 
@@ -42,24 +36,11 @@ public class EnvironmentAttributeSystemMixin {
         }
     }
 
-    @Inject(
-            method = "getValue",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    private <T> void onGetValue(
-            EnvironmentAttribute<T> attribute,
-            Vec3 pos,
-            SpatialAttributeInterpolator interpolator,
-            CallbackInfoReturnable<T> cir
-    ) {
+    @Inject(method = "getValue", at = @At("HEAD"), cancellable = true)
+    private <T> void onGetValue(EnvironmentAttribute<T> attribute, Vec3 pos, SpatialAttributeInterpolator interpolator, CallbackInfoReturnable<T> cir) {
 
-        FogEvent event =
-                new FogEvent(attribute, pos, interpolator);
-
-        LookStarClient.getInstance()
-                .getEventBus()
-                .post(event);
+        FogEvent event = new FogEvent(attribute, pos, interpolator);
+        LookStarClient.getInstance().getEventBus().post(event);
 
         if (event.isCancelled()) {
             cir.setReturnValue(cast(event.getValue()));

@@ -2,6 +2,7 @@ package dev.lookstar.client.event.payload.network;
 
 import dev.lookstar.client.event.LookStarEvent;
 
+ 
 public class ChatSendEvent extends LookStarEvent {
     private final boolean isCmd;
     private String message;

@@ -2,7 +2,7 @@ package dev.lookstar.client.gui.clickgui.components.impl;
 
 import dev.lookstar.client.gui.clickgui.components.SettingControl;
 import dev.lookstar.client.module.setting.impl.ColorSetting;
-import dev.lookstar.client.render.GuiRenderer;
+import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
@@ -19,7 +19,11 @@ public class ColorSettingControl extends SettingControl {
 
     public ColorSettingControl(ColorSetting s) {
         super(s);
-        this.height = 16f;
+    }
+
+    @Override
+    public float getHeight() {
+        return extended ? 116f : 16f;
     }
 
     private float clamp(double mousePos, float start, float width) {
@@ -108,8 +112,6 @@ public class ColorSettingControl extends SettingControl {
 
             if (mouseX >= previewX && mouseX <= previewX + 12 && mouseY >= y + 3 && mouseY <= y + 13) {
                 extended = !extended;
-
-                this.height = extended ? 116f : 16f;
                 return;
             }
 

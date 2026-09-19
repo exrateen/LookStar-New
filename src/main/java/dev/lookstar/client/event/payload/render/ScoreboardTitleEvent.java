@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
  * Автор exrateen
  * Дата создания: 02.07.2026, в 22:27
  */
+ 
 public class ScoreboardTitleEvent extends LookStarEvent {
     private Component title;
 

@@ -71,8 +71,6 @@ public class AutoEatModule extends ClientModule {
 
     private int findFoodInHotbar() {
         if (mc.player == null) return -1;
-
-
         for (int i = 0; i < 9; i++) {
             ItemStack stack = mc.player.getInventory().getItem(i);
             if (!stack.isEmpty() && stack.has(DataComponents.FOOD)) {

@@ -12,8 +12,8 @@ import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
-import dev.lookstar.client.render.GuiRenderer;
-import dev.lookstar.client.render.WorldRenderQueue;
+import dev.lookstar.client.render.gui.GuiRenderer;
+import dev.lookstar.client.render.world.WorldRenderQueue;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import dev.lookstar.client.service.TrapCooldownTracker;
 import net.minecraft.client.Camera;
@@ -102,9 +102,7 @@ public class TrapCooldownsModule extends ClientModule {
         matrices.scale(-scale, -scale, scale);
 
         Matrix4f modelMatrix = new Matrix4f(matrices.last().pose());
-        Matrix4f combined = new Matrix4f(WorldRenderQueue.lastProjMat)
-                .mul(WorldRenderQueue.lastModMat)
-                .mul(modelMatrix);
+        Matrix4f combined = new Matrix4f(WorldRenderQueue.lastProjMat).mul(WorldRenderQueue.lastModMat).mul(modelMatrix);
 
         String text = tracker.getActiveCountdownText();
         float fontSize = 7f;

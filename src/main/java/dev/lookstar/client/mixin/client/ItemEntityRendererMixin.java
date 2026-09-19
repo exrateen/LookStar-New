@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.WeakHashMap;
 
+ 
 @Mixin(ItemEntityRenderer.class)
 public abstract class ItemEntityRendererMixin {
 

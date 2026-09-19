@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
+ 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
 
@@ -29,16 +29,16 @@ public abstract class PlayerMixin {
     }
 
     @Inject(method = "attack", at = @At("HEAD"))
-    private void onAttackPre(Entity target, CallbackInfo ci) {
+    private void onAttackPre(Entity entity, CallbackInfo ci) {
         if ((Object) this instanceof LocalPlayer) {
-            LookStarClient.getInstance().getEventBus().post(new PlayerAttackEvent(target, PlayerAttackEvent.Stage.PRE));
+            LookStarClient.getInstance().getEventBus().post(new PlayerAttackEvent(entity, PlayerAttackEvent.Stage.PRE));
         }
     }
 
     @Inject(method = "attack", at = @At("TAIL"))
-    private void onAttackPost(Entity target, CallbackInfo ci) {
+    private void onAttackPost(Entity entity, CallbackInfo ci) {
         if ((Object) this instanceof LocalPlayer) {
-            LookStarClient.getInstance().getEventBus().post(new PlayerAttackEvent(target, PlayerAttackEvent.Stage.POST));
+            LookStarClient.getInstance().getEventBus().post(new PlayerAttackEvent(entity, PlayerAttackEvent.Stage.POST));
         }
     }
 }

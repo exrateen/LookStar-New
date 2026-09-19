@@ -4,6 +4,7 @@ import dev.lookstar.client.event.LookStarEvent;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.LivingEntity;
 
+ 
 public final class LivingRenderStateEvent extends LookStarEvent {
     private final LivingEntity entity;
     private final LivingEntityRenderState state;

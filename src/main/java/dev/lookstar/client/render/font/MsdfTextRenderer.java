@@ -1,6 +1,6 @@
 package dev.lookstar.client.render.font;
 
-import dev.lookstar.client.render.GuiRenderer;
+import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.pipeline.MsdfTextRenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -68,13 +68,11 @@ public class MsdfTextRenderer {
         text(context, font, text, x, y, size, color, overrideContext);
     }
 
-    public static void text(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int color,
-                            boolean overrideContext) {
+    public static void text(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int color, boolean overrideContext) {
         text(context, font, text, x, y, size, color, 0.0f, overrideContext);
     }
 
-    public static void text(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int color,
-                            float rotation, boolean overrideContext) {
+    public static void text(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int color, float rotation, boolean overrideContext) {
         if (hasFonts())
             return;
 
@@ -159,6 +157,11 @@ public class MsdfTextRenderer {
         text(context, fontName, text, x - width(fontName, text, size), y, size, color, false);
     }
 
+    public static void textRight(GuiGraphics context, String fontName, String text, float x, float y, float size,
+                                 int color, boolean overrideContext) {
+        text(context, fontName, text, x - width(fontName, text, size), y, size, color, overrideContext);
+    }
+
     public static void textWithShadow(GuiGraphics context, String text, float x, float y, float size, int color) {
         text(context, text, x + 1, y + 1, size, 0x44000000, false);
         text(context, text, x, y, size, color, false);
@@ -198,8 +201,7 @@ public class MsdfTextRenderer {
                 0.0f);
     }
 
-    public static void glowText(GuiGraphics context, String fontName, String text, float x, float y, float size,
-                                int textColor, int glowColor, float glowIntensity, boolean overrideContext) {
+    public static void glowText(GuiGraphics context, String fontName, String text, float x, float y, float size, int textColor, int glowColor, float glowIntensity, boolean overrideContext) {
         MsdfFont font = MsdfFontRegistry.get(fontName);
         glowText(context, font, text, x, y, size, textColor, glowColor, glowIntensity, overrideContext);
     }
@@ -208,8 +210,7 @@ public class MsdfTextRenderer {
         textRainbow(context, MsdfFontRegistry.getDefault(), text, x, y, size, speed, false);
     }
 
-    public static void textRainbow(GuiGraphics context, MsdfFont font, String text, float x, float y, float size,
-                                   float speed, boolean overrideContext) {
+    public static void textRainbow(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, float speed, boolean overrideContext) {
         if (overrideContext) {
             GuiRenderer.addOverrideTask(() -> textRainbow(context, font, text, x, y, size, speed, false));
             return;
@@ -225,13 +226,11 @@ public class MsdfTextRenderer {
         MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, 500.0f);
     }
 
-    public static void textGradient(GuiGraphics context, String text, float x, float y, float size, int startColor,
-                                    int endColor) {
+    public static void textGradient(GuiGraphics context, String text, float x, float y, float size, int startColor, int endColor) {
         textGradient(context, MsdfFontRegistry.getDefault(), text, x, y, size, startColor, endColor, false);
     }
 
-    public static void textGradient(GuiGraphics context, MsdfFont font, String text, float x, float y, float size,
-                                    int startColor, int endColor, boolean overrideContext) {
+    public static void textGradient(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int startColor, int endColor, boolean overrideContext) {
         if (overrideContext) {
             GuiRenderer.addOverrideTask(() -> textGradient(context, font, text, x, y, size, startColor, endColor, false));
             return;

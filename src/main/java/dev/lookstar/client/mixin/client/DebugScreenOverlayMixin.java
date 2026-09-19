@@ -16,6 +16,7 @@ import java.util.List;
  * Автор exrateen
  * Дата создания: 02.07.2026, в 22:19
  */
+ 
 @Mixin(DebugScreenOverlay.class)
 public class DebugScreenOverlayMixin {
 

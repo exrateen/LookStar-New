@@ -7,7 +7,5 @@ import org.joml.Matrix4f;
 
 import java.awt.*;
 
-public record WaveRenderContext(PoseStack matrices, Matrix4f combinedMatrix, Vec3 cameraPos, BlockPos blockPos,
-                                Color color, float alpha, float fillAlpha, String shaderType, double surfaceYOffset,
-                                double offsetX, double offsetY, double offsetZ) {
+public record WaveRenderContext(PoseStack matrices, Matrix4f combinedMatrix, Vec3 cameraPos, BlockPos blockPos, Color color, float alpha, float fillAlpha, String shaderType, double surfaceYOffset, double offsetX, double offsetY, double offsetZ) {
 }
