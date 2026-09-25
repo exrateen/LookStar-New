@@ -58,6 +58,11 @@ public class HitBubblesModule extends ClientModule {
             boolean isCrit = mc.player.fallDistance > 0.0F && !mc.player.onGround() && !mc.player.onClimbable() && !mc.player.isInWater();
 
             Vec3 hitPos = event.getTarget().position().add(0, event.getTarget().getBbHeight() * 0.5f, 0);
+
+            Vec3 playerEyes = mc.player.getEyePosition();
+            Vec3 directionToPlayer = playerEyes.subtract(hitPos).normalize();
+            hitPos = hitPos.add(directionToPlayer.scale(0.35));
+
             addBubble(hitPos, isCrit);
         }
     }
@@ -65,11 +70,7 @@ public class HitBubblesModule extends ClientModule {
     public void addBubble(Vec3 hitPos, boolean isCrit) {
         if (onlyCrits.isEnabled() && !isCrit) return;
 
-        Vec3 spread = new Vec3(
-                ThreadLocalRandom.current().nextDouble(-0.2, 0.2),
-                ThreadLocalRandom.current().nextDouble(-0.1, 0.3),
-                ThreadLocalRandom.current().nextDouble(-0.2, 0.2)
-        );
+        Vec3 spread = new Vec3(ThreadLocalRandom.current().nextDouble(-0.15, 0.15), ThreadLocalRandom.current().nextDouble(-0.15, 0.15), ThreadLocalRandom.current().nextDouble(-0.15, 0.15));
 
         Camera camera = mc.gameRenderer.getMainCamera();
         bubbles.add(new Bubble(hitPos.add(spread), System.currentTimeMillis(), camera.yRot(), camera.xRot()));

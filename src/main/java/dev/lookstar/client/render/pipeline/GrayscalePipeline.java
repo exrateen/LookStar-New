@@ -100,6 +100,9 @@ public final class GrayscalePipeline {
         var framebuffer = client.getMainRenderTarget();
         if (framebuffer.getColorTexture() == null) return;
 
+        var colorTextureView = framebuffer.getColorTextureView();
+        if (colorTextureView == null) return;
+
         ensureInitialized();
 
         int width = framebuffer.width;
@@ -121,7 +124,7 @@ public final class GrayscalePipeline {
         GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
         var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
 
-        try (RenderPass renderPass = encoder.createRenderPass(() -> "lookstar:grayscale_pass", framebuffer.getColorTextureView(), OptionalInt.empty(), framebuffer.getDepthTextureView(), OptionalDouble.empty())) {
+        try (RenderPass renderPass = encoder.createRenderPass(() -> "lookstar:grayscale_pass", colorTextureView, OptionalInt.empty(), framebuffer.getDepthTextureView(), OptionalDouble.empty())) {
 
             renderPass.setPipeline(PIPELINE);
             renderPass.setVertexBuffer(0, dummyVertexBuffer);

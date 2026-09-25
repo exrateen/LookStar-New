@@ -23,7 +23,7 @@ public class AutoInvisModule extends ClientModule {
     private boolean drinking = false;
 
     public AutoInvisModule() {
-        this.restriction = new ModuleVisibilityRule("funtime", "Unknown", "singleplayer");
+        this.restriction = ModuleVisibilityRule.Group.CORE_FUN.rule();
     }
 
     @SubscribeEvent

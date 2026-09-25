@@ -84,8 +84,6 @@ public class KeyBindSetting extends ModuleSetting {
         if (element.isJsonObject()) {
             JsonObject obj = element.getAsJsonObject();
             this.keyCode = obj.get("keyCode").getAsInt();
-            // отсутствие поля -> обычный бинд (как в конструкторе), а не включение
-            // поведения "клавиша как тумблер" при миграции старых конфигов
             this.toggleModule = obj.has("toggle") && obj.get("toggle").getAsBoolean();
         } else if (element.isJsonPrimitive()) {
             this.keyCode = element.getAsInt();

@@ -16,6 +16,7 @@ import dev.lookstar.client.module.setting.impl.NumberSetting;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -48,6 +49,10 @@ public class TrailsModule extends ClientModule {
         super.onDisable();
     }
 
+    private boolean hasAnyEquipment(Player player) {
+        return !player.getItemBySlot(EquipmentSlot.HEAD).isEmpty() || !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty() || !player.getItemBySlot(EquipmentSlot.LEGS).isEmpty() || !player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
+    }
+
     @SubscribeEvent
     public void onRender3D(WorldRenderEvent event) {
         if (event.getStage() != WorldRenderEvent.Stage.AFTER_LEVEL || mc.player == null || mc.level == null) return;
@@ -63,6 +68,7 @@ public class TrailsModule extends ClientModule {
             for (Entity entity : mc.level.entitiesForRendering()) {
                 if (!(entity instanceof Player player)) continue;
                 if (player == mc.player || !player.isAlive()) continue;
+                if (player.isInvisible() && !hasAnyEquipment(player)) continue;
                 String name = player.getName().getString().toLowerCase();
                 if (LookStarClient.getInstance().getFriendManager().isFriend(name)) {
                     targets.add(player);

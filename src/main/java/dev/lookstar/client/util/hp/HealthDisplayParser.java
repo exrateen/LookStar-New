@@ -8,6 +8,7 @@ import net.minecraft.world.scores.Scoreboard;
 
 public class HealthDisplayParser {
 
+    @SuppressWarnings("resource")
     public static ParsedHealth parse(LivingEntity entity) {
 
         if (entity == null) {

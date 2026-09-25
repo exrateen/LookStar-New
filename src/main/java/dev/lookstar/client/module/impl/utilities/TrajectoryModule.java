@@ -66,7 +66,7 @@ public class TrajectoryModule extends ClientModule {
     private static final Identifier HIT_TEXTURE = Identifier.fromNamespaceAndPath("lookstar", "textures/trajectory/hit.png");
 
     public TrajectoryModule() {
-        this.restriction = new ModuleVisibilityRule("space-times", "funtime", "Unknown", "singleplayer");
+        this.restriction = ModuleVisibilityRule.Group.TRAJECTORY.rule();
         addSettings(renderMode, renderOffhand, bow, crossbow, trident, snowball, egg, enderPearl, potion, xpBottle, fishingRod, itemColors, markerSize, lineWidth, trajectoryColor);
     }
 

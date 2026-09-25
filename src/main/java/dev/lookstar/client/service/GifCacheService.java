@@ -21,7 +21,6 @@ public class GifCacheService implements ResourceManagerReloadListener {
         Minecraft.getInstance().execute(() -> {
             loadGif(GifTextureStorage.SETTING_GIF);
             loadGif(GifTextureStorage.EVENTS_GIF);
-            // loadGif(GifTextureStorage.ANOTHER_GIF);
 
             LookStarClient.LOGGER.info("GifCacheService preloaded {} gifs.", gifCache.size());
         });

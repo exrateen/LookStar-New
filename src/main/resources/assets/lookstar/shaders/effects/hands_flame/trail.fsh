@@ -89,7 +89,6 @@ void computeFlameField(vec2 uv, vec2 px, float radiusPx, float prevAlpha, vec3 p
     vec3 colorSum = vec3(0.0);
     float colorWSum = 0.0;
 
-    // Center
     vec3 cc;
     float cm = rawHandMaskColor(uv, itemOnly, cc);
     maskSum += cm * 1.70;
@@ -174,13 +173,11 @@ void main() {
         return;
     }
 
-    // Smooth envelope + color from a compact radial mask.
     float envelope;
     float currentMask;
     vec3 itemColor;
     computeFlameField(texCoord, px, radiusPx, previous.a, previous.rgb, itemOnly, envelope, currentMask, itemColor);
 
-    // Fire turbulence
     float flow = time * (0.08 + riseSpeed * 0.50);
     float lateralWobble = sin(texCoord.y * 28.0 + time * (1.5 + wobble * 2.5)) * wobble * 0.22;
     vec2 flameUv = vec2(texCoord.x + lateralWobble, texCoord.y - flow);
@@ -201,13 +198,11 @@ void main() {
     source *= strengthCurve * brightnessCurve * 1.22 * colorAlpha;
     source = clamp(source, 0.0, 0.92);
 
-    // Color
     vec3 baseColor;
     if (colorMode < 0.5) {
         baseColor = itemColor;
     } else {
         baseColor = flameColor.rgb;
-        // Normalize luminance so client/custom colors don't glow brighter than item mode
         float luma = dot(baseColor, vec3(0.299, 0.587, 0.114));
         if (luma > 0.45) {
             baseColor *= 0.45 / luma;
@@ -221,7 +216,6 @@ void main() {
     fireColor = mix(fireColor, tipColor, smoothstep(0.25, 0.9, distFromItem));
     fireColor *= 0.92 + 0.08 * sin(time * 7.3 + texCoord.x * 20.0 + texCoord.y * 15.0);
 
-    // Blend with history
     float historyFade = mix(0.930, 0.950, lengthCurve);
     float blendFactor = clamp(source * 0.56 + 0.10, 0.08, 0.66);
     float alpha = clamp(mix(previous.a * historyFade, source, blendFactor), 0.0, 0.95);

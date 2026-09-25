@@ -52,7 +52,14 @@ public class IRCCommand extends Command {
             default -> {
                 String text = String.join(" ", args);
 
-                manager.sendChannelMessage(text);
+                long cdMs = (long) (module.cd.getValue() * 1000L);
+                long wait = manager.sendChannelMessageWithCooldown(text, cdMs);
+
+                if (wait > 0) {
+                    long secs = Math.max(1L, (wait + 999L) / 1000L);
+                    sendMessage("§eIRC: слишком часто, подожди ещё " + secs + " сек.");
+                    return;
+                }
 
                 sendMessage(String.format("§7[IRC] %s: %s", ClientUserProfile.getUsername(), text));
 

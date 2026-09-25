@@ -12,7 +12,7 @@ import net.minecraft.world.item.Items;
 public class HWHelperModule extends ItemMacroModule {
 
     public HWHelperModule() {
-        this.restriction = new ModuleVisibilityRule("holyworld", "Unknown", "singleplayer");
+        this.restriction = ModuleVisibilityRule.Group.HOLY_WORLD.rule();
         registerItemMacro(Items.SNOWBALL, "Ком снега", 90);
         registerItemMacro(Items.NETHER_STAR, "Стан", 88);
         registerShulkerMacro();

@@ -88,7 +88,6 @@ public class WatermarkElement extends HudElement {
         String coords = valueProvider.getCoords();
         String bps = valueProvider.getBps();
 
-        // fade включения/выключения пунктов (FPS, пинг и т.п.)
         itemUser.setShown(showUser.isEnabled());
         itemFps.setShown(showFps.isEnabled());
         itemPing.setShown(showPing.isEnabled() && ping != null);
@@ -123,7 +122,6 @@ public class WatermarkElement extends HudElement {
             }
         }
 
-        // Появление/схлопывание рядов и плавная ширина при переключении настроек
         rowAnim1.update(!row1.isEmpty());
         rowAnim2.update(!row2.isEmpty());
 
@@ -146,13 +144,11 @@ public class WatermarkElement extends HudElement {
             rowRenderer.render(ctx, row1, x, y, alpha, box1, p1);
         }
 
-        // вторая строка плавно поднимается, пока первая схлопывается
         float row2Y = y + ROW_GAP * p1;
         if (p2 > 0.01f) {
             rowRenderer.render(ctx, row2, x, row2Y, alpha, box2, p2);
         }
 
-        // бокс для перетаскивания повторяет живые границы контента
         float contentW = Math.max(0f, Math.max(box1 * p1, box2 * p2));
         float contentH = Math.max(0f, row2Y + ROW_HEIGHT * p2 - y);
         drag.setWidth(Math.max(40f, contentW));

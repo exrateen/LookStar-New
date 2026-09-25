@@ -122,11 +122,6 @@ public class ClickGuiScreen extends Screen implements TopLayerScreen {
             tooltip.updateHover(hovered);
             tooltip.draw(context, projection);
 
-//            RayBackgroundPipeline.draw(GuiRenderer.currentProjection(), GuiRenderer.getFixedScaledWidth(), GuiRenderer.getFixedScaledHeight(),
-//                    1.0f, 0xFFB078FF, 0.8f,
-//                    0.5f, 1.2f, 2.0f, 0.4f,
-//                    20.0f, 1.2f, 0.4f, 0.0f, 1.0f, 0.5f, 0.1f);
-
         });
     }
 
@@ -192,7 +187,7 @@ public class ClickGuiScreen extends Screen implements TopLayerScreen {
 
     @Override
     public boolean keyPressed(@NonNull KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (event.key() == GLFW.GLFW_KEY_ESCAPE && !isAnyBindListening()) {
             this.onClose();
             return true;
         }
@@ -210,12 +205,25 @@ public class ClickGuiScreen extends Screen implements TopLayerScreen {
                 for (SettingControl comp : mb.getSettingComponents()) {
                     if (comp instanceof KeyBindSettingControl bind) {
                         bind.onKey(event.key());
-                        return true;
                     }
                 }
             }
         }
         return true;
+    }
+
+    private boolean isAnyBindListening() {
+        for (ModuleCategoryPanel panel : panels) {
+            for (ModuleToggleButton mb : panel.getButtons()) {
+                if (!mb.getModule().isExtended()) continue;
+                for (SettingControl comp : mb.getSettingComponents()) {
+                    if (comp instanceof KeyBindSettingControl bind && bind.isListening()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     @Override
@@ -239,9 +247,6 @@ public class ClickGuiScreen extends Screen implements TopLayerScreen {
 
         GuiSoundPlayer.playGuiSound(false);
 
-        // сохраняем все изменения настроек, сделанные в гуи (слайдеры,
-        // переключатели, режимы, текст, бинды) — иначе после перезапуска
-        // некоторые настройки возвращаются к старым значениям
         if (LookStarClient.isInitialized()) {
             LookStarClient.getInstance().getConfigManager().saveCurrentConfig();
         }
@@ -253,7 +258,7 @@ public class ClickGuiScreen extends Screen implements TopLayerScreen {
     }
 
     private float getOpenProgress() {
-        return (float) Math.max(0.0, Math.min(1.0, openAnimation.getOutput()));
+        return (float) Math.clamp(openAnimation.getOutput(), 0.0, 1.0);
     }
 
     private float getOpenScale() {

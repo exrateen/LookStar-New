@@ -42,7 +42,7 @@ public class ItemSwapModule extends ClientModule {
     private boolean isPressed = false;
 
     public ItemSwapModule() {
-        this.restriction = new ModuleVisibilityRule("funtime", "singleplayer", "Unknown", "thunderhack", "space-times", "skytime", "gulpvp");
+        this.restriction = ModuleVisibilityRule.Group.MAIN.rule();
         addSettings(swapBind, mode, swapMode, notifications);
     }
 

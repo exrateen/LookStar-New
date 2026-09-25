@@ -47,6 +47,7 @@ public class PlayerHatFeatureRenderer extends RenderLayer<AvatarRenderState, Pla
             if (!chinaHat.friends.isEnabled()) return;
             net.minecraft.world.entity.Entity entity = mc.level.getEntity(state.id);
             if (!(entity instanceof Player player)) return;
+            if (player.isInvisible() && !hasAnyEquipment(player)) return;
             String name = player.getName().getString().toLowerCase();
             if (!LookStarClient.getInstance().getFriendManager().isFriend(name)) return;
             target = player;
@@ -72,6 +73,10 @@ public class PlayerHatFeatureRenderer extends RenderLayer<AvatarRenderState, Pla
         renderOutline(matrixStack, bufferSource, chinaHat);
 
         matrixStack.popPose();
+    }
+
+    private boolean hasAnyEquipment(Player player) {
+        return !player.getItemBySlot(EquipmentSlot.HEAD).isEmpty() || !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty() || !player.getItemBySlot(EquipmentSlot.LEGS).isEmpty() || !player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
     }
 
     private void renderHat(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, ChinaHatModule chinaHat) {

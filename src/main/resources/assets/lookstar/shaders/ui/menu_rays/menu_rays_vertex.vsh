@@ -1,11 +1,10 @@
 #version 150
 
-// Порт шейдера главного меню из visauls: полноэкранный треугольник по gl_VertexID,
-// данные лучей приходят uniform-блоком.
+
 
 layout(std140) uniform MenuRaysData {
-    vec4 screen; // xy — разрешение кадра, w — общая прозрачность
-    vec4 params; // x — время, y — intensity, z — rays, w — reach
+    vec4 screen;
+    vec4 params;
     vec4 colorA;
     vec4 colorB;
 };

@@ -164,6 +164,7 @@ public final class FunTimeApi {
         }
     }
 
+    @SuppressWarnings("UastIncorrectHttpHeaderInspection")
     private static JsonElement get(String url) {
         try {
             HttpRequest req = HttpRequest.newBuilder(URI.create(url))

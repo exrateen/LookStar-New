@@ -15,7 +15,6 @@ import dev.lookstar.client.service.PotionEffectService;
 
 import dev.lookstar.client.theme.ThemeManager;
 import dev.lookstar.client.util.events.EventManager;
-//import dev.lookstar.client.util.player.LookStarPlayerTracker;
 import dev.lookstar.client.util.player.PlayerToServerUtil;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
@@ -69,7 +68,6 @@ public final class LookStarClient implements ClientModInitializer {
         IrcManager ircManager = new IrcManager();
         RpcManager rpcManager = new RpcManager();
         PlayerToServerUtil playerToServerUtil = new PlayerToServerUtil();
-//        LookStarPlayerTracker playerTracker = new LookStarPlayerTracker();
         PotionEffectService potionEffectService = new PotionEffectService();
         GifCacheService gifStorageService = new GifCacheService();
         DiscordAvatarService discordAvatarService = new DiscordAvatarService();
@@ -87,7 +85,6 @@ public final class LookStarClient implements ClientModInitializer {
                 ircManager,
                 rpcManager,
                 playerToServerUtil,
-//                playerTracker,
                 potionEffectService,
                 gifStorageService,
                 discordAvatarService
@@ -98,8 +95,8 @@ public final class LookStarClient implements ClientModInitializer {
 
         services.eventBus().subscribe(services.moduleRegistry());
         services.eventBus().subscribe(services.moduleKeybindListener());
-//        services.eventBus().subscribe(services.playerTracker());
         services.eventBus().subscribe(services.potionEffectService());
+        services.eventBus().subscribe(services.discordAvatarService());
     }
 
     @Override
@@ -168,10 +165,6 @@ public final class LookStarClient implements ClientModInitializer {
         return services().playerToServerUtil();
     }
 
-//    public LookStarPlayerTracker getLookStarPlayerTracker() {
-//        return services().playerTracker();
-//    }
-
     public PotionEffectService getPotionEffectService() {
         return services().potionEffectService();
     }
@@ -209,7 +202,6 @@ public final class LookStarClient implements ClientModInitializer {
             IrcManager ircManager,
             RpcManager rpcManager,
             PlayerToServerUtil playerToServerUtil,
-//            LookStarPlayerTracker playerTracker,
             PotionEffectService potionEffectService,
             GifCacheService gifStorageService,
             DiscordAvatarService discordAvatarService

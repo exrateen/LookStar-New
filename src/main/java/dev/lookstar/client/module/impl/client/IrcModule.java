@@ -7,10 +7,16 @@ import dev.lookstar.client.irc.IrcManager;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
+import dev.lookstar.client.module.setting.impl.NumberSetting;
 
 @ModuleMetadata(name = "IRC", description = "Отображение IRC чата разработчиков", category = ModuleCategory.CLIENT)
 public class IrcModule extends ClientModule {
 
+    public final NumberSetting cd = new NumberSetting("Кд отправки (сек)", 0.1, 1.5, 10.0);
+
+    public IrcModule() {
+        addSettings(cd);
+    }
 
     @Override
     public void onEnable() {
@@ -40,7 +46,13 @@ public class IrcModule extends ClientModule {
         String text = msg.substring(5).trim();
         if (text.isEmpty()) return;
 
-        manager.sendChannelMessage(text);
+        long wait = manager.sendChannelMessageWithCooldown(text, (long) (cd.getValue() * 1000L));
+        if (wait > 0) {
+            long secs = Math.max(1L, (wait + 999L) / 1000L);
+            manager.printSystem("IRC: слишком часто, подожди ещё " + secs + " сек.");
+            return;
+        }
+
         manager.printChat(manager.getNick(), text);
         if (!manager.isJoined()) {
             manager.printSystem("IRC ещё не подключён — сообщение отправится автоматически после подключения.");

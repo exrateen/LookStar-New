@@ -23,7 +23,7 @@ public class TapeMouseModule extends ClientModule {
 
     public TapeMouseModule() {
         addSettings(delay, button);
-        this.restriction = new ModuleVisibilityRule("!aresmine");
+        this.restriction = ModuleVisibilityRule.Group.BLOCK_ARESMINE.rule();
 
     }
 

@@ -111,11 +111,10 @@ public class CubeRenderer implements TargetESPRenderer {
         }
         cubeHitFlash = Math.max(0.0F, cubeHitFlash - deltaTime * 2.2F);
 
-        int baseColor = c1;
         cubeColor = c1;
-        int color = baseColor;
+        int color = c1;
         if (hitColorSupplier.get() && cubeHitFlash > 0.0F) {
-            color = ColorUtil.lerpColor(baseColor, ColorUtil.getColor(255, 25, 25, 255), Mth.clamp(cubeHitFlash, 0.0F, 1.0F));
+            color = ColorUtil.lerpColor(c1, ColorUtil.getColor(255, 25, 25, 255), Mth.clamp(cubeHitFlash, 0.0F, 1.0F));
         }
         color = ColorUtil.withAlpha(color, (int) (190 * appear));
 
@@ -145,7 +144,7 @@ public class CubeRenderer implements TargetESPRenderer {
 
         if (glowSupplier.get()) {
             renderGlow(stack, provider.getBuffer(LookStarRenderPipelines.ROMB_ESP_ALWAYS.apply(GLOW_TEXTURE)),
-                    rotation, half, coreHalf, baseColor, appear);
+                    rotation, half, coreHalf, c1, appear);
         }
 
         stack.popPose();
@@ -161,7 +160,6 @@ public class CubeRenderer implements TargetESPRenderer {
             if (dead) {
                 if (!cubeShattered && cubeLastCenter != null) {
                     shatterCube(cubeLastCenter, cubeLastHalf, cubeRotationY, cubeRotationX);
-                    cubeShattered = true;
                 }
                 cubeShattered = true;
                 cubeTrackedTarget = null;
@@ -223,7 +221,7 @@ public class CubeRenderer implements TargetESPRenderer {
         cubeMatrix = fragmentMatrix;
         VertexConsumer consumer = provider.getBuffer(LookStarRenderPipelines.FILL_TYPE);
         for (CubeFragment fragment : cubeFragments) {
-            float life = 1.0F - (float) fragment.age / Math.max(1, fragment.maxAge);
+            float life = 1.0F - fragment.age / Math.max(1, fragment.maxAge);
             float fade = life > 0.3F ? 1.0F : Math.max(0.0F, life / 0.3F);
             if (fade <= 0.0F) continue;
 

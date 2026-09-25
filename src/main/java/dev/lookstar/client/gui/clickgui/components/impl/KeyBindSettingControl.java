@@ -64,18 +64,20 @@ public class KeyBindSettingControl extends SettingControl {
         }
     }
 
-    public void onKey(int key) {
-        if (listening) {
-            KeyBindSetting s = (KeyBindSetting) setting;
-
-
-            if (key == GLFW.GLFW_KEY_ESCAPE || key == GLFW.GLFW_KEY_DELETE || key == GLFW.GLFW_KEY_BACKSPACE) {
-                s.setKeyCode(0);
-            } else {
-                s.setKeyCode(key);
-            }
-            listening = false;
+    public boolean onKey(int key) {
+        if (!listening) {
+            return false;
         }
+
+        KeyBindSetting s = (KeyBindSetting) setting;
+
+        if (key == GLFW.GLFW_KEY_ESCAPE || key == GLFW.GLFW_KEY_DELETE || key == GLFW.GLFW_KEY_BACKSPACE) {
+            s.setKeyCode(0);
+        } else {
+            s.setKeyCode(key);
+        }
+        listening = false;
+        return true;
     }
 
     public boolean isListening() {

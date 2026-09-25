@@ -95,13 +95,13 @@ public final class HollyWorldConnect {
     }
 
     private static void join120(int anarchyNumber) throws InterruptedException {
-        clickSlot(10);
+        clickSlot(9);
         sleep(SLOT_WAIT_MS);
         findAndClickHead(anarchyNumber);
     }
 
     private static void join116(int anarchyNumber) throws InterruptedException {
-        clickSlot(12);
+        clickSlot(11);
         sleep(SLOT_WAIT_MS);
 
         int armorStandCount = getArmorStandCount(anarchyNumber);

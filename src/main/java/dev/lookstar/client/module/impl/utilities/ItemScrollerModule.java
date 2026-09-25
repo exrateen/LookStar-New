@@ -22,7 +22,7 @@ public class ItemScrollerModule extends ClientModule {
     private final ElapsedTimer scrollCounter = new ElapsedTimer();
 
     public ItemScrollerModule() {
-        this.restriction = new ModuleVisibilityRule("!astrummc", "!atlantis");
+        this.restriction = ModuleVisibilityRule.Group.BLOCK_ASTRUM_ATLANTIS.rule();
         addSettings(delay);
     }
 

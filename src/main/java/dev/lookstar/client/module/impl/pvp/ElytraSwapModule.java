@@ -27,7 +27,7 @@ public class ElytraSwapModule extends ClientModule {
     private SwapTask swapTask;
 
     public ElytraSwapModule() {
-        this.restriction = new ModuleVisibilityRule("funtime", "singleplayer", "Unknown", "thunderhack", "skytime" , "gulpvp");
+        this.restriction = ModuleVisibilityRule.Group.MAIN_NO_SPACE_TIMES.rule();
         addSettings(swapKey, flyAfterSwap
         );
     }

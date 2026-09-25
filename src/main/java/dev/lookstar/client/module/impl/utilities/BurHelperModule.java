@@ -5,6 +5,7 @@ import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
+import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.render.world.WorldRenderQueue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,13 +15,19 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
+import java.awt.*;
 
-@ModuleMetadata(
-        name = "BurHelper",
-        description = "Рендер радиуса буров с углублением от игрока",
-        category = ModuleCategory.UTILITIES
-)
+
+@ModuleMetadata(name = "BurHelper", description = "Рендер радиуса буров с углублением от игрока", category = ModuleCategory.UTILITIES)
 public class BurHelperModule extends ClientModule {
+
+    public final ColorSetting megaBulldozerColor = new ColorSetting("Цвет Мега-Бульдозер", new Color(255, 85, 85));
+    public final ColorSetting bulldozer2Color = new ColorSetting("Цвет Бульдозер II", new Color(0, 170, 255));
+    public final ColorSetting bulldozer1Color = new ColorSetting("Цвет Бульдозер I", new Color(0, 255, 0));
+
+    public BurHelperModule() {
+        addSettings(megaBulldozerColor, bulldozer2Color, bulldozer1Color);
+    }
 
     @SubscribeEvent
     public void onRender(WorldRenderEvent e) {
@@ -42,13 +49,23 @@ public class BurHelperModule extends ClientModule {
 
         if (itemData.contains("Мега-Бульдозер")) {
             box = createShiftedBox(pos, face, 9, 9, 9, -8);
-            color = 0x55FF5555;
+            color = (megaBulldozerColor.getColor().getRGB() & 0x00FFFFFF) | (0x55 << 24);
         } else if (itemData.contains("Бульдозер II")) {
             box = createShiftedBox(pos, face, 3, 3, 2, -1);
-            color = 0x5500AAFF;
+            color = (bulldozer2Color.getColor().getRGB() & 0x00FFFFFF) | (0x55 << 24);
         } else if (itemData.contains("Бульдозер I")) {
             box = createShiftedBox(pos, face, 3, 3, 1, -1);
-            color = 0x5500FF00;
+            color = (bulldozer1Color.getColor().getRGB() & 0x00FFFFFF) | (0x55 << 24);
+        }
+           else if (itemData.contains("Бур I")) {
+            box = createShiftedBox(pos, face, 3, 3, 1, -1);
+            color = (bulldozer1Color.getColor().getRGB() & 0x00FFFFFF) | (0x55 << 24);
+        } else if (itemData.contains("Бур II")) {
+            box = createShiftedBox(pos, face, 3, 3, 2, -1);
+            color = (bulldozer2Color.getColor().getRGB() & 0x00FFFFFF) | (0x55 << 24);
+        } else if (itemData.contains("Мега-Бур I")) {
+            box = createShiftedBox(pos, face, 5, 5, 2, -1);
+            color = (megaBulldozerColor.getColor().getRGB() & 0x00FFFFFF) | (0x55 << 24);
         }
 
         if (box != null) {
@@ -90,8 +107,7 @@ public class BurHelperModule extends ClientModule {
             z2 = pos.getZ() + hw + 1;
         }
 
-        return new AABB(x1 + innerOffset, y1 + innerOffset, z1 + innerOffset,
-                x2 - innerOffset, y2 - innerOffset, z2 - innerOffset);
+        return new AABB(x1 + innerOffset, y1 + innerOffset, z1 + innerOffset, x2 - innerOffset, y2 - innerOffset, z2 - innerOffset);
     }
 
     private String getStackData(ItemStack stack) {

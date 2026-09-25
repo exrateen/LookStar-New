@@ -56,7 +56,7 @@ public class ItemRadiusModule extends ClientModule {
     public ColorSetting driedKelpColor = new ColorSetting("Цвет пласта", new Color(0, 255, 100, 200));
 
     public ItemRadiusModule() {
-        this.restriction = new ModuleVisibilityRule("funtime", "singleplayer", "Unknown", "thunderhack", "space-times", "skytime", "funsky", "gulpvp");
+        this.restriction = ModuleVisibilityRule.Group.MAIN_FUNSKY.rule();
         addSettings(circleHeight, targetFoundColor, boxFill, boxFillAlpha, potionProjection, potionColor, snowballProjection, snowballColor, enderEyeProjection, enderEyeColor, sugarProjection, sugarColor, fireChargeProjection, fireChargeColor, netheriteScrapProjection, netheriteScrapColor, driedKelpProjection, driedKelpColor);
     }
 

@@ -144,7 +144,8 @@ public class DrawTheme implements RenderGui {
     }
 
     private float getCardY(int index) {
-        return getBodyTop() + SCROLL_PADDING_TOP + (index / COLUMNS) * (CARD_H + CARD_GAP) + scrollOffset;
+        int row = index / COLUMNS;
+        return getBodyTop() + SCROLL_PADDING_TOP + row * (CARD_H + CARD_GAP) + scrollOffset;
     }
 
     private float getCustomSectionY() {
@@ -383,14 +384,14 @@ public class DrawTheme implements RenderGui {
         Color c = new Color(customColors[customElement], true);
 
         if (draggingSB) {
-            float sat = (float) Math.clamp((mouseX - pX) / pW, 0, 1);
-            float bri = 1f - (float) Math.clamp((mouseY - pY) / pH, 0, 1);
+            float sat = Math.clamp((mouseX - pX) / pW, 0, 1);
+            float bri = 1f - Math.clamp((mouseY - pY) / pH, 0, 1);
             customColors[customElement] = copyAlpha(Color.getHSBColor(hsb[0], sat, bri), c.getAlpha()).getRGB();
         } else if (draggingHue) {
-            float hue = (float) Math.clamp((mouseX - pX) / pW, 0, 1);
+            float hue = Math.clamp((mouseX - pX) / pW, 0, 1);
             customColors[customElement] = copyAlpha(Color.getHSBColor(hue, hsb[1], hsb[2]), c.getAlpha()).getRGB();
         } else if (draggingAlpha || draggingSBAlpha) {
-            int nextAlpha = (int) ((float) Math.clamp((mouseX - pX) / pW, 0, 1) * 255);
+            int nextAlpha = (int) (Math.clamp((mouseX - pX) / pW, 0, 1) * 255);
             customColors[customElement] = ColorUtil.withAlpha(customColors[customElement], nextAlpha);
         }
     }

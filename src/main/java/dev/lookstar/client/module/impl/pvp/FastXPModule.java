@@ -22,7 +22,7 @@ public class FastXPModule extends ClientModule {
     private int next;
 
     public FastXPModule() {
-        this.restriction = new ModuleVisibilityRule("funtime", "singleplayer", "Unknown", "thunderhack", "space-times", "skytime", "funsky", "gulpvp");
+        this.restriction = ModuleVisibilityRule.Group.MAIN_FUNSKY.rule();
         addSettings(delay);
     }
 

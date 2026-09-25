@@ -19,14 +19,11 @@ import java.awt.Color;
 @ModuleMetadata(name = "HandEffects", description = "Эффекты на руках", category = ModuleCategory.VISUAL)
 public class HandEffectsModule extends ClientModule {
 
-    // --- Effect selector ---
     public ModeSetting effect = new ModeSetting("Effect", "Glow", "Glow", "Flame");
 
-    // --- Glow settings ---
     public ModeSetting mode = new ModeSetting("Тип", "Glow", "Glow", "Smoke", "Stripes", "Snow", "Solid", "Chroma", "Glass", "Network", "Blend", "Balatro");
     public NumberSetting intensity = new NumberSetting("Сила", 0.01, 0.55, 2.0);
 
-    // Glow sub
     public NumberSetting radius = new NumberSetting("Радиус", 18.0, 1.0, 60.0);
     public NumberSetting fillMode = new NumberSetting("Заливка", 0.0, 1.0, 1.0);
     public NumberSetting dispersion = new NumberSetting("Размах", 1.0, 3.0, 20.0);
@@ -58,7 +55,6 @@ public class HandEffectsModule extends ClientModule {
     public ColorSetting customColor = new ColorSetting("Цвет 1", new Color(100, 100, 255, 255));
     public ColorSetting customColor2 = new ColorSetting("Цвет 2", new Color(255, 255, 255, 255));
 
-    // --- Flame settings ---
     public BooleanSetting onlyItems = new BooleanSetting("Only Items", false);
     public ModeSetting colorMode = new ModeSetting("Color Mode", "Item", "Item", "Custom", "Rainbow");
     public ColorSetting color = new ColorSetting("Color", new Color(255, 255, 255, 230));
@@ -69,19 +65,8 @@ public class HandEffectsModule extends ClientModule {
     public NumberSetting brightness = new NumberSetting("Brightness", 0.0, 0.9, 2.0);
 
     public HandEffectsModule() {
-        addSettings(effect, mode, intensity,
-                radius, fillMode, dispersion,
-                stripesSpeed, stripesWidth,
-                snowSpeed,
-                chromaSpeed, chromaSaturation,
-                glassBlur, glassRefraction, glassChromatic, glassDistortion,
-                networkShowBase,
-                blendMode, blendIntensity, shader1Strength, shader2Strength,
-                balatroColor3, balatroContrast, balatroLighting,
-                customColor, customColor2,
-                onlyItems, colorMode, color, strength, riseSpeed, wobble, length, brightness);
+        addSettings(effect, mode, intensity, radius, fillMode, dispersion, stripesSpeed, stripesWidth, snowSpeed, chromaSpeed, chromaSaturation, glassBlur, glassRefraction, glassChromatic, glassDistortion, networkShowBase, blendMode, blendIntensity, shader1Strength, shader2Strength, balatroColor3, balatroContrast, balatroLighting, customColor, customColor2, onlyItems, colorMode, color, strength, riseSpeed, wobble, length, brightness);
 
-        // --- Glow visibility ---
         mode.setVisible(() -> effect.is("Glow"));
         intensity.setVisible(() -> effect.is("Glow"));
 
@@ -116,7 +101,6 @@ public class HandEffectsModule extends ClientModule {
         customColor.setVisible(() -> effect.is("Glow") && !mode.is("Chroma") && !mode.is("Glass") && !mode.is("Blend"));
         customColor2.setVisible(() -> effect.is("Glow") && (mode.is("Stripes") || mode.is("Solid") || mode.is("Balatro")));
 
-        // --- Flame visibility ---
         onlyItems.setVisible(() -> effect.is("Flame"));
         colorMode.setVisible(() -> effect.is("Flame"));
         strength.setVisible(() -> effect.is("Flame"));
@@ -232,32 +216,14 @@ public class HandEffectsModule extends ClientModule {
                 }
 
                 HandGlowRenderer.setColor3(r3, g3, b3);
-                HandGlowRenderer.postHandsRender(
-                        intensity.getValue(),
-                        radius.getValue(),
-                        p1, p2,
-                        r1, g1, b1,
-                        r2, g2, b2,
-                        modeIdx,
-                        extra1,
-                        extra2
-                );
+                HandGlowRenderer.postHandsRender(intensity.getValue(), radius.getValue(), p1, p2, r1, g1, b1, r2, g2, b2, modeIdx, extra1, extra2);
             }
         }
     }
 
     private void syncFlame() {
         int colorModeId = colorMode.is("Item") ? 0 : 1;
-        HandsFlameRenderer.configure(
-                strength.getValue(),
-                riseSpeed.getValue(),
-                wobble.getValue(),
-                length.getValue(),
-                brightness.getValue(),
-                colorModeId,
-                resolveColor(),
-                onlyItems.isEnabled()
-        );
+        HandsFlameRenderer.configure(strength.getValue(), riseSpeed.getValue(), wobble.getValue(), length.getValue(), brightness.getValue(), colorModeId, resolveColor(), onlyItems.isEnabled());
     }
 
     private int resolveColor() {

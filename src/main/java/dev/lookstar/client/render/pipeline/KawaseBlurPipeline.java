@@ -164,21 +164,10 @@ public final class KawaseBlurPipeline {
             upWidths[i] = fw;
             upHeights[i] = fh;
 
-            GpuTexture downTex = RenderSystem.getDevice().createTexture(
-                    () -> "lookstar:kawase_down_" + index,
-                    GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT,
-                    TextureFormat.RGBA8,
-                    fw, fh, 1, 1
-            );
+            GpuTexture downTex = RenderSystem.getDevice().createTexture(() -> "lookstar:kawase_down_" + index, GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT, TextureFormat.RGBA8, fw, fh, 1, 1);
             downTextures[i] = downTex;
             downTextureViews[i] = RenderSystem.getDevice().createTextureView(downTex);
-
-            GpuTexture upTex = RenderSystem.getDevice().createTexture(
-                    () -> "lookstar:kawase_up_" + index,
-                    GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT,
-                    TextureFormat.RGBA8,
-                    fw, fh, 1, 1
-            );
+            GpuTexture upTex = RenderSystem.getDevice().createTexture(() -> "lookstar:kawase_up_" + index, GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT, TextureFormat.RGBA8, fw, fh, 1, 1);
             upTextures[i] = upTex;
             upTextureViews[i] = RenderSystem.getDevice().createTextureView(upTex);
         }
@@ -213,8 +202,7 @@ public final class KawaseBlurPipeline {
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
 
-        GpuBufferSlice dynTransforms = RenderSystem.getDynamicUniforms()
-                .writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
+        GpuBufferSlice dynTransforms = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
 
         GpuTextureView currentSource = sourceView;
         int currentWidth = width;
@@ -226,9 +214,7 @@ public final class KawaseBlurPipeline {
             writeUniform(encoder, passBuf, currentWidth, currentHeight, offset);
 
             final int fi = i;
-            try (RenderPass rp = encoder.createRenderPass(
-                    () -> "lookstar:kawase_down_" + fi, downTextureViews[fi],
-                    OptionalInt.empty(), null, OptionalDouble.empty())) {
+            try (RenderPass rp = encoder.createRenderPass(() -> "lookstar:kawase_down_" + fi, downTextureViews[fi], OptionalInt.empty(), null, OptionalDouble.empty())) {
                 rp.setPipeline(DOWN_PIPELINE);
                 rp.setVertexBuffer(0, dummyVertexBuffer);
                 rp.bindTexture("Sampler0", currentSource, sampler);
@@ -243,15 +229,12 @@ public final class KawaseBlurPipeline {
             currentHeight = downHeights[i];
         }
 
-        // ── up passes ────────────────────────────────────────────────────────
         for (int i = iterations - 1; i >= 0; i--) {
             GpuBuffer passBuf = passUniformBuffers[passIdx++];
             writeUniform(encoder, passBuf, currentWidth, currentHeight, offset);
 
             final int fi = i;
-            try (RenderPass rp = encoder.createRenderPass(
-                    () -> "lookstar:kawase_up_" + fi, upTextureViews[fi],
-                    OptionalInt.empty(), null, OptionalDouble.empty())) {
+            try (RenderPass rp = encoder.createRenderPass(() -> "lookstar:kawase_up_" + fi, upTextureViews[fi], OptionalInt.empty(), null, OptionalDouble.empty())) {
                 rp.setPipeline(UP_PIPELINE);
                 rp.setVertexBuffer(0, dummyVertexBuffer);
                 rp.bindTexture("Sampler0", currentSource, sampler);
@@ -266,13 +249,10 @@ public final class KawaseBlurPipeline {
             currentHeight = upHeights[i];
         }
 
-        // ── final composite ──────────────────────────────────────────────────
         GpuBuffer passBuf = passUniformBuffers[passIdx];
         writeUniform(encoder, passBuf, currentWidth, currentHeight, offset);
 
-        try (RenderPass rp = encoder.createRenderPass(
-                () -> "lookstar:kawase_final", finalTextureView,
-                OptionalInt.empty(), null, OptionalDouble.empty())) {
+        try (RenderPass rp = encoder.createRenderPass(() -> "lookstar:kawase_final", finalTextureView, OptionalInt.empty(), null, OptionalDouble.empty())) {
             rp.setPipeline(UP_PIPELINE);
             rp.setVertexBuffer(0, dummyVertexBuffer);
             rp.bindTexture("Sampler0", currentSource, sampler);

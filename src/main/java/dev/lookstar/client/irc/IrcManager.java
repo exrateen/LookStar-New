@@ -42,6 +42,27 @@ public class IrcManager {
         }
     }
 
+    private volatile long lastSendTime;
+
+    /**
+     * Отправка сообщения с учётом кулдауна между сообщениями.
+     *
+     * @return 0, если сообщение принято (отправлено или встало в очередь);
+     *         иначе — сколько миллисекунд ещё нужно подождать.
+     */
+    public long sendChannelMessageWithCooldown(String text, long cooldownMs) {
+        long now = System.currentTimeMillis();
+        synchronized (this) {
+            long wait = cooldownMs - (now - lastSendTime);
+            if (wait > 0) {
+                return wait;
+            }
+            lastSendTime = now;
+        }
+        sendChannelMessage(text);
+        return 0L;
+    }
+
     private volatile Socket socket;
     private volatile PrintWriter out;
     private volatile BufferedReader in;

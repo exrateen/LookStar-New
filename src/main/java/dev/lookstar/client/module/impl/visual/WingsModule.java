@@ -34,7 +34,6 @@ import java.awt.*;
 public class WingsModule extends ClientModule {
 
     public final ColorSetting color = new ColorSetting("Цвет", new Color(132,123,217));
-    public static final BooleanSetting players = new BooleanSetting("На игроков", false);
     public static final BooleanSetting self = new BooleanSetting("На себя", true);
     public static final BooleanSetting friends = new BooleanSetting("На друзей", true);
     public final NumberSetting size = new NumberSetting("Размер", 0.05, 1.05, 1.35);
@@ -65,7 +64,7 @@ public class WingsModule extends ClientModule {
 
 
     public WingsModule() {
-        this.addSettings(color,players,self,size,friends);
+        this.addSettings(color,self,size,friends);
     }
 
     @SubscribeEvent
@@ -87,7 +86,7 @@ public class WingsModule extends ClientModule {
                 }
             }
 
-            if (players.isEnabled() || friends.isEnabled()) {
+            if (friends.isEnabled()) {
                 for (Entity entity : mc.level.entitiesForRendering()) {
 
                     if (!(entity instanceof Player player)) continue;
@@ -102,9 +101,7 @@ public class WingsModule extends ClientModule {
                             .getFriendManager()
                             .isFriend(name);
 
-                    if (!isFriend && !players.isEnabled()) continue;
-
-                    if (isFriend && !friends.isEnabled()) continue;
+                    if (!isFriend) continue;
 
                     try {
                         renderWings(stack, player, tickDelta, camera, immediate);

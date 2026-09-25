@@ -3,6 +3,7 @@ package dev.lookstar.client.module.impl.visual.playerhat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.module.impl.visual.NimbModule;
 import dev.lookstar.client.render.LookStarRenderPipelines;
 import dev.lookstar.client.util.color.ColorUtil;
@@ -15,6 +16,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
@@ -34,19 +36,32 @@ public class HaloFeatureRenderer extends RenderLayer<AvatarRenderState, PlayerMo
         NimbModule halo = NimbModule.getInstance();
         if (halo == null || !halo.isState()) return;
 
-        if (mc.player == null || state.id != mc.player.getId()) return;
-        if (halo.onlyF5.isEnabled() && mc.options.getCameraType().isFirstPerson()) return;
+        if (mc.player == null || mc.level == null) return;
+
+        boolean isSelf = state.id == mc.player.getId();
+        Player target = mc.player;
+
+        if (isSelf) {
+            if (!halo.self.isEnabled()) return;
+            if (halo.onlyF5.isEnabled() && mc.options.getCameraType().isFirstPerson()) return;
+        } else {
+            if (!halo.friends.isEnabled()) return;
+            net.minecraft.world.entity.Entity entity = mc.level.getEntity(state.id);
+            if (!(entity instanceof Player player)) return;
+            if (player.isInvisible() && !hasAnyEquipment(player)) return;
+            String name = player.getName().getString().toLowerCase();
+            if (!LookStarClient.getInstance().getFriendManager().isFriend(name)) return;
+            target = player;
+        }
 
         poseStack.pushPose();
 
         this.getParentModel().head.translateAndRotate(poseStack);
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(0.0f));
-
         poseStack.mulPose(Axis.XP.rotationDegrees(180f));
 
         float yOffset = halo.height.getValue();
-        if (!mc.player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+        if (!target.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
             yOffset += 0.14f;
         }
 
@@ -56,6 +71,10 @@ public class HaloFeatureRenderer extends RenderLayer<AvatarRenderState, PlayerMo
         renderVoxelHalo(poseStack, bufferSource, halo);
 
         poseStack.popPose();
+    }
+
+    private boolean hasAnyEquipment(Player player) {
+        return !player.getItemBySlot(EquipmentSlot.HEAD).isEmpty() || !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty() || !player.getItemBySlot(EquipmentSlot.LEGS).isEmpty() || !player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
     }
 
     private void renderVoxelHalo(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, NimbModule halo) {

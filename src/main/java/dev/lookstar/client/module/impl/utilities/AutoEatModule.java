@@ -20,7 +20,7 @@ public class AutoEatModule extends ClientModule {
     private boolean eating = false;
 
     public AutoEatModule() {
-        this.restriction = new ModuleVisibilityRule("oremine", "funtime", "Unknown", "singleplayer");
+        this.restriction = ModuleVisibilityRule.Group.ORE_FUN.rule();
         addSettings(hungerThreshold);
     }
 

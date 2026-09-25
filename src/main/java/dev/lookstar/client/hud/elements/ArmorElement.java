@@ -37,7 +37,6 @@ public class ArmorElement extends HudElement {
     private static final int STEP = 20;
     private static final int WARNING_SIZE = 8;
 
-    // Геометрия стиля LookStar — компактные отступы
     private static final float LS_SLOT = 18.0f;
     private static final float LS_ITEM = 14.0f;
     private static final float LS_GAP = 1.0f;
@@ -242,9 +241,9 @@ public class ArmorElement extends HudElement {
     }
 
     private static int durabilityColor(float ratio) {
-        if (ratio > 0.66f) return 0xFF66E35C; // зелёный
-        if (ratio > 0.33f) return 0xFFE7E35C; // жёлтый
-        return 0xFFE35C5C;                    // красный
+        if (ratio > 0.66f) return 0xFF66E35C;
+        if (ratio > 0.33f) return 0xFFE7E35C;
+        return 0xFFE35C5C;
     }
 
     @SubscribeEvent

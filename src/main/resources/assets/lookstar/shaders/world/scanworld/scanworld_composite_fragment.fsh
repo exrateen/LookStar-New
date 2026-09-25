@@ -14,8 +14,8 @@ layout(std140) uniform ScanData {
     vec4 innerColor;
     vec4 scanlineColor;
 
-    vec4 screenData; // x=width, y=height, z=bandWidth, w=time
-    vec4 fadeData;   // x=fade
+    vec4 screenData;
+    vec4 fadeData;
 };
 
 in vec2 texCoord;

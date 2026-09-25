@@ -12,7 +12,7 @@ import net.minecraft.world.item.Items;
 public class FTHelperModule extends ItemMacroModule {
 
     public FTHelperModule() {
-        this.restriction = new ModuleVisibilityRule("funtime", "singleplayer", "Unknown", "thunderhack", "space-times", "skytime", "funsky", "gulpvp");
+        this.restriction = ModuleVisibilityRule.Group.MAIN_FUNSKY.rule();
         registerItemMacro(Items.SUGAR, "Явная пыль", 85);
         registerItemMacro(Items.ENDER_EYE, "Дезка", 82);
         registerItemMacro(Items.NETHERITE_SCRAP, "Трапка", 84);

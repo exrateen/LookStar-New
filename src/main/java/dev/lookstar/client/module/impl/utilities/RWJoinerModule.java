@@ -37,7 +37,7 @@ public class RWJoinerModule extends ClientModule {
     private int actionCooldownTicks;
 
     public RWJoinerModule() {
-        this.restriction = new ModuleVisibilityRule("reallyworld", "Unknown", "singleplayer");
+        this.restriction = ModuleVisibilityRule.Group.REALLY_WORLD.rule();
         addSettings(serverNumberSetting);
     }
 

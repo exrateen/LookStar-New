@@ -19,7 +19,7 @@ public class ShiftTapModule extends ClientModule {
     private long shiftTime = -1;
 
     public ShiftTapModule() {
-        this.restriction = new ModuleVisibilityRule("space-times", "funtime", "Unknown", "singleplayer", "skytime", "funsky", "raidcube", "gulpvp");
+        this.restriction = ModuleVisibilityRule.Group.SHIFT_TAP.rule();
         addSettings(shiftDuration, onlyCrits);
     }
 

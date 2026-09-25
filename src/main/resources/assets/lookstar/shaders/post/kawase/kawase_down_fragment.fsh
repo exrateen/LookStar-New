@@ -15,8 +15,8 @@ void main() {
     vec2 maxUV = 1.0 - texelSize * 0.5;
 
     vec4 sum = texture(Sampler0, uv) * 4.0;
-    sum += texture(Sampler0, clamp(uv - halfpixel,                      minUV, maxUV));
-    sum += texture(Sampler0, clamp(uv + halfpixel,                      minUV, maxUV));
+    sum += texture(Sampler0, clamp(uv - halfpixel, minUV, maxUV));
+    sum += texture(Sampler0, clamp(uv + halfpixel, minUV, maxUV));
     sum += texture(Sampler0, clamp(uv + vec2( halfpixel.x, -halfpixel.y), minUV, maxUV));
     sum += texture(Sampler0, clamp(uv + vec2(-halfpixel.x,  halfpixel.y), minUV, maxUV));
 

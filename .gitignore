@@ -1,2 +1,35 @@
+# --- Gradle / Loom (сборка и кэши) ---
+.gradle/
+build/
+out/
+*.hprof
+
+# --- IDE (IntelliJ IDEA и прочее) ---
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# --- Minecraft run-директория (временные данные запуска) ---
+run/
+
+# --- Архивы и сборки (бекапы, релизы) ---
+*.rar
+*.zip
+LookStar-build-*.rar
+src.rar
+
+# --- Обфускатор ---
 .skidfuscator
-run/resourcepacks/resourcepacks.rar
+
+# --- Логи ---
+*.log
+*.log.gz
+
+# --- Мусор ОС / редакторов ---
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -39,14 +39,6 @@ public class CommandRegistry {
             }
             return true;
         }
-//        if (command != null) {
-//            try {
-//                command.execute(args);
-//            } catch (Exception e) {
-//                command.error("Использование: " + command.getSyntax());
-//            }
-//            return true;
-//        }
         return false;
     }
 

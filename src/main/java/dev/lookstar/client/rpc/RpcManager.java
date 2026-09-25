@@ -56,13 +56,10 @@ public class RpcManager {
             DiscordRPCModule module = LookStarClient.getInstance().getModuleRegistry().getModule(DiscordRPCModule.class);
             boolean enabled = module != null && module.isState();
 
-            if (enabled) {
-                connect();
-                if (rpc != null) {
-                    updatePresence();
-                }
-            } else {
-                shutdownConnection();
+            connect();
+
+            if (enabled && rpc != null) {
+                updatePresence();
             }
         } catch (Exception e) {
             LookStarClient.LOGGER.warn("Discord RPC update error", e);

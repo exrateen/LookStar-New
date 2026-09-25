@@ -44,8 +44,6 @@ void main() {
     vec2 glassCoord = texCoord;
 
     if (glass.x > 0.0) {
-        // pure edge refraction, exactly like GlassHands: bend the background along
-        // the edge normal, strongest at the rim, ~0 in the centre. NO coloured outline.
         float maxNorm   = max(1.0, min(halfSize.x, halfSize.y));
         float distToEdge = abs(dist);
         float edgeGradient = 1.0 - clamp(distToEdge / maxNorm, 0.0, 1.0);
@@ -53,7 +51,6 @@ void main() {
         float fresnelPower = max(1.0, glass.y);
         float fresnel = clamp(pow(edgeGradient, fresnelPower), 0.0, 1.0);
 
-        // edge normal from the SDF gradient (perpendicular to the edge everywhere)
         vec2 grad = vec2(dFdx(dist), dFdy(dist));
         float gmag = length(grad);
         vec2 normal = gmag > 1e-5 ? grad / gmag : vec2(0.0, 1.0);

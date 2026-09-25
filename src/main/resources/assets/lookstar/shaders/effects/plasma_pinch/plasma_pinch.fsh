@@ -132,9 +132,7 @@ void main() {
         vec3 coreCol = mix(tint, vec3(1.0), 0.5);
         vec3 hazeCol = mix(tint, vec3(0.55, 0.16, 0.62), 0.55);
 
-        vec3 glow = ringCol * (ring * 0.40 * life)
-                  + coreCol * (coreBloom * coreE * 0.46)
-                  + hazeCol * (haze * life * 0.13);
+        vec3 glow = ringCol * (ring * 0.40 * life) + coreCol * (coreBloom * coreE * 0.46) + hazeCol * (haze * life * 0.13);
 
         glow *= intensity;
 

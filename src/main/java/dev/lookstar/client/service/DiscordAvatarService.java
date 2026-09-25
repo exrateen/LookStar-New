@@ -5,6 +5,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import dev.firstdark.rpc.models.User;
 import dev.lookstar.client.LookStarClient;
+import dev.lookstar.client.event.SubscribeEvent;
+import dev.lookstar.client.event.payload.game.ClientTickEvent;
 import dev.lookstar.client.render.texture.gif.GifTexture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -23,7 +25,7 @@ public final class DiscordAvatarService {
 
     private static final Identifier AVATAR_ID = Identifier.fromNamespaceAndPath(LookStarClient.MOD_ID, "textures/hud/discord_avatar");
 
-    private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).build();
+    private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
     private static final ExecutorService DOWNLOAD_EXECUTOR =
             Executors.newSingleThreadExecutor(r -> {
@@ -32,10 +34,23 @@ public final class DiscordAvatarService {
                 return t;
             });
 
+    private static final int MAX_ATTEMPTS = 3;
+    private static final long BETWEEN_ATTEMPTS_MS = 3000L;
+    private static final long RETRY_AFTER_MS = 30_000L;
+    private static final long FAIL_LOG_COOLDOWN_MS = 60_000L;
+
     private volatile GifTexture currentGif;
     private volatile boolean registered;
     private volatile String lastUserId;
     private volatile String discordUsername;
+
+    private volatile String pendingUserId;
+    private volatile String pendingHash;
+    private volatile boolean downloadQueued;
+    private volatile long retryAfter;
+    private volatile String loadedKey;
+
+    private long lastFailLog;
 
     public DiscordAvatarService() {
     }
@@ -54,44 +69,103 @@ public final class DiscordAvatarService {
             lastUserId = userId;
         }
 
-        if (avatarHash == null || avatarHash.isEmpty()) {
-            loadDefaultAvatar();
+        String hash = (avatarHash == null || avatarHash.isEmpty()) ? "" : avatarHash;
+        if (loadedKey != null && loadedKey.equals(userId + ":" + hash)) {
             return;
         }
 
-        String ext = avatarHash.startsWith("a_") ? "gif" : "png";
-        String url = "https://cdn.discordapp.com/avatars/" + userId + "/" + avatarHash + "." + ext;
-
-        DOWNLOAD_EXECUTOR.submit(() -> downloadAndProcess(url, avatarHash));
+        pendingUserId = userId;
+        pendingHash = hash;
+        retryAfter = 0L;
     }
 
-    private void loadDefaultAvatar() {
-        String url = "https://cdn.discordapp.com/embed/avatars/0.png";
-        DOWNLOAD_EXECUTOR.submit(() -> downloadAndProcess(url, ""));
-    }
+    @SubscribeEvent
+    public void onTick(ClientTickEvent event) {
+        if (downloadQueued || pendingUserId == null || pendingHash == null) return;
 
-    private void downloadAndProcess(String url, String avatarHash) {
-        try {
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
-                    .timeout(Duration.ofSeconds(8))
-                    .GET()
-                    .build();
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
 
-            HttpResponse<byte[]> response = HTTP.send(request, HttpResponse.BodyHandlers.ofByteArray());
-            if (response.statusCode() != 200) return;
+        long now = System.currentTimeMillis();
+        if (now < retryAfter) return;
 
-            byte[] data = response.body();
-            if (data == null || data.length == 0) return;
-
-            if (avatarHash.startsWith("a_")) {
-                processGif(data);
-            } else {
-                processPng(data);
+        downloadQueued = true;
+        String userId = pendingUserId;
+        String hash = pendingHash;
+        DOWNLOAD_EXECUTOR.submit(() -> {
+            try {
+                if (downloadAndProcess(userId, hash)) {
+                    loadedKey = userId + ":" + hash;
+                    pendingUserId = null;
+                    pendingHash = null;
+                } else {
+                    retryAfter = System.currentTimeMillis() + RETRY_AFTER_MS;
+                }
+            } finally {
+                downloadQueued = false;
             }
-        } catch (Exception e) {
-            LookStarClient.LOGGER.warn("Discord avatar download failed", e);
+        });
+    }
+
+    private boolean downloadAndProcess(String userId, String hash) {
+        String url = hash.isEmpty() ? "https://cdn.discordapp.com/embed/avatars/0.png" : "https://cdn.discordapp.com/avatars/" + userId + "/" + hash + "." + (hash.startsWith("a_") ? "gif" : "png");
+
+        Exception lastError = null;
+        Integer lastStatus = null;
+
+        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+            try {
+                HttpRequest request = HttpRequest.newBuilder()
+                        .uri(URI.create(url))
+                        .timeout(Duration.ofSeconds(12))
+                        .GET()
+                        .build();
+
+                HttpResponse<byte[]> response = HTTP.send(request, HttpResponse.BodyHandlers.ofByteArray());
+                lastStatus = response.statusCode();
+
+                if (lastStatus == 200) {
+                    byte[] data = response.body();
+                    if (data != null && data.length > 0) {
+                        if (hash.startsWith("a_")) {
+                            processGif(data);
+                        } else {
+                            processPng(data);
+                        }
+                        return true;
+                    }
+                }
+            } catch (Exception e) {
+                lastError = e;
+            }
+
+            if (attempt < MAX_ATTEMPTS) {
+                try {
+                    Thread.sleep(BETWEEN_ATTEMPTS_MS * attempt);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
         }
+
+        if (lastError == null) {
+            LookStarClient.LOGGER.warn("Discord avatar unavailable (HTTP {})", lastStatus);
+        } else {
+            logFailure(lastError, lastStatus);
+        }
+        return false;
+    }
+
+    private void logFailure(Exception error, Integer status) {
+        if (status != null) {
+            LookStarClient.LOGGER.warn("Discord avatar unavailable (HTTP {})", status);
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - lastFailLog < FAIL_LOG_COOLDOWN_MS) return;
+        lastFailLog = now;
+        LookStarClient.LOGGER.warn("Discord avatar download failed", error);
     }
 
     private void processPng(byte[] data) {
