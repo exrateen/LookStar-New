@@ -1,0 +1,16 @@
+# LookStar translations — English (US)
+# Format: key=value ; empty lines and lines starting with '#' are ignored
+# Placeholders: %s , %1$s ...
+lookstar.client.name=LookStar
+lookstar.client.prefix=[LookStar]
+lookstar.lang.current=English
+lookstar.menu.title=LookStar Menu
+lookstar.menu.settings=Settings
+lookstar.menu.modules=Modules
+lookstar.menu.search=Search...
+lookstar.menu.enabled=Enabled
+lookstar.menu.disabled=Disabled
+lookstar.module.enabled=module enabled: %s
+lookstar.module.disabled=module disabled: %s
+lookstar.module.notFound=Module '%s' not found
+lookstar.setting.changed=%s -> %s

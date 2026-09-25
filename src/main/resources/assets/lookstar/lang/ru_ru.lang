@@ -1,0 +1,16 @@
+# LookStar переводы — Русский
+# Формат: ключ=значение ; пустые строки и строки с '#' игнорируются
+# Плейсхолдеры: %s , %1$s ...
+lookstar.client.name=LookStar
+lookstar.client.prefix=[LookStar]
+lookstar.lang.current=Русский
+lookstar.menu.title=Меню LookStar
+lookstar.menu.settings=Настройки
+lookstar.menu.modules=Модули
+lookstar.menu.search=Поиск...
+lookstar.menu.enabled=Включено
+lookstar.menu.disabled=Выключено
+lookstar.module.enabled=модуль включен: %s
+lookstar.module.disabled=модуль выключен: %s
+lookstar.module.notFound=Модуль '%s' не найден
+lookstar.setting.changed=%s -> %s

@@ -14,7 +14,9 @@ import dev.lookstar.client.service.ModuleKeybindListener;
 import dev.lookstar.client.service.PotionEffectService;
 
 import dev.lookstar.client.theme.ThemeManager;
+import dev.lookstar.client.util.activity.ActivityTracker;
 import dev.lookstar.client.util.events.EventManager;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.lookstar.client.util.player.PlayerToServerUtil;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
@@ -71,6 +73,7 @@ public final class LookStarClient implements ClientModInitializer {
         PotionEffectService potionEffectService = new PotionEffectService();
         GifCacheService gifStorageService = new GifCacheService();
         DiscordAvatarService discordAvatarService = new DiscordAvatarService();
+        ActivityTracker activityTracker = new ActivityTracker();
 
         return new Services(
                 eventBus,
@@ -87,7 +90,8 @@ public final class LookStarClient implements ClientModInitializer {
                 playerToServerUtil,
                 potionEffectService,
                 gifStorageService,
-                discordAvatarService
+                discordAvatarService,
+                activityTracker
         );
     }
 
@@ -112,7 +116,15 @@ public final class LookStarClient implements ClientModInitializer {
 
         this.services.gifStorageService().preloadGifs();
 
+        // One launch per client start. Must happen before the shutdown hook below,
+        // otherwise endSession() has nothing to flush.
+        this.services.activityTracker().startSession();
+
+        TranslationManager.preloadAll();
+
         Minecraft.getInstance().execute(() -> this.services.configManager().loadConfig(this.services.configManager().getCurrentConfigName()));
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> this.services.activityTracker().close()));
+
 
         this.services.ircManager().start();
         this.services.rpcManager().start();
@@ -177,6 +189,11 @@ public final class LookStarClient implements ClientModInitializer {
         return services().discordAvatarService();
     }
 
+    public ActivityTracker getActivityTracker() {
+        return services().activityTracker();
+    }
+
+
 
     private Services services() {
 
@@ -204,7 +221,8 @@ public final class LookStarClient implements ClientModInitializer {
             PlayerToServerUtil playerToServerUtil,
             PotionEffectService potionEffectService,
             GifCacheService gifStorageService,
-            DiscordAvatarService discordAvatarService
+            DiscordAvatarService discordAvatarService,
+            ActivityTracker activityTracker
     ) {
     }
 }
