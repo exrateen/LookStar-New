@@ -29,7 +29,6 @@ import java.util.Map;
 
 @ModuleMetadata(name = "TargetESP", description = "Отрисовывает маркер вокруг текущей цели", category = ModuleCategory.VISUAL)
 public class TargetESPModule extends ClientModule {
-    private static TargetESPModule instance;
 
     private final Animation espAnim = new Animation(300, Easing.BACK_OUT);
     private final ModeSetting mode = new ModeSetting("Режим", "Crystals", "Rhomb", "Ghost", "Chain", "Circle", "Crystals", "Bo", "Capture", "Jeka", "Marker", "triangle", "skull", "Capture2", "Capture3", "Marker2", "Кольцо", "Бублик", "Кубики", "Куб");
@@ -53,7 +52,6 @@ public class TargetESPModule extends ClientModule {
     private long lastTimeTarget = 0L;
 
     public TargetESPModule() {
-        instance = this;
         addSettings(mode, textureScale, color1, color2, color3, displayTime, crystalRotationSpeed, ringSpeed, donutSpeed, donutSize, cubeSize, cubeSpinSpeed, cubeThickness, cubeHitColor, cubeGlow);
     }
 

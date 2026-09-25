@@ -8,13 +8,17 @@ import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 public class CooldownTracker {
     private static final Item[] EXAMPLES = {Items.ENDER_PEARL, Items.CHORUS_FRUIT, Items.MACE};
+
+    private static final long ROW_ANIMATION_MS = 150;
 
     private final Minecraft mc = Minecraft.getInstance();
 
@@ -34,6 +38,21 @@ public class CooldownTracker {
             processItem(mc.player.getInventory().getItem(i), manager);
         processItem(mc.player.getOffhandItem(), manager);
 
+        Map<Item, Animation> snapshot = new LinkedHashMap<>(itemAnimations);
+        for (Map.Entry<Item, Animation> entry : snapshot.entrySet()) {
+            Item item = entry.getKey();
+            Animation anim = entry.getValue();
+            if (activeItems.contains(item)) {
+                anim.start();
+            } else {
+                anim.reverse();
+                if (anim.isFinished() && anim.getOutput() <= 0.01f) {
+                    itemAnimations.remove(item);
+                    cachedData.remove(item);
+                }
+            }
+        }
+
         if (activeItems.isEmpty() && System.currentTimeMillis() - lastExampleChange >= 1500) {
             exampleIndex = (exampleIndex + 1) % EXAMPLES.length;
             lastExampleChange = System.currentTimeMillis();
@@ -47,6 +66,14 @@ public class CooldownTracker {
         Item item = stack.getItem();
         activeItems.add(item);
         cachedData.computeIfAbsent(item, k -> new CooldownData()).update(manager, stack.getHoverName(), stack);
+        initAnimation(item);
+    }
+
+    private void initAnimation(Item item) {
+        if (itemAnimations.containsKey(item)) return;
+        Animation anim = new Animation(ROW_ANIMATION_MS, Easing.CUBIC_IN_OUT);
+        anim.start();
+        itemAnimations.put(item, anim);
     }
 
     public boolean isEmpty() {
@@ -55,6 +82,20 @@ public class CooldownTracker {
 
     public Set<Item> getActiveItems() {
         return activeItems;
+    }
+
+    public List<Item> getVisibleItems() {
+        List<Item> visible = new ArrayList<>();
+        for (Item item : activeItems) {
+            if (getAnimation(item) > 0.01f) visible.add(item);
+        }
+        for (Map.Entry<Item, Animation> entry : itemAnimations.entrySet()) {
+            Item item = entry.getKey();
+            if (!activeItems.contains(item) && entry.getValue().getOutput() > 0.01f) {
+                visible.add(item);
+            }
+        }
+        return visible;
     }
 
     public CooldownData getData(Item item) {
@@ -66,14 +107,7 @@ public class CooldownTracker {
     }
 
     public float getAnimation(Item item) {
-        return (float) itemAnimations.computeIfAbsent(item, k -> {
-            Animation anim = new Animation(250, Easing.CUBIC_IN_OUT);
-            anim.start();
-            return anim;
-        }).getOutput();
-    }
-
-    public float getRequiredHeight(boolean exampleShown) {
-        return 25 + (exampleShown ? 14 : activeItems.size() * 14);
+        Animation anim = itemAnimations.get(item);
+        return anim == null ? 0f : (float) anim.getOutput();
     }
 }

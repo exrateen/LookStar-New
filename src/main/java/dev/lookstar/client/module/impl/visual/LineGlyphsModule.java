@@ -114,7 +114,7 @@ public class LineGlyphsModule extends ClientModule {
                         (float)(p.x - cam.x),
                         (float)(p.y - cam.y),
                         (float)(p.z - cam.z))
-                        .setColor((c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF, (c >> 24) & 0xFF);
+                        .setColor(ColorUtil.red(c), ColorUtil.green(c), ColorUtil.blue(c), ColorUtil.alpha(c));
                 ci += 180;
                 step++;
             }
@@ -129,7 +129,7 @@ public class LineGlyphsModule extends ClientModule {
                         (float)(p.x - cam.x),
                         (float)(p.y - cam.y),
                         (float)(p.z - cam.z))
-                        .setColor((c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF, (c >> 24) & 0xFF);
+                        .setColor(ColorUtil.red(c), ColorUtil.green(c), ColorUtil.blue(c), ColorUtil.alpha(c));
                 ci += 180;
                 step++;
             }
@@ -147,7 +147,7 @@ public class LineGlyphsModule extends ClientModule {
             base = singleColor.getColor().getRGB();
         }
 
-        int a = Math.max(0, Math.min(255, (int)(alphaPC * 255f)));
+        int a = Math.clamp((int) (alphaPC * 255f), 0, 255);
         return ColorUtil.reAlphaInt(base, a);
     }
 
@@ -277,7 +277,7 @@ public class LineGlyphsModule extends ClientModule {
 
                 if (i == nodes.size() - 1 && nodes.size() >= 2) {
                     int[] prev = nodes.get(i - 1);
-                    float adv = lastSet > 0 ? Math.max(0, Math.min(1, 1f - (float) ticksLeft / lastSet)) : 1f;
+                    float adv = lastSet > 0 ? Math.clamp(1f - (float) ticksLeft / lastSet, 0, 1) : 1f;
                     x = lerp(prev[0], x, adv);
                     y = lerp(prev[1], y, adv);
                     z = lerp(prev[2], z, adv);

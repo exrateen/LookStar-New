@@ -306,9 +306,9 @@ public class Particle3D {
         if (texture == null) return;
         int glowCol = ColorUtil.multAlpha(color, alpha);
         float size = scale * 0.5F;
-        int r = (glowCol >> 16) & 255;
-        int g = (glowCol >> 8) & 255;
-        int b = glowCol & 255;
+        int r = ColorUtil.red(glowCol);
+        int g = ColorUtil.green(glowCol);
+        int b = ColorUtil.blue(glowCol);
         int a = (int) (255 * alpha);
         Matrix4f base = matrices.last().pose();
         SCRATCH_MATRIX.set(base);

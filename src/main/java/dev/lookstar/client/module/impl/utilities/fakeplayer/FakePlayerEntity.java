@@ -35,7 +35,7 @@ public class FakePlayerEntity extends RemotePlayer {
 
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@NonNull Object obj) {
         return obj instanceof FakePlayerEntity other && this.getId() == other.getId();
     }
 
@@ -57,12 +57,10 @@ public class FakePlayerEntity extends RemotePlayer {
 
     @Override
     public void push(@NonNull Entity entity) {
-        // no-op: fake player cannot be pushed
     }
 
     @Override
     protected void doPush(@NonNull Entity entity) {
-        // no-op: fake player cannot push other entities
     }
 
     @Override

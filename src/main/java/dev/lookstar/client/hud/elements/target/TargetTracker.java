@@ -89,9 +89,7 @@ public class TargetTracker {
 
     public static Identifier getSkin(LivingEntity entity) {
         if (entity instanceof Player p) {
-            return p instanceof AbstractClientPlayer ap
-                    ? ap.getSkin().body().texturePath()
-                    : DefaultPlayerSkin.get(p.getUUID()).body().texturePath();
+            return p instanceof AbstractClientPlayer ap ? ap.getSkin().body().texturePath() : DefaultPlayerSkin.get(p.getUUID()).body().texturePath();
         }
         return DefaultPlayerSkin.get(entity.getUUID()).body().texturePath();
     }

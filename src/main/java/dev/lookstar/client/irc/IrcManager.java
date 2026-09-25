@@ -108,7 +108,7 @@ public class IrcManager {
     private void connectLoop() {
         while (running.get()) {
             while (running.get() && mc.player == null) {
-                sleep(1000);
+                sleep();
             }
             if (!running.get()) break;
 
@@ -118,7 +118,6 @@ public class IrcManager {
             BufferedReader localIn = null;
 
             try {
-                System.out.println("[LookStar-IRC] Фоновое подключение к " + SERVER + ":" + PORT);
                 SSLSocketFactory factory = (SSLSocketFactory) SSLSocketFactory.getDefault();
 
                 localSocket = factory.createSocket();
@@ -167,7 +166,7 @@ public class IrcManager {
                 if (module != null && module.isState()) {
                     printSystem("Сервер недоступен. Переподключение через " + i + " сек...");
                 }
-                sleep(1000);
+                sleep();
             }
         }
     }
@@ -205,7 +204,6 @@ public class IrcManager {
         }
 
         if (raw.startsWith("ERROR :") || raw.contains("Closing Link") || raw.contains(" 421 ") || raw.contains(" 437 ")) {
-            System.out.println("[LookStar-IRC] Сервер разорвал соединение (Фулл / Лимит): " + raw);
             try { if (socket != null) socket.close(); } catch (Exception ignored) {}
             return;
         }
@@ -238,8 +236,8 @@ public class IrcManager {
         return this.nick != null ? this.nick : buildNick();
     }
 
-    private void sleep(long ms) {
-        try { Thread.sleep(ms); } catch (Exception ignored) {}
+    private void sleep() {
+        try { Thread.sleep((long) 1000); } catch (Exception ignored) {}
     }
 
     private String extractNick(String raw) {

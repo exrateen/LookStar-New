@@ -34,7 +34,6 @@ public class DrawConfig implements RenderGui {
 
     @Override
     public void render(GuiGraphics context, Matrix4f projection, float mouseX, float mouseY, float delta) {
-        // Проверяем, выбрана ли именно вкладка Theme (индекс 1 в extraItems)
         if (!manager.isExtraSelected() || manager.getSelectedExtraIndex() != 2) {
             return;
         }
@@ -42,7 +41,6 @@ public class DrawConfig implements RenderGui {
         float x = getX();
         float y = getY();
 
-        // Пример квадрата-заготовки для настроек темы
         float rectWidth = 365f;
         float rectHeight = 30f;
         float rectX = x + 12f;
@@ -57,6 +55,5 @@ public class DrawConfig implements RenderGui {
         if (!manager.isExtraSelected() || manager.getSelectedExtraIndex() != 2 || button != 0) {
             return;
         }
-        // Здесь можно обрабатывать клики внутри вкладки Theme
     }
 }

@@ -3,6 +3,7 @@ package dev.lookstar.client.render.chams;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelPart;
+import dev.lookstar.client.util.color.ColorUtil;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -61,10 +62,10 @@ public class WireframePartExtractor {
                 {3, 7}
         };
 
-        final int a = (color >> 24) & 0xFF;
-        final int r = (color >> 16) & 0xFF;
-        final int g = (color >> 8) & 0xFF;
-        final int b = color & 0xFF;
+        final int a = ColorUtil.alpha(color);
+        final int r = ColorUtil.red(color);
+        final int g = ColorUtil.green(color);
+        final int b = ColorUtil.blue(color);
 
         for (final int[] edge : edges) {
 

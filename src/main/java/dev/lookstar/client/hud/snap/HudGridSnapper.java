@@ -3,22 +3,16 @@ package dev.lookstar.client.hud.snap;
 import dev.lookstar.client.util.draggable.Draggable;
 
 import java.util.List;
+import java.util.Objects;
 
-/**
- * Прилипание перетаскиваемого элемента — порт applySnapping из visauls
- * (DragComponent): сначала выравнивание по краям/центрам остальных элементов
- * в радиусе SNAP, при отсутствии совпадений — округление к сетке GRID.
- */
 public class HudGridSnapper {
 
-    /** Результат прилипания: направляющие для отрисовки (null — снап к сетке). */
     public record SnapResult(Float guideX, Float guideY) {
         public static final SnapResult NONE = new SnapResult(null, null);
     }
 
-    // размер ячейки сетки и радиус «прилипания» (в координатах HUD) — как в visauls
     public static final float GRID = 8.0F;
-    public static final float SNAP = 5.0F;
+    public static final float SNAP = 8.0F;
 
     public SnapResult applySnapping(Draggable drag, List<Draggable> others) {
         float sx = drag.getTargetX();
@@ -26,7 +20,6 @@ public class HudGridSnapper {
         float sw = drag.getWidth();
         float sh = drag.getHeight();
 
-        // три опорные точки выделенного элемента по каждой оси: начало, центр, конец
         float[] sXs = {sx, sx + sw / 2F, sx + sw};
         float[] sYs = {sy, sy + sh / 2F, sy + sh};
 
@@ -64,17 +57,8 @@ public class HudGridSnapper {
             }
         }
 
-        if (bestX != null) {
-            drag.setTargetX(bestX);
-        } else {
-            drag.setTargetX(Math.round(sx / GRID) * GRID);
-        }
-
-        if (bestY != null) {
-            drag.setTargetY(bestY);
-        } else {
-            drag.setTargetY(Math.round(sy / GRID) * GRID);
-        }
+        drag.setTargetX(Objects.requireNonNullElseGet(bestX, () -> Math.round(sx / GRID) * GRID));
+        drag.setTargetY(Objects.requireNonNullElseGet(bestY, () -> Math.round(sy / GRID) * GRID));
 
         return new SnapResult(bestX != null ? guideX : null, bestY != null ? guideY : null);
     }

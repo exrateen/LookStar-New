@@ -217,7 +217,7 @@ public final class ColorUtil {
         saturation = Math.clamp(saturation, 0.0F, 1.0F);
         brightness = Math.clamp(brightness, 0.0F, 1.0F);
         int rgb = Color.HSBtoRGB(huy, saturation, brightness);
-        int Ialpha = Math.max(0, Math.min(255, (int) (alpha * 255.0F)));
+        int Ialpha = Math.clamp((int) (alpha * 255.0F), 0, 255);
         return reAlphaInt(rgb, Ialpha);
     }
 
@@ -258,7 +258,7 @@ public final class ColorUtil {
     }
 
     public static int interpolateColor(int color1, int color2, float amount) {
-        amount = Math.min(1, Math.max(0, amount));
+        amount = Math.clamp(amount, 0, 1);
         int red1 = getRed(color1);
         int green1 = getGreen(color1);
         int blue1 = getBlue(color1);
@@ -299,7 +299,7 @@ public final class ColorUtil {
     }
 
     public static int withAlpha(int color, int alpha) {
-        alpha = Math.max(0, Math.min(255, alpha));
+        alpha = Math.clamp(alpha, 0, 255);
         return (color & 16777215) | (alpha << 24);
     }
 

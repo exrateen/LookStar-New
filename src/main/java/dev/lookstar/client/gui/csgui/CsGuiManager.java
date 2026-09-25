@@ -111,11 +111,11 @@ public class CsGuiManager {
     }
 
     public void setSelectedCategory(ModuleCategory selectedCategory) {
-        this.selectedCategory = selectedCategory;
+        CsGuiManager.selectedCategory = selectedCategory;
     }
 
     public void setExtraSelected(boolean extraSelected) {
-        this.extraSelected = extraSelected;
+        CsGuiManager.extraSelected = extraSelected;
     }
 
     public boolean isExtraSelected() {
@@ -123,8 +123,8 @@ public class CsGuiManager {
     }
 
     public void setSelectedExtra(int index) {
-        this.extraSelected = true;
-        this.selectedExtraIndex = index;
+        CsGuiManager.extraSelected = true;
+        CsGuiManager.selectedExtraIndex = index;
     }
 
     public int getSelectedExtraIndex() {

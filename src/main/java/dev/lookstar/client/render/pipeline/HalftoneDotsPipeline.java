@@ -14,6 +14,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix4f;
@@ -98,11 +99,10 @@ public final class HalftoneDotsPipeline {
         dataBuffer.putFloat(0f);
         dataBuffer.putFloat(0f);
 
-        dataBuffer.putFloat(((color >> 16) & 0xFF) / 255.0f);
-        dataBuffer.putFloat(((color >> 8) & 0xFF) / 255.0f);
-        dataBuffer.putFloat((color & 0xFF) / 255.0f);
-        dataBuffer.putFloat(Math.max(0f, Math.min(1f, alpha)));
-
+        dataBuffer.putFloat(ColorUtil.redf(color));
+        dataBuffer.putFloat(ColorUtil.greenf(color));
+        dataBuffer.putFloat(ColorUtil.bluef(color));
+        dataBuffer.putFloat(Math.clamp(alpha, 0f, 1f));
         dataBuffer.flip();
 
         uploadAndDraw(framebuffer);

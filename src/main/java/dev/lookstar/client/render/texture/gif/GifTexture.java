@@ -3,6 +3,7 @@ package dev.lookstar.client.render.texture.gif;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.render.gui.GuiRenderer;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
@@ -45,7 +46,6 @@ public class GifTexture {
             int frameCount = reader.getNumImages(true);
             String uid = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
 
-            // GIF metadata for full canvas size
             IIOMetadataNode globalMeta = null;
             try {
                 globalMeta = (IIOMetadataNode) reader.getStreamMetadata()
@@ -53,7 +53,6 @@ public class GifTexture {
             } catch (Exception ignored) {
             }
 
-            // Determine canvas size from first frame
             BufferedImage firstFrame = reader.read(0);
             int canvasW = firstFrame.getWidth();
             int canvasH = firstFrame.getHeight();
@@ -86,7 +85,6 @@ public class GifTexture {
                 } catch (Exception ignored) {
                 }
 
-                // Frame offset inside canvas
                 int fx = 0;
                 int fy = 0;
                 String disposal = "none";
@@ -106,22 +104,18 @@ public class GifTexture {
                     if (gce != null) disposal = gce.getAttribute("disposalMethod");
                 }
 
-                // Save canvas state before drawing if we might need to restore it
                 if ("restoreToPrevious".equalsIgnoreCase(disposal)) {
                     prevCanvas = copyImage(canvas);
                 }
 
-                // Draw raw frame onto canvas at offset
                 Graphics2D g = canvas.createGraphics();
                 g.drawImage(rawFrame, fx, fy, null);
                 g.dispose();
 
-                // Store composited canvas pixels
                 pixelData.add(canvas.getRGB(0, 0, canvasW, canvasH, null, 0, canvasW));
                 delays.add(readDelay(reader, i));
                 frameIds.add(Identifier.fromNamespaceAndPath(LookStarClient.MOD_ID, "gif/" + uid + "/" + i));
 
-                // Apply disposal method for next frame
                 Graphics2D gc = canvas.createGraphics();
                 gc.setComposite(java.awt.AlphaComposite.Clear);
                 if ("restoreToBackgroundColor".equalsIgnoreCase(disposal)) {
@@ -136,7 +130,6 @@ public class GifTexture {
             reader.dispose();
             for (int d : delays) totalDuration += d;
 
-            // Upload to GPU on render thread
             final int uploadW = canvasW;
             final int uploadH = canvasH;
             Minecraft.getInstance().execute(() -> {
@@ -159,7 +152,7 @@ public class GifTexture {
             });
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LookStarClient.LOGGER.error("Failed to load GIF", e);
         }
     }
 
@@ -215,8 +208,6 @@ public class GifTexture {
         Identifier frame = currentFrame();
         if (frame == null) return;
 
-        // Создаем массив из 4 одинаковых цветов для всех углов (тинт-градиент)
-        // Если передан белый цвет, гифка рендерится без синевы и посторонних оттенков
         int[] colors = new int[]{color, color, color, color};
 
         GuiRenderer.drawRawTexture(frame, x, y, w, h, 0.0f, 0.0f, 1.0f, 1.0f, colors, new float[]{0.0f, 0.0f, 0.0f, 0.0f}, 1.0f);
@@ -224,9 +215,8 @@ public class GifTexture {
     }
 
     public void draw(float x, float y, float w, float h, float alpha) {
-        int a = (int) (Math.min(Math.max(alpha, 0f), 1f) * 255) & 0xFF;
-        // Передаем чистый белый цвет с нужной прозрачностью (ARGB)
-        int color = (a << 24) | 0x00FFFFFF;
+        int a = (int) (Math.clamp(alpha, 0f, 1f) * 255) & 0xFF;
+        int color = ColorUtil.withAlpha(0xFFFFFFFF, a);
         draw(x, y, w, h, color);
     }
 

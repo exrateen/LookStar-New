@@ -7,7 +7,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.util.Mth;
 
 import java.util.Set;
 
@@ -49,11 +48,6 @@ public abstract class ChamsRenderer<T extends ChamsCapturedPlayer> {
     protected abstract void renderPlayerModel(PoseStack matrices, T player, MultiBufferSource.BufferSource immediate, float delta);
 
     protected abstract void renderWireframe(PoseStack matrices, T player, MultiBufferSource.BufferSource immediate, float delta);
-
-    protected static int alphaColor(final int baseColor, final float alphaMultiplier) {
-        final int newAlpha = Mth.clamp((int) (((baseColor >> 24) & 0xFF) * alphaMultiplier), 0, 255);
-        return (newAlpha << 24) | (baseColor & 0x00FFFFFF);
-    }
 
     protected void setupRenderState(final PlayerModel model) {
         model.leftPants.visible = false;

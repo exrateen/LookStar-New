@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.lookstar.client.render.LookStarRenderPipelines;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.Identifier;
@@ -22,8 +23,8 @@ public class ChainRenderer implements TargetESPRenderer {
         float heightOffset = target.getBbHeight() / 2.0F;
         float width = target.getBbWidth() * 1.2F;
         int alphaVal = (int) (alpha * 255);
-        int color1 = withAlpha(c1, alphaVal);
-        int color2 = withAlpha(c2, alphaVal);
+        int color1 = ColorUtil.withAlpha(c1, alphaVal);
+        int color2 = ColorUtil.withAlpha(c2, alphaVal);
         float rotationValue = ((System.currentTimeMillis() % 720000) / 1000.0F * 40.0F) + pt;
         float chainHeight = 0.4F;
         for (int chain = 0; chain < 2; chain++) {
@@ -48,9 +49,5 @@ public class ChainRenderer implements TargetESPRenderer {
             }
             stack.popPose();
         }
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return (color & 0x00FFFFFF) | (Mth.clamp(alpha, 0, 255) << 24);
     }
 }

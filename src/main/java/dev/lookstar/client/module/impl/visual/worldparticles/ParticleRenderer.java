@@ -2,6 +2,7 @@ package dev.lookstar.client.module.impl.visual.worldparticles;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.lookstar.client.render.LookStarRenderPipelines;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix4f;
@@ -92,9 +93,9 @@ public class ParticleRenderer {
     }
 
     public static void drawGlow(VertexConsumer buffer, Matrix4f matrix, int color, int alpha, float size) {
-        int r = (color >> 16) & 0xFF;
-        int g = (color >> 8) & 0xFF;
-        int b = color & 0xFF;
+        int r = ColorUtil.red(color);
+        int g = ColorUtil.green(color);
+        int b = ColorUtil.blue(color);
         float half = size / 2.0f;
         buffer.addVertex(matrix, -half, -half, 0).setUv(0, 0).setColor(r, g, b, alpha);
         buffer.addVertex(matrix, -half, half, 0).setUv(0, 1).setColor(r, g, b, alpha);

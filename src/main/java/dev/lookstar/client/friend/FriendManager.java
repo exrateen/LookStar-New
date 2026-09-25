@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -63,7 +64,14 @@ public class FriendManager {
         if (name == null || name.isBlank()) return false;
 
         name = normalize(name);
-        return friends.remove(name);
+
+        boolean removed = friends.remove(name);
+
+        if (removed) {
+            save();
+        }
+
+        return removed;
     }
 
     public boolean isFriend(String name) {
@@ -82,10 +90,18 @@ public class FriendManager {
                 array.add(f);
             }
 
+            File tempFile = new File(friendDir, "friends.json.tmp");
+
             Files.writeString(
-                    friendFile.toPath(),
+                    tempFile.toPath(),
                     gson.toJson(array),
                     StandardCharsets.UTF_8
+            );
+
+            Files.move(
+                    tempFile.toPath(),
+                    friendFile.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING
             );
 
         } catch (Exception e) {
@@ -107,7 +123,13 @@ public class FriendManager {
             String self = getSelfName();
 
             for (JsonElement e : element.getAsJsonArray()) {
+                if (e == null || !e.isJsonPrimitive() || !e.getAsJsonPrimitive().isString()) {
+                    continue;
+                }
+
                 String name = normalize(e.getAsString());
+
+                if (name == null || name.isBlank()) continue;
 
                 if (self != null && self.equals(name)) continue;
 

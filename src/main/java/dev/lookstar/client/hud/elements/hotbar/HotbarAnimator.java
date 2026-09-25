@@ -21,9 +21,7 @@ public class HotbarAnimator {
         float targetX = x + selectedSlot * (slot + gap);
         long now = System.currentTimeMillis();
 
-        boolean layoutChanged = Float.isNaN(lastHotbarX)
-                || Math.abs(lastHotbarX - x) > 1.0f
-                || Math.abs(lastHotbarY - y) > 1.0f;
+        boolean layoutChanged = Float.isNaN(lastHotbarX) || Math.abs(lastHotbarX - x) > 1.0f || Math.abs(lastHotbarY - y) > 1.0f;
         if (layoutChanged || lastAnimationMs == 0L) {
             animatedSelectedX = targetX;
             lastAnimationMs = now;
@@ -81,12 +79,6 @@ public class HotbarAnimator {
     }
 
     private boolean shouldRefreshCachedStack(ItemStack cached, ItemStack current) {
-        return cached.isEmpty()
-                || cached.getItem() != current.getItem()
-                || cached.getCount() != current.getCount()
-                || cached.getDamageValue() != current.getDamageValue()
-                || cached.isBarVisible() != current.isBarVisible()
-                || cached.getBarWidth() != current.getBarWidth()
-                || cached.getBarColor() != current.getBarColor();
+        return cached.isEmpty() || cached.getItem() != current.getItem() || cached.getCount() != current.getCount() || cached.getDamageValue() != current.getDamageValue() || cached.isBarVisible() != current.isBarVisible() || cached.getBarWidth() != current.getBarWidth() || cached.getBarColor() != current.getBarColor();
     }
 }

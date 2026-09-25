@@ -3,22 +3,22 @@ package dev.lookstar.client.command.impl;
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.command.api.Command;
 import dev.lookstar.client.command.api.CommandInfo;
+import dev.lookstar.client.command.api.CommandParameter;
 import dev.lookstar.client.config.ConfigManager;
 
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
  
 @CommandInfo(name = "config", description = "Управление конфигурациями клиента", syntax = ".config <save | load | list | open> [name]")
 public class ConfigCommand extends Command {
+    CommandParameter save = new CommandParameter("save",this);
+    CommandParameter load = new CommandParameter("load",this).suggestions(() -> LookStarClient.getInstance().getConfigManager().getAvailableConfigs());
+    CommandParameter list = new CommandParameter("list",this);
+    CommandParameter open = new CommandParameter("open",this);
+
 
     @Override
     public void execute(String[] args) {
-        if (args.length < 1) {
-            error("Использование: " + getSyntax());
-            return;
-        }
 
         ConfigManager configManager = LookStarClient.getInstance().getConfigManager();
         String action = args[0].toLowerCase();
@@ -60,27 +60,5 @@ public class ConfigCommand extends Command {
             }
             default -> error("Неизвестное действие. Использование: " + getSyntax());
         }
-    }
-
-    @Override
-    public List<String> getSuggestions(String[] args) {
-
-        if (args.length == 1) {
-            return Stream.of("save", "load", "list", "open")
-                    .filter(s -> s.startsWith(args[0].toLowerCase()))
-                    .collect(Collectors.toList());
-        }
-
-
-        if (args.length == 2) {
-            String action = args[0].toLowerCase();
-            if (action.equals("load")) {
-                return LookStarClient.getInstance().getConfigManager().getAvailableConfigs().stream()
-                        .filter(s -> s.toLowerCase().startsWith(args[1].toLowerCase()))
-                        .collect(Collectors.toList());
-            }
-        }
-
-        return List.of();
     }
 }

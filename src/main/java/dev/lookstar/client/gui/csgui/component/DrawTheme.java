@@ -39,25 +39,18 @@ public class DrawTheme implements RenderGui {
     private static final float HUE_GAP = 5f;
     private static final float SLIDER_GAP = 5f;
 
-    // ================== НАСТРОЙКА ПРОКРУТКИ ==================
-    // Пустое место над первой строкой тем: чем больше, тем сильнее можно
-    // прокрутить список ВВЕРХ (появится запас сверху).
+
     private static final float SCROLL_PADDING_TOP = 35f;
 
-    // Пустое место под последней строкой: чем больше, тем сильнее можно
-    // прокрутить список ВНИЗ (появится запас снизу).
     private static final float SCROLL_PADDING_BOTTOM = 25f;
 
-    // Высота видимой области списка (окно, за пределами которого всё обрезается).
     private static final float SCROLL_VIEWPORT_H = 284f;
-    // ==========================================================
 
     private static final String[] THEME_NAMES = {
             "Dark", "Midnight", "Crimson", "Emerald", "Ocean", "Rose",
             "Snow", "Paper", "Frost", "Cloud"
     };
 
-    // {фон, акцент, текст, панель}
     private static final int[][] THEME_PALETTES = {
             {0xFF131111, 0xFF8B5CF6, 0xFFE0E0E0, 0xFF262226},
             {0xFF0F1117, 0xFF6366F1, 0xFFE0E0FF, 0xFF1B1E2A},
@@ -113,16 +106,6 @@ public class DrawTheme implements RenderGui {
     private int al(int color) {
         return CsGuiStyle.withAlpha(color, manager.getOpenProgress());
     }
-
-    private int alm(int color, float alpha) {
-        return CsGuiStyle.withAlpha(color, alpha * manager.getOpenProgress());
-    }
-
-    private int wa(int color) {
-        int a = (int) (((color >>> 24) & 0xFF) * manager.getOpenProgress());
-        return (a << 24) | (color & 0x00FFFFFF);
-    }
-
     private float getX() {
         return CsGuiLayout.x + 120f;
     }
@@ -197,10 +180,6 @@ public class DrawTheme implements RenderGui {
         return new int[]{customColors[0], customColors[3], customColors[4], customColors[1]};
     }
 
-    private float clamp(double mousePos, float start, float width) {
-        return (float) Math.min(1, Math.max(0, (mousePos - start) / width));
-    }
-
     private Color copyAlpha(Color color, int alpha) {
         return new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha);
     }
@@ -223,13 +202,13 @@ public class DrawTheme implements RenderGui {
 
         if (selectedTheme == CUSTOM_INDEX) {
             contentH += CUSTOM_SECTION_GAP + getCustomSectionHeight();
-            scissorW = Math.max(scissorW, CONTENT_W + 4f);
+            scissorW = CONTENT_W + 4f;
         }
 
         float viewportH = getViewportBottom() - getBodyTop();
 
         maxScroll = Math.max(0f, contentH - viewportH);
-        targetScrollOffset = Math.max(-maxScroll, Math.min(0f, targetScrollOffset));
+        targetScrollOffset = Math.clamp(targetScrollOffset, -maxScroll, 0f);
         scrollOffset = AnimationMath.lerp(scrollOffset, targetScrollOffset, 0.25f);
         if (Math.abs(scrollOffset - targetScrollOffset) < 0.1f) scrollOffset = targetScrollOffset;
 
@@ -297,7 +276,7 @@ public class DrawTheme implements RenderGui {
         int accent = palette[1];
         int text = palette[2];
         int bar = palette[3];
-        int dim = (0x55 << 24) | (text & 0x00FFFFFF);
+        int dim = ColorUtil.withAlpha(text, 0x55);
 
         float sx = w / 104f;
         float sy = h / 51f;
@@ -356,17 +335,17 @@ public class DrawTheme implements RenderGui {
         float pH = SB_H;
 
         int hueColor = Color.getHSBColor(hsb[0], 1f, 1f).getRGB();
-        GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, wa(hueColor), false);
+        GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, ColorUtil.applyAlpha(hueColor, manager.getOpenProgress()), false);
         GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, 4f, 4f, 4f, false,
-                wa(0xFFFFFFFF), wa(0x00FFFFFF), wa(0x00FFFFFF), wa(0xFFFFFFFF));
+                ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00FFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00FFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()));
         GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, 4f, 4f, 4f, false,
-                wa(0xFF000000), wa(0xFF000000), wa(0x00000000), wa(0x00000000));
-        GuiRenderer.drawOutline(projection, pX, pY, pW, pH, 4f, 1f, wa(0x30FFFFFF), false);
+                ColorUtil.applyAlpha(0xFF000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0xFF000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00000000, manager.getOpenProgress()));
+        GuiRenderer.drawOutline(projection, pX, pY, pW, pH, 4f, 1f, ColorUtil.applyAlpha(0x30FFFFFF, manager.getOpenProgress()), false);
 
         float sbX = pX + (hsb[1] * pW);
         float sbY = pY + ((1f - hsb[2]) * pH);
-        GuiRenderer.drawOutline(projection, sbX - 2, sbY - 2, 4, 4, 2, 1.5f, wa(0xFFFFFFFF), false);
-        GuiRenderer.drawOutline(projection, sbX - 3, sbY - 3, 6, 6, 3, 1.0f, wa(0x80000000), false);
+        GuiRenderer.drawOutline(projection, sbX - 2, sbY - 2, 4, 4, 2, 1.5f, ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()), false);
+        GuiRenderer.drawOutline(projection, sbX - 3, sbY - 3, 6, 6, 3, 1.0f, ColorUtil.applyAlpha(0x80000000, manager.getOpenProgress()), false);
 
         float hueY = pY + pH + HUE_GAP;
         float segW = pW / 6f;
@@ -374,25 +353,25 @@ public class DrawTheme implements RenderGui {
             int c1 = Color.HSBtoRGB(i / 6f, 1f, 1f);
             int c2 = Color.HSBtoRGB((i + 1f) / 6f, 1f, 1f);
             GuiRenderer.drawRoundedRect(projection, pX + i * segW, hueY, segW + 0.5f, SLIDER_H, 0f, 0f, 0f, 0f, false,
-                    wa(c1), wa(c2), wa(c2), wa(c1));
+                    ColorUtil.applyAlpha(c1, manager.getOpenProgress()), ColorUtil.applyAlpha(c2, manager.getOpenProgress()), ColorUtil.applyAlpha(c2, manager.getOpenProgress()), ColorUtil.applyAlpha(c1, manager.getOpenProgress()));
         }
-        GuiRenderer.drawOutline(projection, pX, hueY, pW, SLIDER_H, 3f, 1f, wa(0x30FFFFFF), false);
+        GuiRenderer.drawOutline(projection, pX, hueY, pW, SLIDER_H, 3f, 1f, ColorUtil.applyAlpha(0x30FFFFFF, manager.getOpenProgress()), false);
         float hX = pX + (hsb[0] * pW);
-        GuiRenderer.drawRoundedRect(projection, hX - 1.5f, hueY - 1, 3, SLIDER_H + 2, 1, wa(0xFFFFFFFF), false);
+        GuiRenderer.drawRoundedRect(projection, hX - 1.5f, hueY - 1, 3, SLIDER_H + 2, 1, ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()), false);
 
         float alphaY = hueY + SLIDER_H + SLIDER_GAP;
         for (float cx = 0; cx < pW; cx += 4f) {
             for (float cy = 0; cy < SLIDER_H; cy += 4f) {
                 int col = (((int) (cx / 4f) + (int) (cy / 4f)) % 2 == 0) ? 0xFFFFFFFF : 0xFFB0B0B0;
-                GuiRenderer.drawRoundedRect(projection, pX + cx, alphaY + cy, Math.min(4f, pW - cx), Math.min(4f, SLIDER_H - cy), 0, wa(col), false);
+                GuiRenderer.drawRoundedRect(projection, pX + cx, alphaY + cy, Math.min(4f, pW - cx), Math.min(4f, SLIDER_H - cy), 0, ColorUtil.applyAlpha(col, manager.getOpenProgress()), false);
             }
         }
         int colorNoAlpha = customColors[customElement] & 0x00FFFFFF;
         GuiRenderer.drawRoundedRect(projection, pX, alphaY, pW, SLIDER_H, 0f, 0f, 0f, 0f, false,
-                wa(colorNoAlpha), wa(customColors[customElement]), wa(customColors[customElement]), wa(colorNoAlpha));
-        GuiRenderer.drawOutline(projection, pX, alphaY, pW, SLIDER_H, 3f, 1f, wa(0x30FFFFFF), false);
+                ColorUtil.applyAlpha(colorNoAlpha, manager.getOpenProgress()), ColorUtil.applyAlpha(customColors[customElement], manager.getOpenProgress()), ColorUtil.applyAlpha(customColors[customElement], manager.getOpenProgress()), ColorUtil.applyAlpha(colorNoAlpha, manager.getOpenProgress()));
+        GuiRenderer.drawOutline(projection, pX, alphaY, pW, SLIDER_H, 3f, 1f, ColorUtil.applyAlpha(0x30FFFFFF, manager.getOpenProgress()), false);
         float aX = pX + ((c.getAlpha() / 255f) * pW);
-        GuiRenderer.drawRoundedRect(projection, aX - 1.5f, alphaY - 1, 3, SLIDER_H + 2, 1, wa(0xFFFFFFFF), false);
+        GuiRenderer.drawRoundedRect(projection, aX - 1.5f, alphaY - 1, 3, SLIDER_H + 2, 1, ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()), false);
 
         String hex = String.format("#%08X", customColors[customElement]);
         MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, hex, pX + pW - 42f, alphaY + SLIDER_H + 3f, 5.5f, al(CsGuiStyle.COL_DESIGN_VALUE), false);
@@ -404,15 +383,15 @@ public class DrawTheme implements RenderGui {
         Color c = new Color(customColors[customElement], true);
 
         if (draggingSB) {
-            float sat = clamp(mouseX, pX, pW);
-            float bri = 1f - clamp(mouseY, pY, pH);
+            float sat = (float) Math.clamp((mouseX - pX) / pW, 0, 1);
+            float bri = 1f - (float) Math.clamp((mouseY - pY) / pH, 0, 1);
             customColors[customElement] = copyAlpha(Color.getHSBColor(hsb[0], sat, bri), c.getAlpha()).getRGB();
         } else if (draggingHue) {
-            float hue = clamp(mouseX, pX, pW);
+            float hue = (float) Math.clamp((mouseX - pX) / pW, 0, 1);
             customColors[customElement] = copyAlpha(Color.getHSBColor(hue, hsb[1], hsb[2]), c.getAlpha()).getRGB();
         } else if (draggingAlpha || draggingSBAlpha) {
-            int nextAlpha = (int) (clamp(mouseX, pX, pW) * 255);
-            customColors[customElement] = new Color(c.getRed(), c.getGreen(), c.getBlue(), nextAlpha).getRGB();
+            int nextAlpha = (int) ((float) Math.clamp((mouseX - pX) / pW, 0, 1) * 255);
+            customColors[customElement] = ColorUtil.withAlpha(customColors[customElement], nextAlpha);
         }
     }
 
@@ -427,7 +406,6 @@ public class DrawTheme implements RenderGui {
             float cardY = getCardY(i);
             if (cardY + CARD_H < getBodyTop() || cardY > getViewportBottom()) continue;
             if (isInside(mouseX, mouseY, getCardX(i), cardY, CARD_W, CARD_H)) {
-                // Заготовка: применить выбранную тему сразу
                 selectedTheme = i;
                 return;
             }
@@ -450,8 +428,7 @@ public class DrawTheme implements RenderGui {
 
         float pX = getPickerX();
         float pY = getExpandedPickerY();
-        float pW = CONTENT_W;
-        if (mouseX >= pX && mouseX <= pX + pW) {
+        if (mouseX >= pX && mouseX <= pX + CONTENT_W) {
             float hueY = pY + SB_H + HUE_GAP;
             float alphaY = hueY + SLIDER_H + SLIDER_GAP;
             if (mouseY >= pY && mouseY <= pY + SB_H) draggingSB = true;
@@ -482,6 +459,6 @@ public class DrawTheme implements RenderGui {
         }
 
         targetScrollOffset += (float) (amount * 12.0);
-        targetScrollOffset = Math.max(-maxScroll, Math.min(0f, targetScrollOffset));
+        targetScrollOffset = Math.clamp(targetScrollOffset, -maxScroll, 0f);
     }
 }

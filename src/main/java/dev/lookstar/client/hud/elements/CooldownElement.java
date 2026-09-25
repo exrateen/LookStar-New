@@ -17,8 +17,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.world.item.Item;
 
+import java.util.List;
+
 @ModuleMetadata(name = "Cooldown", description = "Активные кулдауны на предметы", category = ModuleCategory.HUD)
 public class CooldownElement extends HudElement {
+
+    private static final float ICON_FADE_LEAD = 0.12f;
 
     private final CooldownTracker tracker = new CooldownTracker();
     private final TimedItemRowRenderer rowRenderer = new TimedItemRowRenderer();
@@ -51,26 +55,6 @@ public class CooldownElement extends HudElement {
         boolean exampleShown = tracker.isEmpty() && mc.screen instanceof ChatScreen;
         if (!tracker.isEmpty() || exampleShown) fade.start();
         else fade.reverse();
-
-        updateDimensions(exampleShown);
-    }
-
-    private void updateDimensions(boolean exampleShown) {
-        float maxW = 120f;
-
-        if (exampleShown) {
-            maxW = Math.max(maxW, TimedItemRowRenderer.measureRow("Example", "0:05"));
-        } else {
-            for (Item item : tracker.getActiveItems()) {
-                CooldownData data = tracker.getData(item);
-                if (data != null) {
-                    maxW = Math.max(maxW, TimedItemRowRenderer.measureRow(data.getDisplayName().getString(), data.getText()));
-                }
-            }
-        }
-
-        drag.setWidth(maxW);
-        drag.setHeight(tracker.getRequiredHeight(exampleShown));
     }
 
     @SubscribeEvent
@@ -82,35 +66,59 @@ public class CooldownElement extends HudElement {
 
         GuiGraphics ctx = event.getContext();
         updateDrag(ctx);
-        float x = drag.getX(), y = drag.getY(), w = drag.getWidth(), h = drag.getHeight();
+        float x = drag.getX(), y = drag.getY();
         int a = (int) (255 * alpha);
 
-        GuiRenderer.drawRoundedRect(ctx, x, y, w, h, 7, ColorUtil.reAlphaInt(HudColors.BG, a), false);
-        GuiRenderer.drawOutline(ctx, x, y, w, h, 7, 0.5f, ColorUtil.reAlphaInt(HudColors.BORDER, a), false);
-
-        MsdfTextRenderer.text(ctx, MsdfTextRenderer.HUDICONSNEW, "f", x + 7, y + 6, 10, ColorUtil.reAlphaInt(HudColors.ICON, a), false);
-        MsdfTextRenderer.text(ctx, MsdfTextRenderer.BOLD, "Cooldowns", x + 22, y + 7, 7, ColorUtil.reAlphaInt(HudColors.TEXT, a), false);
-        GuiRenderer.drawRoundedRect(ctx, x + 1, y + 20, w - 2, 1f, 0, ColorUtil.reAlphaInt(HudColors.LINE, a), false);
+        List<Item> visible = tracker.getVisibleItems();
+        boolean exampleShown = tracker.isEmpty() && mc.screen instanceof ChatScreen && visible.isEmpty();
 
         float offset = 25;
-        boolean exampleShown = tracker.isEmpty() && mc.screen instanceof ChatScreen;
+        float maxW = 120f;
         if (exampleShown) {
-            drawRow(ctx, tracker.getExampleItem(), "Example", new CooldownData(), 1.0f, a, x, y + offset);
+            maxW = Math.max(maxW, TimedItemRowRenderer.measureRow("Example", "0:05"));
+            offset += 14;
         } else {
-            for (Item item : tracker.getActiveItems()) {
+            for (Item item : visible) {
                 CooldownData data = tracker.getData(item);
                 if (data == null) continue;
                 float animVal = tracker.getAnimation(item);
-                drawRow(ctx, item, data.getDisplayName().getString(), data, animVal, a, x, y + offset);
-                offset += (animVal * 14);
+                maxW = Math.max(maxW, TimedItemRowRenderer.measureRow(data.getDisplayName().getString(), data.getText()));
+                offset += animVal * 14;
             }
         }
+
+        GuiRenderer.drawRoundedRect(ctx, x, y, maxW, offset, 7, ColorUtil.reAlphaInt(HudColors.BG, a), false);
+        GuiRenderer.drawOutline(ctx, x, y, maxW, offset, 7, 0.5f, ColorUtil.reAlphaInt(HudColors.BORDER, a), false);
+
+        MsdfTextRenderer.text(ctx, MsdfTextRenderer.HUDICONSNEW, "f", x + 7, y + 6, 10, ColorUtil.reAlphaInt(HudColors.ICON, a), false);
+        MsdfTextRenderer.text(ctx, MsdfTextRenderer.BOLD, "Cooldowns", x + 22, y + 7, 7, ColorUtil.reAlphaInt(HudColors.TEXT, a), false);
+        GuiRenderer.drawRoundedRect(ctx, x + 1, y + 20, maxW - 2, 1f, 0, ColorUtil.reAlphaInt(HudColors.LINE, a), false);
+
+        float rowY = 25;
+        if (exampleShown) {
+            drawRow(ctx, tracker.getExampleItem(), "Example", new CooldownData(), 1.0f, a, x, y + rowY, maxW);
+        } else {
+            for (Item item : visible) {
+                CooldownData data = tracker.getData(item);
+                if (data == null) continue;
+                float animVal = tracker.getAnimation(item);
+                drawRow(ctx, item, data.getDisplayName().getString(), data, animVal, a, x, y + rowY, maxW);
+                rowY += animVal * 14;
+            }
+        }
+
+        drag.setWidth(maxW);
+        drag.setHeight(offset);
     }
 
-    private void drawRow(GuiGraphics ctx, Item item, String name, CooldownData data, float anim, int a, float x, float y) {
-        int alpha = (int) (a * anim);
-        if (alpha < 5) return;
-        rowRenderer.drawItemRow(ctx, item, name, data.getText(), data.getLastText(), data.getLastAnim(),
-                data.getSeconds() < 10, alpha, x, y, drag.getWidth());
+    private void drawRow(GuiGraphics ctx, Item item, String name, CooldownData data, float anim, int a, float x, float y, float elementWidth) {
+        int rowAlpha = (int) (a * anim);
+        if (rowAlpha < 5) return;
+
+
+        float iconAnim = Math.clamp((anim - ICON_FADE_LEAD) / (1f - ICON_FADE_LEAD), 0f, 1f);
+        int iconAlpha = (int) (a * iconAnim);
+
+        rowRenderer.drawItemRow(ctx, item, name, data.getText(), data.getLastText(), data.getLastAnim(), data.getSeconds() < 10, iconAlpha, rowAlpha, x, y, elementWidth);
     }
 }

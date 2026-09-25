@@ -6,6 +6,7 @@ import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.impl.client.ScaleF5Module;
@@ -141,9 +142,9 @@ public class TrailsModule extends ClientModule {
                 int r, g, b;
                 if (rgb.isEnabled()) {
                     int rgbCol = Color.HSBtoRGB((System.currentTimeMillis() - (i * 50L)) % 5000 / 5000f, 0.8f, 1f);
-                    r = (rgbCol >> 16) & 0xFF;
-                    g = (rgbCol >> 8) & 0xFF;
-                    b = rgbCol & 0xFF;
+                    r = ColorUtil.red(rgbCol);
+                    g = ColorUtil.green(rgbCol);
+                    b = ColorUtil.blue(rgbCol);
                 } else {
                     r = baseColor.getRed();
                     g = baseColor.getGreen();

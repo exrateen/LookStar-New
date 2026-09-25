@@ -2,6 +2,7 @@ package dev.lookstar.client.module.impl.pvp;
 
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.ItemCooldownDecorationEvent;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.event.payload.render.RenderItemUnderEvent;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
@@ -12,7 +13,6 @@ import dev.lookstar.client.module.setting.impl.ModeSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +27,7 @@ public class CooldownOverlayModule extends ClientModule {
     public BooleanSetting shadow = new BooleanSetting("Shadow", true);
     public NumberSetting scale = new NumberSetting("Размер", 0.1, 0.85, 1.5);
     public ModeSetting colorMode = new ModeSetting("Режим цвета", "Кастомный", "Кастомный", "По кулдауну");
-    public ColorSetting textColor = new ColorSetting("Цвет", new Color(255, 255, 255, 255)).setVisible(() -> colorMode.is("Кастомный"));;;
+    public ColorSetting textColor = new ColorSetting("Цвет", new Color(255, 255, 255, 255)).setVisible(() -> colorMode.is("Кастомный"));
 
 
     public CooldownOverlayModule() {
@@ -43,7 +43,6 @@ public class CooldownOverlayModule extends ClientModule {
 
     @SubscribeEvent
     public void onRenderItemUnder(RenderItemUnderEvent event) {
-
         if (event.getPhase() != RenderItemUnderEvent.Phase.POST) {
             return;
         }
@@ -110,7 +109,7 @@ public class CooldownOverlayModule extends ClientModule {
 
     private int getCooldownColor(float progress) {
 
-        progress = Math.max(0.0f, Math.min(1.0f, progress));
+        progress = Math.clamp(progress, 0.0f, 1.0f);
 
         int red;
         int green;
@@ -132,7 +131,7 @@ public class CooldownOverlayModule extends ClientModule {
             green = 255;
         }
 
-        return new Color(red, green, 0).getRGB();
+        return ColorUtil.rgb(red, green, 0);
     }
 
     private String formatTime(float seconds) {

@@ -229,7 +229,7 @@ public class FireFlyModule extends ClientModule {
 
     private static void emitQuad(VertexConsumer buf, Matrix4f mat, float size, int argb) {
         float h = size * 0.5f;
-        int r = (argb >> 16) & 0xFF, g = (argb >> 8) & 0xFF, b = argb & 0xFF, a = (argb >>> 24);
+        int r = ColorUtil.red(argb), g = ColorUtil.green(argb), b = ColorUtil.blue(argb), a = ColorUtil.alpha(argb);
         buf.addVertex(mat, -h, -h, 0).setUv(0, 1).setColor(r, g, b, a);
         buf.addVertex(mat, h, -h, 0).setUv(1, 1).setColor(r, g, b, a);
         buf.addVertex(mat, h, h, 0).setUv(1, 0).setColor(r, g, b, a);
@@ -363,7 +363,7 @@ public class FireFlyModule extends ClientModule {
 
         for (SparkPart spark : part.sparkParts) {
             float life = (float) spark.timePC();
-            int color = setAlphaF(part.color, alphaOf(part.color) * (1.0f - life) * 0.3f);
+            int color = ColorUtil.withAlpha(part.color, Math.round(ColorUtil.alpha(part.color) * (1.0f - life) * 0.3f));
 
             Vec3 pos = new Vec3(spark.getRenderPosX(pTicks), spark.getRenderPosY(pTicks), spark.getRenderPosZ(pTicks));
             quad(consumer, matrix, pos, cameraPos, right, up, size * (1.4f - life), color);
@@ -375,15 +375,15 @@ public class FireFlyModule extends ClientModule {
         float alphaPC = part.getAlphaPC();
         if (alphaPC <= 0.004f) return;
 
-        int color = setAlphaF(part.color, alphaOf(part.color) * alphaPC);
+        int color = ColorUtil.withAlpha(part.color, Math.round(ColorUtil.alpha(part.color) * alphaPC));
         float brightness = brightnessOf(color);
-        int bodyColor = lerpToWhiteKeepAlpha(color, alphaOf(color) / 255f * brightness * 0.3f);
+        int bodyColor = ColorUtil.withAlpha(ColorUtil.lerpColor(color, 0xFFFFFFFF, Mth.clamp(ColorUtil.alpha(color) / 255f * brightness * 0.3f, 0.0f, 1.0f)), ColorUtil.alpha(color));
 
         Vec3 pos = part.getRenderPosVec(pTicks);
         float half = 0.04f * alphaPC;
 
         if (bloomPass) {
-            bodyColor = setAlphaF(bodyColor, alphaOf(bodyColor) * 0.3f);
+            bodyColor = ColorUtil.withAlpha(bodyColor, Math.round(ColorUtil.alpha(bodyColor) * 0.3f));
             half *= 5.0f;
         }
 
@@ -393,9 +393,9 @@ public class FireFlyModule extends ClientModule {
     private void drawTrail(VertexConsumer consumer, Matrix4f matrix, MytheriaPart part, Vec3 cameraPos, Player player) {
         if (part.trailParts.size() < 2) return;
 
-        int baseColor = setAlphaF(part.color, alphaOf(part.color) * part.getAlphaPC());
+        int baseColor = ColorUtil.withAlpha(part.color, Math.round(ColorUtil.alpha(part.color) * part.getAlphaPC()));
         if (darkImprint.isEnabled()) {
-            baseColor = darken(baseColor);
+            baseColor = ColorUtil.darkenColor(baseColor, 0.3f);
         }
 
         double distToPart = player.distanceToSqr(part.pos.x, part.pos.y + 1.6, part.pos.z);
@@ -418,8 +418,8 @@ public class FireFlyModule extends ClientModule {
 
     private int trailColor(int baseColor, float alphaPC, float sizePC) {
         float wave = easeInOutQuadWave(sizePC);
-        int c = setAlphaF(baseColor, alphaOf(baseColor) * alphaPC * wave);
-        return lerpToWhiteKeepAlpha(c, alphaOf(c) / 255f * brightnessOf(c) * 0.25f * sizePC);
+        int c = ColorUtil.withAlpha(baseColor, Math.round(ColorUtil.alpha(baseColor) * alphaPC * wave));
+        return ColorUtil.withAlpha(ColorUtil.lerpColor(c, 0xFFFFFFFF, Mth.clamp(ColorUtil.alpha(c) / 255f * brightnessOf(c) * 0.25f * sizePC, 0.0f, 1.0f)), ColorUtil.alpha(c));
     }
 
     private void emitRibbonSegment(VertexConsumer consumer, Matrix4f matrix, TrailPart a, TrailPart b,
@@ -454,8 +454,8 @@ public class FireFlyModule extends ClientModule {
         float alphaPC = part.getAlphaPC();
         for (SparkPart spark : part.sparkParts) {
             float timePC = (float) spark.timePC();
-            int c = lerpKeepNone(0xFFFFFFFF, part.color, timePC);
-            c = setAlphaF(c, alphaOf(part.color) * alphaPC * (1.0f - timePC * timePC * timePC));
+            int c = ColorUtil.lerpColor(0xFFFFFFFF, part.color, Mth.clamp(timePC, 0.0f, 1.0f));
+            c = ColorUtil.withAlpha(c, Math.round(ColorUtil.alpha(part.color) * alphaPC * (1.0f - timePC * timePC * timePC)));
 
             Vec3 pos = new Vec3(spark.getRenderPosX(pTicks), spark.getRenderPosY(pTicks), spark.getRenderPosZ(pTicks));
             quadNoTex(consumer, matrix, pos, cameraPos, right, up, half, c);
@@ -494,41 +494,9 @@ public class FireFlyModule extends ClientModule {
         consumer.addVertex(matrix, x, y, z).setColor(color);
     }
 
-    private static float alphaOf(int color) {
-        return (color >>> 24) & 0xFF;
-    }
-
-    private static int setAlphaF(int color, float alpha) {
-        int a = Mth.clamp(Math.round(alpha), 0, 255);
-        return (color & 0x00FFFFFF) | (a << 24);
-    }
-
     private static float brightnessOf(int color) {
-        float[] hsb = Color.RGBtoHSB((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, null);
+        float[] hsb = Color.RGBtoHSB(ColorUtil.red(color), ColorUtil.green(color), ColorUtil.blue(color), null);
         return hsb[2];
-    }
-
-    private static int darken(int color) {
-        float factor = 0.3f;
-        int r = (int) (((color >> 16) & 0xFF) * factor);
-        int g = (int) (((color >> 8) & 0xFF) * factor);
-        int b = (int) ((color & 0xFF) * factor);
-        return (color & 0xFF000000) | (r << 16) | (g << 8) | b;
-    }
-
-    private static int lerpKeepNone(int from, int to, float t) {
-        t = Mth.clamp(t, 0.0f, 1.0f);
-        int r = (int) Mth.lerp(t, (from >> 16) & 0xFF, (to >> 16) & 0xFF);
-        int g = (int) Mth.lerp(t, (from >> 8) & 0xFF, (to >> 8) & 0xFF);
-        int b = (int) Mth.lerp(t, from & 0xFF, to & 0xFF);
-        int a = (int) Mth.lerp(t, (from >>> 24) & 0xFF, (to >>> 24) & 0xFF);
-        return (a << 24) | (r << 16) | (g << 8) | b;
-    }
-
-    private static int lerpToWhiteKeepAlpha(int color, float t) {
-        int a = (color >>> 24) & 0xFF;
-        int mixed = lerpKeepNone(color, 0xFFFFFFFF, Mth.clamp(t, 0.0f, 1.0f));
-        return (mixed & 0x00FFFFFF) | (a << 24);
     }
 
     private static float easeInOutQuadWave(float t) {

@@ -43,7 +43,6 @@ public abstract class ItemEntityRendererMixin {
         ItemPhysicModule module = ItemPhysicModule.getInstance();
 
         if (module != null && module.isState()) {
-
             AABB box = state.item.getModelBoundingBox();
 
             float offset = -((float) box.minY) + 0.0625F;

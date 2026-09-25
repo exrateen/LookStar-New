@@ -97,7 +97,7 @@ public class HaloFeatureRenderer extends RenderLayer<AvatarRenderState, PlayerMo
 
             int c1 = getGradientColor(i, halo, animSpeed);
             int c2 = getGradientColor(i + 1, halo, animSpeed);
-            int outlineColor = (c1 & 0x00FFFFFF) | (255 << 24);
+            int outlineColor = ColorUtil.withAlpha(c1, 255);
 
             VertexConsumer buffer = bufferSource.getBuffer(LookStarRenderPipelines.CHINA_HAT);
 

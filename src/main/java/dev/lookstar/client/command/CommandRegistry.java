@@ -33,12 +33,20 @@ public class CommandRegistry {
         Command command = getCommandByName(commandName);
         if (command != null) {
             try {
-                command.execute(args);
+                command.executeCommand(args);
             } catch (Exception e) {
                 command.error("Использование: " + command.getSyntax());
             }
             return true;
         }
+//        if (command != null) {
+//            try {
+//                command.execute(args);
+//            } catch (Exception e) {
+//                command.error("Использование: " + command.getSyntax());
+//            }
+//            return true;
+//        }
         return false;
     }
 

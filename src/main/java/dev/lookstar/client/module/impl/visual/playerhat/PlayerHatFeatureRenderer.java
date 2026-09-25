@@ -109,7 +109,7 @@ public class PlayerHatFeatureRenderer extends RenderLayer<AvatarRenderState, Pla
             float z = Mth.cos(angle) * radius;
 
             int color = getGradientColor(i, chinaHat, animSpeed);
-            color = (color & 0x00FFFFFF) | (255 << 24);
+            color = ColorUtil.withAlpha(color, 255);
 
             buffer.addVertex(matrix, x, 0, z).setColor(color);
         }
@@ -119,10 +119,7 @@ public class PlayerHatFeatureRenderer extends RenderLayer<AvatarRenderState, Pla
 
         float time = (System.currentTimeMillis() % 100000L) / 1000f;
 
-        float progress = (
-                (index / (float) CIRCLE_SEGMENTS)
-                        + time * animSpeed
-        ) % 1.0f;
+        float progress = ((index / (float) CIRCLE_SEGMENTS) + time * animSpeed) % 1.0f;
 
         int c1 = chinaHat.color1.getColor().getRGB();
         int c2 = chinaHat.color2.getColor().getRGB();

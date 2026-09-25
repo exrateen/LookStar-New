@@ -111,9 +111,7 @@ public class CommandFixModule extends ClientModule {
         if (!fixed.equals(message)) {
             fixing = true;
             event.cancel();
-            String cmd = fixed.startsWith(ChatTextFormatter.COMMAND_PREFIX)
-                ? fixed.substring(ChatTextFormatter.COMMAND_PREFIX.length())
-                : fixed;
+            String cmd = fixed.startsWith(ChatTextFormatter.COMMAND_PREFIX) ? fixed.substring(ChatTextFormatter.COMMAND_PREFIX.length()) : fixed;
             mc.player.connection.sendCommand(cmd);
             fixing = false;
         }

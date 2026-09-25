@@ -21,12 +21,14 @@ public class WatermarkRenderer {
     private static final float DOT_SIZE = 3.0f;
     private static final float DOT_THICKNESS = 1.5f;
 
-    public void render(GuiGraphics ctx, WatermarkRow row, float x, float y, float alpha) {
-        WatermarkColors palette = new WatermarkColors(alpha);
-        float contentWidth = measure(row);
+    private static final float MIN_BOX_WIDTH = 40f;
 
-        GuiRenderer.drawRoundedRect(ctx, x, y, contentWidth, ROW_HEIGHT, 7, palette.getBg(), false);
-        GuiRenderer.drawOutline(ctx, x, y, contentWidth, ROW_HEIGHT, 7, 0.6f, palette.getBorder(), false);
+    public void render(GuiGraphics ctx, WatermarkRow row, float x, float y, float alpha, float boxWidth, float progress) {
+        WatermarkColors palette = new WatermarkColors(alpha * progress);
+
+        float drawnWidth = Math.max(boxWidth, MIN_BOX_WIDTH);
+        GuiRenderer.drawRoundedRect(ctx, x, y, drawnWidth, ROW_HEIGHT, 7, palette.getBg(), false);
+        GuiRenderer.drawOutline(ctx, x, y, drawnWidth, ROW_HEIGHT, 7, 0.6f, palette.getBorder(), false);
 
         float curX = x + PADDING_LEFT_RIGHT;
 
@@ -39,12 +41,16 @@ public class WatermarkRenderer {
         var items = row.getItems();
         for (int i = 0; i < items.size(); i++) {
             WatermarkItem item = items.get(i);
+            WatermarkColors itemPalette = new WatermarkColors(alpha * progress * item.getFade());
             float textW = MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, item.getText(), FONT_HEIGHT);
 
-            MsdfTextRenderer.text(ctx, MsdfTextRenderer.HUDICONSNEW, item.getIconCode(), curX, y + 4f, 13f, palette.getIcon(), false);
+            float itemEnd = curX + FIXED_ICON_WIDTH + ICON_TO_TEXT_GAP + textW;
+            if (itemEnd > x + drawnWidth) break;
+
+            MsdfTextRenderer.text(ctx, MsdfTextRenderer.HUDICONSNEW, item.getIconCode(), curX, y + 4f, 13f, itemPalette.getIcon(), false);
             curX += FIXED_ICON_WIDTH + ICON_TO_TEXT_GAP;
 
-            if (RollingTextRenderer.draw(ctx, item.getText(), item.getLastText(), item.getLastAnimStart(), curX, y + 7f, FONT_HEIGHT, 4.0F, palette.getText())) {
+            if (RollingTextRenderer.draw(ctx, item.getText(), item.getLastText(), item.getLastAnimStart(), curX, y + 7f, FONT_HEIGHT, 4.0F, itemPalette.getText())) {
                 item.onRollComplete();
             }
             curX += textW;
@@ -53,14 +59,14 @@ public class WatermarkRenderer {
                 curX += TEXT_TO_DOT_GAP;
 
                 float dotY = y + (ROW_HEIGHT / 2f) - (DOT_SIZE / 2f) + 2;
-                GuiRenderer.drawArc(ctx, curX, dotY, DOT_SIZE, DOT_THICKNESS, 360f, 0f, palette.getMuted(), false);
+                GuiRenderer.drawArc(ctx, curX, dotY, DOT_SIZE, DOT_THICKNESS, 360f, 0f, itemPalette.getMuted(), false);
 
                 curX += DOT_SIZE + DOT_TO_NEXT_ICON_GAP;
             }
         }
     }
 
-    private float measure(WatermarkRow row) {
+    public float measure(WatermarkRow row) {
         float contentWidth = PADDING_LEFT_RIGHT;
         contentWidth += FIXED_ICON_WIDTH + MAIN_ICON_TO_LINE;
         contentWidth += 1f + LINE_TO_FIRST_ITEM;

@@ -2,6 +2,7 @@ package dev.lookstar.client.module.impl.pvp;
 
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.HudRenderEvent;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
@@ -80,7 +81,7 @@ public class MacePredictorModule extends ClientModule {
         b = 50;
 
         int alpha = 100;
-        int color = (alpha << 24) | (r << 16) | (g << 8) | b;
+        int color = ColorUtil.getColor(r, g, b, alpha);
 
         graphics.fill(x, y, x + 16, y + 16, color);
     }

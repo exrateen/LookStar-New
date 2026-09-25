@@ -55,7 +55,6 @@ public class ConfigManager {
             moduleJson.addProperty("state", m.isState());
 
             if (m instanceof HudElement hud) {
-                // цель, а не текущую позицию: элемент скользит к target ещё ~60мс после броска
                 moduleJson.addProperty("x", hud.getDrag().getTargetX());
                 moduleJson.addProperty("y", hud.getDrag().getTargetY());
             }

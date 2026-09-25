@@ -1,12 +1,6 @@
 package dev.lookstar.client.util.draggable;
 
 public class Draggable {
-    /**
-     * Скольжение элемента к цели — покадровый lerp (как smooth() в меню visauls).
-     * Анимация с перезапуском здесь не подходит: при движении мыши цель меняется
-     * каждый кадр и анимация, начатая заново, не успевает продвинуться — элемент
-     * «замерзает». Lerp даёт ту же короткую доводку без зависаний.
-     */
     private static final float MOVE_SMOOTHING = 0.35F;
     private static final float SNAP_EPSILON = 0.05F;
 
@@ -24,8 +18,6 @@ public class Draggable {
     private float boundsWidth = -1.0F;
     private float boundsHeight = -1.0F;
 
-    // номинальный размер для клампа: у элементов с динамической высотой
-    // (стек уведомлений) реальный рост не должен выталкивать якорь к краю
     private float nominalWidth = -1.0F;
     private float nominalHeight = -1.0F;
 
@@ -116,17 +108,13 @@ public class Draggable {
     private float clampX(float value) {
         if (boundsWidth < 0.0F) return value;
         float size = nominalWidth >= 0.0F ? nominalWidth : width;
-        return clamp(value, 0.0F, Math.max(0.0F, boundsWidth - size));
+        return Math.clamp(value, 0.0F, Math.max(0.0F, boundsWidth - size));
     }
 
     private float clampY(float value) {
         if (boundsHeight < 0.0F) return value;
         float size = nominalHeight >= 0.0F ? nominalHeight : height;
-        return clamp(value, 0.0F, Math.max(0.0F, boundsHeight - size));
-    }
-
-    private float clamp(float value, float min, float max) {
-        return Math.max(min, Math.min(max, value));
+        return Math.clamp(value, 0.0F, Math.max(0.0F, boundsHeight - size));
     }
 
     public void setCentered(boolean centered) {

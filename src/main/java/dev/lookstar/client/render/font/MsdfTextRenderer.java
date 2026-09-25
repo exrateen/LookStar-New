@@ -2,6 +2,7 @@ package dev.lookstar.client.render.font;
 
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.pipeline.MsdfTextRenderPipeline;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
@@ -49,8 +50,7 @@ public class MsdfTextRenderer {
         text(context, text, x, y, size, color, false);
     }
 
-    public static void text(GuiGraphics context, String text, float x, float y, float size, int color,
-                            boolean overrideContext) {
+    public static void text(GuiGraphics context, String text, float x, float y, float size, int color, boolean overrideContext) {
         if (useFallback || hasFonts()) {
             fallbackText(context, text, x, y, size, color);
             return;
@@ -58,8 +58,7 @@ public class MsdfTextRenderer {
         text(context, MsdfFontRegistry.getDefault(), text, x, y, size, color, overrideContext);
     }
 
-    public static void text(GuiGraphics context, String fontName, String text, float x, float y, float size,
-                            int color, boolean overrideContext) {
+    public static void text(GuiGraphics context, String fontName, String text, float x, float y, float size, int color, boolean overrideContext) {
         MsdfFont font = MsdfFontRegistry.get(fontName);
         if (useFallback || font == null || font.isLoaded()) {
             fallbackText(context, text, x, y, size, color);
@@ -143,8 +142,7 @@ public class MsdfTextRenderer {
         text(context, text, x - width(text, size) / 2, y, size, color, false);
     }
 
-    public static void textCentered(GuiGraphics context, String fontName, String text, float x, float y, float size,
-                                    int color) {
+    public static void textCentered(GuiGraphics context, String fontName, String text, float x, float y, float size, int color) {
         text(context, fontName, text, x - width(fontName, text, size) / 2, y, size, color, false);
     }
 
@@ -152,8 +150,7 @@ public class MsdfTextRenderer {
         text(context, text, x - width(text, size), y, size, color, false);
     }
 
-    public static void textRight(GuiGraphics context, String fontName, String text, float x, float y, float size,
-                                 int color) {
+    public static void textRight(GuiGraphics context, String fontName, String text, float x, float y, float size, int color) {
         text(context, fontName, text, x - width(fontName, text, size), y, size, color, false);
     }
 
@@ -167,20 +164,17 @@ public class MsdfTextRenderer {
         text(context, text, x, y, size, color, false);
     }
 
-    public static void textWithShadow(GuiGraphics context, String fontName, String text, float x, float y, float size,
-                                      int color) {
+    public static void textWithShadow(GuiGraphics context, String fontName, String text, float x, float y, float size, int color) {
         text(context, fontName, text, x + 1, y + 1, size, 0x44000000, false);
         text(context, fontName, text, x, y, size, color, false);
     }
 
-    public static void glowText(GuiGraphics context, String text, float x, float y, float size,
-                                int textColor, int glowColor, float glowIntensity, boolean overrideContext) {
+    public static void glowText(GuiGraphics context, String text, float x, float y, float size, int textColor, int glowColor, float glowIntensity, boolean overrideContext) {
         glowText(context, MsdfFontRegistry.getDefault(), text, x, y, size, textColor, glowColor, glowIntensity,
                 overrideContext);
     }
 
-    public static void glowText(GuiGraphics context, MsdfFont font, String text, float x, float y, float size,
-                                int textColor, int glowColor, float glowIntensity, boolean overrideContext) {
+    public static void glowText(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int textColor, int glowColor, float glowIntensity, boolean overrideContext) {
         if (hasFonts())
             return;
 
@@ -240,7 +234,7 @@ public class MsdfTextRenderer {
         int[] colors = new int[text.length()];
         for (int i = 0; i < text.length(); i++) {
             float t = text.length() > 1 ? (float) i / (text.length() - 1) : 0;
-            colors[i] = lerpColor(startColor, endColor, t);
+            colors[i] = ColorUtil.lerpColor(startColor, endColor, t);
         }
         MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, 500.0f);
     }
@@ -304,16 +298,6 @@ public class MsdfTextRenderer {
                 }
             }
         }
-        return 0xFF000000 | (r << 16) | (g << 8) | b;
-    }
-
-    private static int lerpColor(int c1, int c2, float t) {
-        int a1 = (c1 >> 24) & 0xFF, r1 = (c1 >> 16) & 0xFF, g1 = (c1 >> 8) & 0xFF, b1 = c1 & 0xFF;
-        int a2 = (c2 >> 24) & 0xFF, r2 = (c2 >> 16) & 0xFF, g2 = (c2 >> 8) & 0xFF, b2 = c2 & 0xFF;
-        int a = (int) (a1 + (a2 - a1) * t);
-        int r = (int) (r1 + (r2 - r1) * t);
-        int g = (int) (g1 + (g2 - g1) * t);
-        int b = (int) (b1 + (b2 - b1) * t);
-        return (a << 24) | (r << 16) | (g << 8) | b;
+        return ColorUtil.rgb(r, g, b);
     }
 }

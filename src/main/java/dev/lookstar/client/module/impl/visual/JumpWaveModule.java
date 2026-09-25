@@ -1,13 +1,11 @@
 package dev.lookstar.client.module.impl.visual;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
-import dev.lookstar.client.module.impl.pvp.AspectRatioModule;
 import dev.lookstar.client.module.impl.visual.wave.ShaderWaveRenderer;
 import dev.lookstar.client.module.impl.visual.wave.VanillaWaveRenderer;
 import dev.lookstar.client.module.impl.visual.wave.WaveEffect;
@@ -100,58 +98,6 @@ public class JumpWaveModule extends ClientModule {
             currentRenderer.postRender();
         }
     }
-//    @SubscribeEvent
-//    public void onRender(WorldRenderEvent event) {
-//        if (!isState()) return;
-//        if (event.getStage() != WorldRenderEvent.Stage.AFTER_LEVEL) return;
-//        if (mc.player == null || mc.level == null) return;
-//
-//        checkJump();
-//        if (waveEffects.isEmpty()) return;
-//
-//        Camera camera = mc.gameRenderer.getMainCamera();
-//        Vec3 camPos = camera.position();
-//        PoseStack matrices = event.getMatrices();
-//        Matrix4f combined = mode.is("Шейдер") ? getWorldProjectionMatrix(event, camera) : null;
-//
-//        WaveRenderer currentRenderer = mode.is("Шейдер") ? shaderRenderer : vanillaRenderer;
-//
-//        synchronized (waveEffects) {
-//            Iterator<WaveEffect> it = waveEffects.iterator();
-//            currentRenderer.preRender();
-//
-//            while (it.hasNext()) {
-//                WaveEffect w = it.next();
-//                if (w.isExpired()) {
-//                    it.remove();
-//                    continue;
-//                }
-//
-//                w.render(matrices, combined, camPos, currentRenderer, color1.getColor(), color2.getColor(), fillAlpha.getValue(), shaderType.getCurrentMode());
-//            }
-//            currentRenderer.postRender();
-//        }
-//    }
-//
-//    private Matrix4f getWorldProjectionMatrix(WorldRenderEvent event, Camera camera) {
-//        Matrix4f matrix = event.getWorldProjectionMatrix();
-//        return matrix != null ? matrix : calculateCameraProjectionMatrix(camera);
-//    }
-//
-//    private Matrix4f calculateCameraProjectionMatrix(Camera camera) {
-//        float fov = mc.gameRenderer.getFov(camera, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), true);
-//
-//        float aspect = mc.getWindow().getWidth() / (float) mc.getWindow().getHeight();
-//        AspectRatioModule aspectModule = LookStarClient.getInstance().getModuleRegistry().getModule(AspectRatioModule.class);
-//
-//        if (aspectModule != null && aspectModule.isState()) {
-//            aspect = (float) aspectModule.ratio.getCurrent();
-//        }
-//
-//        Matrix4f proj = new Matrix4f().setPerspective((float) Math.toRadians(fov), aspect, 0.05f, 1000f);
-//        Matrix4f view = new Matrix4f().rotation(camera.rotation().conjugate());
-//        return proj.mul(view);
-//    }
 
     @Override
     public void onDisable() {

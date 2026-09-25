@@ -26,9 +26,6 @@ public abstract class LivingEntityMixin {
     private final Minecraft client = Minecraft.getInstance();
 
     @Shadow
-    public abstract boolean hasEffect(Holder<MobEffect> effect);
-
-    @Shadow
     @Nullable
     public abstract MobEffectInstance getEffect(Holder<MobEffect> effect);
 

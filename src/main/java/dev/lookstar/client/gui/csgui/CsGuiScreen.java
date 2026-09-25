@@ -26,7 +26,6 @@ public class CsGuiScreen extends Screen implements TopLayerScreen {
 
     @Override
     public void render(@NonNull GuiGraphics context, int mouseX, int mouseY, float delta) {
-        // затемнение синхронно с плавным появлением фона
         float p = manager.getBackgroundProgress();
         int color = CsGuiStyle.withAlpha(0xFF000000, (0x80 / 255f) * p);
         context.fill(0, 0, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight(), color);

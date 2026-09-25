@@ -3,22 +3,31 @@ package dev.lookstar.client.command.impl;
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.command.api.Command;
 import dev.lookstar.client.command.api.CommandInfo;
-import net.minecraft.client.Minecraft;
+import dev.lookstar.client.command.api.CommandParameter;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
- 
-@CommandInfo(
-        name = "friend",
-        description = "Управление друзьями",
-        syntax = ".friend add <name> | .friend del <name> | .friend list"
-)
+@CommandInfo(name = "friend", description = "Управление друзьями", syntax = ".friend add <name> | .friend del <name> | .friend list")
 public class FriendCommand extends Command {
 
-    private final Minecraft mc = Minecraft.getInstance();
+    CommandParameter add = new CommandParameter("add",this).suggestions(() -> {
+                if (mc.player == null || mc.getConnection() == null) {
+                    return List.of();
+                }
+
+                String self = selfName();
+
+                return mc.getConnection().getOnlinePlayers().stream()
+                        .map(info -> info.getProfile().name())
+                        .filter(Objects::nonNull)
+                        .map(String::toLowerCase)
+                        .filter(name -> !name.equals(self))
+                        .toList();
+            });
+
+    CommandParameter del = new CommandParameter("del",this).suggestions(() -> LookStarClient.getInstance().getFriendManager().getFriends().stream().toList());
+    CommandParameter list = new CommandParameter("list",this);
 
     private String selfName() {
         try {
@@ -34,11 +43,6 @@ public class FriendCommand extends Command {
 
     @Override
     public void execute(String[] args) {
-
-        if (args.length == 0) {
-            error(getSyntax());
-            return;
-        }
 
         var fm = LookStarClient.getInstance().getFriendManager();
 
@@ -58,11 +62,17 @@ public class FriendCommand extends Command {
                     return;
                 }
 
+                if (fm.getFriends().stream()
+                        .anyMatch(friend -> friend.equalsIgnoreCase(name))) {
+                    error("§e" + name + " §7уже находится в списке друзей!");
+                    return;
+                }
+
                 fm.addFriend(name);
                 sendMessage("Добавлен в друзья: §b" + name);
             }
 
-            case "del", "remove" -> {
+            case "del" -> {
                 if (args.length < 2) {
                     error("Использование: .friend del <name>");
                     return;
@@ -70,9 +80,7 @@ public class FriendCommand extends Command {
 
                 String name = normalize(args[1]);
 
-                boolean removed = fm.removeFriend(name);
-
-                if (!removed) {
+                if (!fm.removeFriend(name)) {
                     error("§cНик §f" + name + " §cне найден в списке друзей!");
                     return;
                 }
@@ -88,51 +96,12 @@ public class FriendCommand extends Command {
                     return;
                 }
 
-                for (String f : fm.getFriends()) {
-                    sendMessage("§7- §f" + f);
+                for (String name : fm.getFriends()) {
+                    sendMessage("§7- §f" + name);
                 }
             }
 
             default -> error(getSyntax());
         }
-    }
-
-    @Override
-    public List<String> getSuggestions(String[] args) {
-
-        if (args.length == 1) {
-            return Stream.of("add", "del", "list")
-                    .filter(s -> s.startsWith(args[0].toLowerCase()))
-                    .collect(Collectors.toList());
-        }
-
-        if (args.length == 2 && args[0].equalsIgnoreCase("add")) {
-
-            if (mc.player == null || mc.getConnection() == null) {
-                return List.of();
-            }
-
-            String self = selfName();
-
-            return mc.getConnection().getOnlinePlayers().stream()
-                    .map(info -> info.getProfile().name())
-                    .filter(Objects::nonNull)
-                    .map(String::toLowerCase)
-                    .filter(name -> !name.equals(self))
-                    .filter(name -> name.startsWith(args[1].toLowerCase()))
-                    .collect(Collectors.toList());
-        }
-
-        if (args.length == 2 && (args[0].equalsIgnoreCase("del") || args[0].equalsIgnoreCase("remove"))) {
-
-            return LookStarClient.getInstance()
-                    .getFriendManager()
-                    .getFriends()
-                    .stream()
-                    .filter(name -> name.toLowerCase().startsWith(args[1].toLowerCase()))
-                    .collect(Collectors.toList());
-        }
-
-        return List.of();
     }
 }

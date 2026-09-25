@@ -26,7 +26,7 @@ public abstract class CommandSuggestionsMixin {
 
     @Shadow @Final EditBox input;
     @Shadow private CompletableFuture<Suggestions> pendingSuggestions;
-    @Shadow @Nullable private CommandSuggestions.SuggestionsList suggestions;
+    @Shadow private CommandSuggestions.SuggestionsList suggestions;
     @Shadow public abstract void showSuggestions(boolean narrateFirstSuggestion);
 
     @Inject(method = "updateCommandInfo", at = @At("TAIL"))

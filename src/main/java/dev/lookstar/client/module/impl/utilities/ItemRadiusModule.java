@@ -181,9 +181,7 @@ public class ItemRadiusModule extends ClientModule {
     }
 
 
-    private void drawKelpProjection(Matrix4f matrix, VertexConsumer fillBuf, VertexConsumer lineBuf,
-                                    Vec3 camera, LocalPlayer player,
-                                    boolean fill, float alpha, float pt) {
+    private void drawKelpProjection(Matrix4f matrix, VertexConsumer fillBuf, VertexConsumer lineBuf, Vec3 camera, LocalPlayer player, boolean fill, float alpha, float pt) {
 
         float yaw = player.getYRot();
         float pitch = player.getXRot();
@@ -231,9 +229,7 @@ public class ItemRadiusModule extends ClientModule {
 
             AABB wall = getKelpWallBox(player, snappedCenter);
 
-            Color c = isPlayerInsideBox(wall)
-                    ? targetFoundColor.getColor()
-                    : driedKelpColor.getColor();
+            Color c = isPlayerInsideBox(wall) ? targetFoundColor.getColor() : driedKelpColor.getColor();
 
             if (fill && fillBuf != null) {
                 drawFilledBox(matrix, fillBuf, camera, wall, c, alpha);

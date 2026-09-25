@@ -2,6 +2,7 @@ package dev.lookstar.client.gui.clickgui;
 
 import dev.lookstar.client.theme.Theme;
 import dev.lookstar.client.theme.ThemeManager;
+import dev.lookstar.client.util.color.ColorUtil;
 
 import java.awt.*;
 
@@ -62,13 +63,6 @@ public class ClickGuiStyle {
 
 
     public static int mix(int color1, int color2, float ratio) {
-        float r = Math.max(0, Math.min(1, ratio));
-
-        int red = (int) (((color1 >> 16) & 0xFF) + ((((color2 >> 16) & 0xFF) - ((color1 >> 16) & 0xFF)) * r));
-        int green = (int) (((color1 >> 8) & 0xFF) + ((((color2 >> 8) & 0xFF) - ((color1 >> 8) & 0xFF)) * r));
-        int blue = (int) ((color1 & 0xFF) + (((color2 & 0xFF) - (color1 & 0xFF)) * r));
-        int alpha = (int) (((color1 >> 24) & 0xFF) + ((((color2 >> 24) & 0xFF) - ((color1 >> 24) & 0xFF)) * r));
-
-        return (alpha << 24) | (red << 16) | (green << 8) | blue;
+        return ColorUtil.interpolateColor(color1, color2, ratio);
     }
 }

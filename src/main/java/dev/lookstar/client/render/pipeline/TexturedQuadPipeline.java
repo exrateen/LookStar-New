@@ -14,6 +14,7 @@ import com.mojang.blaze3d.textures.GpuSampler;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryUtil;
@@ -44,10 +45,7 @@ public class TexturedQuadPipeline {
                 .withCull(false)
                 .build();
 
-        uniformBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "Texture2D Uniforms",
-                GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
-                UNIFORM_SIZE);
+        uniformBuffer = RenderSystem.getDevice().createBuffer(() -> "Texture2D Uniforms", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, UNIFORM_SIZE);
         dataBuffer = MemoryUtil.memAlloc(UNIFORM_SIZE);
     }
 
@@ -55,15 +53,14 @@ public class TexturedQuadPipeline {
         drawUV(matrix, x, y, size, size, textureView, color, 0, 0, 1, 1, radius, z);
     }
 
-    public static void drawUV(Matrix4f matrix, float x, float y, float w, float h, GpuTextureView textureView, int color,
-                              float u, float v, float uw, float vh, float radius, float z) {
+    public static void drawUV(Matrix4f matrix, float x, float y, float w, float h, GpuTextureView textureView, int color, float u, float v, float uw, float vh, float radius, float z) {
         if (pipeline == null) init();
         if (pipeline == null || uniformBuffer == null || dataBuffer == null) return;
 
-        float r = ((color >> 16) & 0xFF) / 255.0f;
-        float g = ((color >> 8) & 0xFF) / 255.0f;
-        float b = (color & 0xFF) / 255.0f;
-        float a = ((color >> 24) & 0xFF) / 255.0f;
+        float r = ColorUtil.redf(color);
+        float g = ColorUtil.greenf(color);
+        float b = ColorUtil.bluef(color);
+        float a = ColorUtil.alphaf(color);
 
         ByteBuffer buffer = dataBuffer;
         buffer.clear();
@@ -89,12 +86,7 @@ public class TexturedQuadPipeline {
         GpuTextureView depthTexture = framebuffer.getDepthTextureView();
         if (colorTexture == null || depthTexture == null) return;
 
-        try (RenderPass pass = encoder.createRenderPass(
-                () -> "Texture2D_UV",
-                colorTexture,
-                OptionalInt.empty(),
-                null,
-                OptionalDouble.empty())) {
+        try (RenderPass pass = encoder.createRenderPass(() -> "Texture2D_UV", colorTexture, OptionalInt.empty(), null, OptionalDouble.empty())) {
             pass.setPipeline(pipeline);
             pass.setUniform("Uniforms", uniformBuffer);
             pass.bindTexture("Sampler0", textureView, sampler);

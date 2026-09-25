@@ -2,7 +2,6 @@ package dev.lookstar.client.mixin.client;
 
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.lookstar.client.LookStarClient;
@@ -43,6 +42,7 @@ public class LevelRendererMixin {
 
     @Inject(method = "renderLevel", at = @At("RETURN"))
     private void lookstar$onRenderLevelReturn(GraphicsResourceAllocator allocator, DeltaTracker tickCounter, boolean renderBlockOutline, Camera camera, Matrix4f positionMatrix, Matrix4f basicProjectionMatrix, Matrix4f projectionMatrix, GpuBufferSlice fogBuffer, Vector4f fogColor, boolean renderSky, CallbackInfo ci) {
+        SkyShaderModule.setFogBuffer(fogBuffer);
         SkyShaderModule.renderSky();
 
         PoseStack matrices = new PoseStack();
@@ -50,7 +50,7 @@ public class LevelRendererMixin {
 
         float tickDelta = tickCounter.getGameTimeDeltaPartialTick(false);
 
-        WorldRenderEvent event = new WorldRenderEvent(matrices, tickDelta, WorldRenderEvent.Stage.AFTER_LEVEL, positionMatrix, projectionMatrix);
+        WorldRenderEvent event = new WorldRenderEvent(matrices, tickDelta, WorldRenderEvent.Stage.AFTER_LEVEL, positionMatrix, projectionMatrix,basicProjectionMatrix );
 
         if (LookStarClient.getInstance().getEventBus() != null) {
             LookStarClient.getInstance().getEventBus().post(event);
@@ -78,9 +78,7 @@ public class LevelRendererMixin {
     }
 
     @Inject(method = "addCloudsPass", at = @At("HEAD"), cancellable = true)
-    private void lookstar$onAddCloudsPass(FrameGraphBuilder frameGraphBuilder, CloudStatus mode, Vec3 cameraPos,
-                                          long ticks, float tickProgress, int cloudHeight, float cloudRenderDistance,
-                                          CallbackInfo ci) {
+    private void lookstar$onAddCloudsPass(FrameGraphBuilder frameGraphBuilder, CloudStatus mode, Vec3 cameraPos, long ticks, float tickProgress, int cloudHeight, float cloudRenderDistance, CallbackInfo ci) {
         if (SkyShaderModule.shouldCancelClouds()) {
             ci.cancel();
         }

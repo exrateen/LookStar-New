@@ -41,7 +41,7 @@ public class LowHealthWarningModule extends ClientModule {
         if (shouldShow) alpha += 0.08f;
         else alpha -= 0.08f;
 
-        alpha = Math.max(0f, Math.min(1f, alpha));
+        alpha = Math.clamp(alpha, 0f, 1f);
 
         if (alpha <= 0.01f) return;
 

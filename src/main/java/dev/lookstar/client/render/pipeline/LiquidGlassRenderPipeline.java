@@ -14,6 +14,7 @@ import com.mojang.blaze3d.textures.GpuSampler;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryUtil;
@@ -80,10 +81,10 @@ public class LiquidGlassRenderPipeline {
         buffer.putFloat(globalAlpha);
         buffer.putFloat(fresnelPower);
 
-        buffer.putFloat(((fresnelColor >> 16) & 0xFF) / 255.0f);
-        buffer.putFloat(((fresnelColor >> 8) & 0xFF) / 255.0f);
-        buffer.putFloat((fresnelColor & 0xFF) / 255.0f);
-        buffer.putFloat(((fresnelColor >> 24) & 0xFF) / 255.0f);
+        buffer.putFloat(ColorUtil.redf(fresnelColor));
+        buffer.putFloat(ColorUtil.greenf(fresnelColor));
+        buffer.putFloat(ColorUtil.bluef(fresnelColor));
+        buffer.putFloat(ColorUtil.alphaf(fresnelColor));
 
         buffer.putFloat(baseAlpha);
         buffer.putInt(fresnelInvert ? 1 : 0);

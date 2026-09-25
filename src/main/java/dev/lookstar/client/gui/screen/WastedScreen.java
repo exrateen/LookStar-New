@@ -1,5 +1,6 @@
 package dev.lookstar.client.gui.screen;
 
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -68,7 +69,7 @@ public class WastedScreen extends Screen {
         }
 
         if ((float) this.ticksAlive >= BUTTONS_START) {
-            float a = clamp01(((float) this.ticksAlive - BUTTONS_START) / 20.0F);
+            float a = Math.clamp(((float) this.ticksAlive - BUTTONS_START) / 20.0F, 0.0F, 1.0F);
             this.respawnButton.setAlpha(a);
             this.titleButton.setAlpha(a);
         }
@@ -82,15 +83,15 @@ public class WastedScreen extends Screen {
         int cx = w / 2;
         int cy = h / 2;
 
-        float pb = clamp01((t - PB_START) / (PB_END - PB_START));
+        float pb = Math.clamp((t - PB_START) / (PB_END - PB_START), 0.0F, 1.0F);
         float pbEased = pb < 0.5F ? 2.0F * pb * pb : 1.0F - 2.0F * (1.0F - pb) * (1.0F - pb);
-        g.fill(0, 0, w, h, alpha(0, (int) (pbEased * 190.0F)));
-        g.fill(0, 0, w, h, alpha(0x908820, (int) (pbEased * 105.0F)));
+        g.fill(0, 0, w, h, ColorUtil.withAlpha(0, (int) (pbEased * 190.0F)));
+        g.fill(0, 0, w, h, ColorUtil.withAlpha(0x908820, (int) (pbEased * 105.0F)));
 
-        drawVignette(g, w, h, clamp01(pb * 1.5F));
+        drawVignette(g, w, h, Math.clamp(pb * 1.5F, 0.0F, 1.0F));
 
         if (t >= BAND_START) {
-            float bp = clamp01((t - BAND_START) / (BAND_END - BAND_START));
+            float bp = Math.clamp((t - BAND_START) / (BAND_END - BAND_START), 0.0F, 1.0F);
             float eased = 1.0F - (1.0F - bp) * (1.0F - bp) * (1.0F - bp);
             int half = (int) (eased * BAND_HALF);
             if (half > 0) {
@@ -99,8 +100,8 @@ public class WastedScreen extends Screen {
                 for (int i = 0; i < 8; i++) {
                     float f = 1.0F - (float) i / 8.0F;
                     f *= f;
-                    g.fill(0, cy - half - i - 1, w, cy - half - i, alpha(0, (int) (f * 210.0F)));
-                    g.fill(0, cy + half + i, w, cy + half + i + 1, alpha(0, (int) (f * 210.0F)));
+                    g.fill(0, cy - half - i - 1, w, cy - half - i, ColorUtil.withAlpha(0, (int) (f * 210.0F)));
+                    g.fill(0, cy + half + i, w, cy + half + i + 1, ColorUtil.withAlpha(0, (int) (f * 210.0F)));
                 }
 
                 if (half >= 6) {
@@ -114,7 +115,7 @@ public class WastedScreen extends Screen {
         if (t >= FLASH_START && t < FLASH_END) {
             float fp = (t - FLASH_START) / (FLASH_END - FLASH_START);
             float fa = (1.0F - fp) * (1.0F - fp);
-            g.fill(0, 0, w, h, alpha(0xFFFFFF, (int) (fa * 255.0F)));
+            g.fill(0, 0, w, h, ColorUtil.withAlpha(0xFFFFFF, (int) (fa * 255.0F)));
         }
 
         if (t >= TEXT_START) {
@@ -156,15 +157,6 @@ public class WastedScreen extends Screen {
         Identifier id = Identifier.fromNamespaceAndPath("lookstar", "wasted");
         SoundEvent sound = SoundEvent.createVariableRangeEvent(id);
         mc.getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F, soundVolume));
-    }
-
-    private static int alpha(int rgb, int a) {
-        a = Math.max(0, Math.min(255, a));
-        return (a << 24) | (rgb & 0xFFFFFF);
-    }
-
-    private static float clamp01(float v) {
-        return v < 0.0F ? 0.0F : Math.min(v, 1.0F);
     }
 
     private void handleRespawn() {

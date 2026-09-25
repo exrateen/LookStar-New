@@ -12,6 +12,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix4f;
@@ -88,8 +89,7 @@ public final class MenuRaysPipeline {
         dataBuffer.putFloat(framebufferWidth);
         dataBuffer.putFloat(framebufferHeight);
         dataBuffer.putFloat(0f);
-        dataBuffer.putFloat(Math.max(0f, Math.min(1f, alpha)));
-
+        dataBuffer.putFloat(Math.clamp(alpha, 0f, 1f));
         dataBuffer.putFloat((System.nanoTime() - START_TIME) / 1_000_000_000f);
         dataBuffer.putFloat(intensity);
         dataBuffer.putFloat(rays);
@@ -104,10 +104,10 @@ public final class MenuRaysPipeline {
     }
 
     private static void putColor(int color) {
-        dataBuffer.putFloat(((color >> 16) & 0xFF) / 255.0f);
-        dataBuffer.putFloat(((color >> 8) & 0xFF) / 255.0f);
-        dataBuffer.putFloat((color & 0xFF) / 255.0f);
-        dataBuffer.putFloat(((color >> 24) & 0xFF) / 255.0f);
+        dataBuffer.putFloat(ColorUtil.redf(color));
+        dataBuffer.putFloat(ColorUtil.greenf(color));
+        dataBuffer.putFloat(ColorUtil.bluef(color));
+        dataBuffer.putFloat(ColorUtil.alphaf(color));
     }
 
     private static void uploadAndDraw(Minecraft client) {

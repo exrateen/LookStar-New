@@ -148,7 +148,7 @@ public class DrawFunTime {
         float contentHeight = count == 0 ? 0f : count * EventStyle.ROW_HEIGHT + (count - 1) * EventStyle.ROW_GAP;
 
         maxScroll = Math.max(0f, contentHeight - listHeight);
-        targetScrollOffset = Math.max(-maxScroll, Math.min(0f, targetScrollOffset));
+        targetScrollOffset = Math.clamp(targetScrollOffset, -maxScroll, 0f);
         scrollOffset = AnimationMath.lerp(scrollOffset, targetScrollOffset, 0.25f);
         if (Math.abs(scrollOffset - targetScrollOffset) < 0.1f) {
             scrollOffset = targetScrollOffset;
@@ -267,7 +267,7 @@ public class DrawFunTime {
         }
 
         targetScrollOffset += (float) (amount * EventStyle.SCROLL_SPEED);
-        targetScrollOffset = Math.max(-maxScroll, Math.min(0f, targetScrollOffset));
+        targetScrollOffset = Math.clamp(targetScrollOffset, -maxScroll, 0f);
     }
 
     private boolean isInside(float mouseX, float mouseY, float x, float y, float width, float height) {

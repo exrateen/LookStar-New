@@ -35,10 +35,7 @@ public class ArmorWarningService {
             ItemStack current = player.getItemBySlot(SLOT_IDS[i]);
             ItemStack last = lastStacks.set(i, current.copy());
 
-            if (!last.isEmpty()
-                    && !current.isEmpty()
-                    && last.getDamageValue() != current.getDamageValue()
-                    && shouldShowWarning(current, minPercent)) {
+            if (!last.isEmpty() && !current.isEmpty() && last.getDamageValue() != current.getDamageValue() && shouldShowWarning(current, minPercent)) {
                 play = true;
             }
         }

@@ -117,7 +117,7 @@ public class DrawEvents implements RenderGui {
         float networkY = y + NETWORK_Y;
 
         for (int i = 0; i < NETWORK_TABS.length; i++) {
-            if (isInside(mouseX, mouseY, networkX, networkY, NETWORK_TAB_WIDTH, NETWORK_TAB_HEIGHT)) {
+            if (isInside(mouseX, mouseY, networkX, networkY)) {
                 if (networkTab != i) {
                     networkTab = i;
                 }
@@ -146,7 +146,7 @@ public class DrawEvents implements RenderGui {
         }
     }
 
-    private boolean isInside(float mouseX, float mouseY, float x, float y, float width, float height) {
-        return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
+    private boolean isInside(float mouseX, float mouseY, float x, float y) {
+        return mouseX >= x && mouseX <= x + DrawEvents.NETWORK_TAB_WIDTH && mouseY >= y && mouseY <= y + DrawEvents.NETWORK_TAB_HEIGHT;
     }
 }

@@ -1,6 +1,7 @@
 package dev.lookstar.client.module.impl.visual;
 
 import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.CommandEncoder;
@@ -28,7 +29,6 @@ import java.nio.ByteBuffer;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
-
 @ModuleMetadata(name = "SkyShader", description = "Шейдерный фон неба", category = ModuleCategory.VISUAL)
 public class SkyShaderModule extends ClientModule {
 
@@ -48,6 +48,8 @@ public class SkyShaderModule extends ClientModule {
     private static GpuBuffer colorBuffer;
     private static GpuBuffer paramsBuffer;
     private static GpuBuffer cameraBuffer;
+    private static volatile GpuBufferSlice pendingFog;
+    private static GpuBuffer noFogBuffer;
 
     public SkyShaderModule() {
         addSettings(mode, speed, scale, intensity, alpha, colorMode, color, cancelClouds);
@@ -62,6 +64,10 @@ public class SkyShaderModule extends ClientModule {
     public static boolean shouldCancelClouds() {
         SkyShaderModule module = LookStarClient.getInstance().getModuleRegistry().getModule(SkyShaderModule.class);
         return module != null && module.isState() && module.cancelClouds.isEnabled();
+    }
+
+    public static void setFogBuffer(GpuBufferSlice fog) {
+        pendingFog = fog;
     }
 
     public static void renderSky() {
@@ -94,10 +100,7 @@ public class SkyShaderModule extends ClientModule {
         GpuDevice device = RenderSystem.getDevice();
         CommandEncoder encoder = device.createCommandEncoder();
 
-        writeUniforms(encoder, time, width, height, r, g, b,
-                alpha.getValue(), speed.getValue(), scale.getValue(), intensity.getValue(),
-                yawRad, pitchRad, fov);
-
+        writeUniforms(encoder, time, width, height, r, g, b, alpha.getValue(), speed.getValue(), scale.getValue(), intensity.getValue(), yawRad, pitchRad, fov);
         RenderPipeline pipeline;
         String passName;
         switch (mode.getCurrentMode()) {
@@ -130,6 +133,9 @@ public class SkyShaderModule extends ClientModule {
             pass.setUniform("uColor", colorBuffer.slice());
             pass.setUniform("uParams", paramsBuffer.slice());
             pass.setUniform("uCamera", cameraBuffer.slice());
+            boolean fogEnabled = FogModule.INSTANCE != null && FogModule.INSTANCE.isState();
+            GpuBufferSlice fogSlice = (fogEnabled && pendingFog != null) ? pendingFog : noFogBuffer.slice();
+            pass.setUniform("Fog", fogSlice);
             pass.draw(0, 3);
         }
     }
@@ -139,15 +145,10 @@ public class SkyShaderModule extends ClientModule {
         try {
             GpuDevice device = RenderSystem.getDevice();
 
-            VertexFormat format = VertexFormat.builder()
-                    .add("Position", VertexFormatElement.POSITION)
-                    .build();
+            VertexFormat format = VertexFormat.builder().add("Position", VertexFormatElement.POSITION).build();
             try (MemoryStack stack = MemoryStack.stackPush()) {
                 ByteBuffer buffer = stack.malloc(3 * 3 * Float.BYTES);
-                buffer.asFloatBuffer()
-                        .put(-1f).put(-1f).put(1f)
-                        .put(3f).put(-1f).put(1f)
-                        .put(-1f).put(3f).put(1f);
+                buffer.asFloatBuffer().put(-1f).put(-1f).put(1f).put(3f).put(-1f).put(1f).put(-1f).put(3f).put(1f);
                 vertexBuffer = format.uploadImmediateVertexBuffer(buffer);
             }
 
@@ -156,6 +157,11 @@ public class SkyShaderModule extends ClientModule {
             colorBuffer = device.createBuffer(() -> "skyshader_color", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, 16L);
             paramsBuffer = device.createBuffer(() -> "skyshader_params", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, 16L);
             cameraBuffer = device.createBuffer(() -> "skyshader_camera", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, 16L);
+            noFogBuffer = device.createBuffer(() -> "skyshader_nofog", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, 48L);
+            try (MemoryStack stack = MemoryStack.stackPush()) {
+                CommandEncoder encoder = device.createCommandEncoder();
+                encoder.writeToBuffer(noFogBuffer.slice(), Std140Builder.onStack(stack, 48).get());
+            }
 
             initialized = true;
         } catch (Exception e) {

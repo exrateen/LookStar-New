@@ -115,9 +115,9 @@ public class CubeRenderer implements TargetESPRenderer {
         cubeColor = c1;
         int color = baseColor;
         if (hitColorSupplier.get() && cubeHitFlash > 0.0F) {
-            color = blendCubeColor(baseColor, ColorUtil.getColor(255, 25, 25, 255), cubeHitFlash);
+            color = ColorUtil.lerpColor(baseColor, ColorUtil.getColor(255, 25, 25, 255), Mth.clamp(cubeHitFlash, 0.0F, 1.0F));
         }
-        color = EspUtil.withAlpha(color, (int) (190 * appear));
+        color = ColorUtil.withAlpha(color, (int) (190 * appear));
 
         Quaternionf rotation = new Quaternionf()
                 .rotateY((float) Math.toRadians(cubeRotationY))
@@ -232,7 +232,7 @@ public class CubeRenderer implements TargetESPRenderer {
             double relativeZ = fragment.center.z - camPos.z;
             float coreHalf = getCubeDistanceScale(camPos, fragment.center.x, fragment.center.y, fragment.center.z)
                     * thicknessSupplier.get() * 0.5F;
-            int color = EspUtil.withAlpha(baseColor, (int) (255.0F * fade));
+            int color = ColorUtil.withAlpha(baseColor, (int) (255.0F * fade));
 
             drawFragmentBar(consumer,
                     (float) (relativeX - fragment.offset.x), (float) (relativeY - fragment.offset.y), (float) (relativeZ - fragment.offset.z),
@@ -245,7 +245,7 @@ public class CubeRenderer implements TargetESPRenderer {
     private void renderGlow(PoseStack stack, VertexConsumer glowConsumer, Quaternionf rotation,
                             float half, float coreHalf, int baseColor, float appear) {
         Quaternionf cameraRotation = mc.gameRenderer.getMainCamera().rotation();
-        int glowColor = EspUtil.withAlpha(baseColor, (int) (55 * 0.45F * appear));
+        int glowColor = ColorUtil.withAlpha(baseColor, (int) (55 * 0.45F * appear));
         float glowSize = coreHalf * 5.0F;
 
         for (float[] arm : buildCubeArms(half)) {
@@ -453,23 +453,6 @@ public class CubeRenderer implements TargetESPRenderer {
             return state.getBlock() instanceof TransparentBlock;
         }
         return result.getType() != HitResult.Type.BLOCK;
-    }
-
-    private int blendCubeColor(int first, int second, float factor) {
-        float clampedFactor = Mth.clamp(factor, 0.0F, 1.0F);
-        int firstRed = (first >> 16) & 0xFF;
-        int firstGreen = (first >> 8) & 0xFF;
-        int firstBlue = first & 0xFF;
-        int firstAlpha = (first >> 24) & 0xFF;
-        int secondRed = (second >> 16) & 0xFF;
-        int secondGreen = (second >> 8) & 0xFF;
-        int secondBlue = second & 0xFF;
-        int secondAlpha = (second >> 24) & 0xFF;
-        int red = (int) (firstRed + (secondRed - firstRed) * clampedFactor);
-        int green = (int) (firstGreen + (secondGreen - firstGreen) * clampedFactor);
-        int blue = (int) (firstBlue + (secondBlue - firstBlue) * clampedFactor);
-        int alpha = (int) (firstAlpha + (secondAlpha - firstAlpha) * clampedFactor);
-        return (alpha << 24) | (red << 16) | (green << 8) | blue;
     }
 
     private float sineInOut(float t) {

@@ -13,6 +13,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix4f;
@@ -61,18 +62,13 @@ public final class ScanLinesPipeline {
         ByteBuffer dummyData = MemoryUtil.memAlloc(4);
         dummyData.putInt(0);
         dummyData.flip();
-        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "lookstar:scanlines_dummy_vertex",
-                GpuBuffer.USAGE_VERTEX,
-                dummyData
-        );
+        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:scanlines_dummy_vertex", GpuBuffer.USAGE_VERTEX, dummyData);
         MemoryUtil.memFree(dummyData);
 
         initialized = true;
     }
 
-    public static void draw(float width, float height, float alpha, int color,
-                            float step, float lineWidth, float edgeFade, float period, float tower) {
+    public static void draw(float width, float height, float alpha, int color, float step, float lineWidth, float edgeFade, float period, float tower) {
         if (alpha <= 0.01f || width <= 0f || height <= 0f || step <= 0f) return;
 
         Minecraft client = Minecraft.getInstance();
@@ -94,11 +90,10 @@ public final class ScanLinesPipeline {
         dataBuffer.putFloat(edgeFade);
         dataBuffer.putFloat(tower);
 
-        dataBuffer.putFloat(((color >> 16) & 0xFF) / 255.0f);
-        dataBuffer.putFloat(((color >> 8) & 0xFF) / 255.0f);
-        dataBuffer.putFloat((color & 0xFF) / 255.0f);
-        dataBuffer.putFloat(Math.max(0f, Math.min(1f, alpha)));
-
+        dataBuffer.putFloat(ColorUtil.redf(color));
+        dataBuffer.putFloat(ColorUtil.greenf(color));
+        dataBuffer.putFloat(ColorUtil.bluef(color));
+        dataBuffer.putFloat(Math.clamp(alpha, 0f, 1f));
         dataBuffer.putFloat(time);
         dataBuffer.putFloat(0f);
         dataBuffer.putFloat(0f);
@@ -117,11 +112,7 @@ public final class ScanLinesPipeline {
             if (uniformBuffer != null) {
                 uniformBuffer.close();
             }
-            uniformBuffer = RenderSystem.getDevice().createBuffer(
-                    () -> "lookstar:scanlines_uniform",
-                    GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
-                    size
-            );
+            uniformBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:scanlines_uniform", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, size);
         }
 
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
@@ -130,13 +121,7 @@ public final class ScanLinesPipeline {
         GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms()
                 .writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
 
-        try (RenderPass renderPass = encoder.createRenderPass(
-                () -> "lookstar:scanlines_pass",
-                framebuffer.getColorTextureView(),
-                OptionalInt.empty(),
-                framebuffer.getDepthTextureView(),
-                OptionalDouble.empty())) {
-
+        try (RenderPass renderPass = encoder.createRenderPass(() -> "lookstar:scanlines_pass", framebuffer.getColorTextureView(), OptionalInt.empty(), framebuffer.getDepthTextureView(), OptionalDouble.empty())) {
             renderPass.setPipeline(PIPELINE);
             renderPass.setVertexBuffer(0, dummyVertexBuffer);
 

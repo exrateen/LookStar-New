@@ -44,6 +44,7 @@ public class KeyBindSetting extends ModuleSetting {
 
     public void setMouseButton(int mouseButton) {
         this.keyCode = mouseButtonToKeyCode(mouseButton);
+        triggerSave();
     }
 
     public int getKeyCode() {
@@ -52,6 +53,7 @@ public class KeyBindSetting extends ModuleSetting {
 
     public void setKeyCode(final int keyCode) {
         this.keyCode = keyCode;
+        triggerSave();
     }
 
     public boolean isToggleModule() {
@@ -60,6 +62,7 @@ public class KeyBindSetting extends ModuleSetting {
 
     public void setToggleModule(boolean toggleModule) {
         this.toggleModule = toggleModule;
+        triggerSave();
     }
 
     @Override
@@ -81,7 +84,9 @@ public class KeyBindSetting extends ModuleSetting {
         if (element.isJsonObject()) {
             JsonObject obj = element.getAsJsonObject();
             this.keyCode = obj.get("keyCode").getAsInt();
-            this.toggleModule = !obj.has("toggle") || obj.get("toggle").getAsBoolean();
+            // отсутствие поля -> обычный бинд (как в конструкторе), а не включение
+            // поведения "клавиша как тумблер" при миграции старых конфигов
+            this.toggleModule = obj.has("toggle") && obj.get("toggle").getAsBoolean();
         } else if (element.isJsonPrimitive()) {
             this.keyCode = element.getAsInt();
             this.toggleModule = false;

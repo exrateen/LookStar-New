@@ -62,8 +62,4 @@ public class MainMenuButton {
         if (MainMenuIcons.MODS.equals(icon) || MainMenuIcons.OPTIONS.equals(icon)) return 14.0F;
         return 16.0F;
     }
-
-    public String getLabel() {
-        return this.label;
-    }
 }

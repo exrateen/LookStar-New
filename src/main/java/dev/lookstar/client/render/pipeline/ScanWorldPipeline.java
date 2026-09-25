@@ -23,23 +23,13 @@ import java.awt.Color;
 import java.nio.ByteBuffer;
 import java.util.OptionalInt;
 
-/**
- * Фуллскрин-пасс сканирующей волны: реконструирует мировые координаты из
- * depth-буфера и аддитивно подмешивает кольцо к цветовому аттачменту.
- * Порт ScanWorldCompositePipeline из другого клиента, GLSL в
- * assets/lookstar/shaders/world/scanworld/.
- */
+
 public final class ScanWorldPipeline {
 
     private static final int UNIFORM_SIZE = 256;
-    // Кольцо слотов uniform-буфера: несколько сканов за кадр нельзя рисовать через
-    // один слот — GPU исполняет draw позже записи, и волны получат чужие данные
     private static final int UNIFORM_SLOTS = 16;
 
-    private static final BlendFunction ADD_BLEND = new BlendFunction(
-            SourceFactor.ONE, DestFactor.ONE,
-            SourceFactor.ONE, DestFactor.ONE
-    );
+    private static final BlendFunction ADD_BLEND = new BlendFunction(SourceFactor.ONE, DestFactor.ONE, SourceFactor.ONE, DestFactor.ONE);
 
     private static RenderPipeline pipeline;
     private static GpuBuffer uniformBuffer;
@@ -65,31 +55,11 @@ public final class ScanWorldPipeline {
                 .withCull(false)
                 .build();
 
-        uniformBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "ScanWorld Uniforms",
-                GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
-                (long) UNIFORM_SIZE * UNIFORM_SLOTS
-        );
+        uniformBuffer = RenderSystem.getDevice().createBuffer(() -> "ScanWorld Uniforms", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, (long) UNIFORM_SIZE * UNIFORM_SLOTS);
         uniformData = MemoryUtil.memAlloc(UNIFORM_SIZE);
     }
 
-    public static void render(
-            GpuTextureView targetView,
-            GpuTextureView depthView,
-            int width,
-            int height,
-            Vec3 cameraPos,
-            Vec3 center,
-            Matrix4f invView,
-            Matrix4f invProj,
-            float radius,
-            float bandWidth,
-            float fade,
-            Color outerColor,
-            Color midColor,
-            Color innerColor,
-            Color scanlineColor
-    ) {
+    public static void render(GpuTextureView targetView, GpuTextureView depthView, int width, int height, Vec3 cameraPos, Vec3 center, Matrix4f invView, Matrix4f invProj, float radius, float bandWidth, float fade, Color outerColor, Color midColor, Color innerColor, Color scanlineColor) {
         if (pipeline == null) init();
         if (pipeline == null || uniformBuffer == null || uniformData == null) return;
 
@@ -131,14 +101,9 @@ public final class ScanWorldPipeline {
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         encoder.writeToBuffer(uniforms, data);
 
-        try (RenderPass pass = encoder.createRenderPass(
-                () -> "ScanWorldPass",
-                targetView,
-                OptionalInt.empty()
-        )) {
+        try (RenderPass pass = encoder.createRenderPass(() -> "ScanWorldPass", targetView, OptionalInt.empty())) {
             pass.setPipeline(pipeline);
-            pass.bindTexture("DepthSampler", depthView,
-                    RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
+            pass.bindTexture("DepthSampler", depthView, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
             pass.setUniform("ScanData", uniforms);
             pass.draw(0, 6);
         }

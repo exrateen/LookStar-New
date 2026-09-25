@@ -14,8 +14,6 @@ import java.util.Objects;
  
 public abstract class ClientModule {
     protected static final Minecraft mc = Minecraft.getInstance();
-    protected static final LookStarClient ls = LookStarClient.getInstance();
-
     private final String name;
     private final String desc;
     private final ModuleCategory category;

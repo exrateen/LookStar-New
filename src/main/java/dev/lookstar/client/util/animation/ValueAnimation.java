@@ -1,22 +1,14 @@
 package dev.lookstar.client.util.animation;
 
-/**
- * Анимация произвольного значения к цели: run() задаёт цель и длительность,
- * update() продвигает значение по easing'у от текущего кадра времени.
- * Порт аниматора из visauls — тайминги и формулы совпадают один в один,
- * поэтому сетка/направляющие HUD двигаются точно так же.
- */
 public class ValueAnimation {
 
-    /** Формулы как в visauls (utils/animation/Easings). */
     public interface ValueEasing {
         double ease(double value);
     }
 
     public static final ValueEasing LINEAR = value -> value;
     public static final ValueEasing SINE_OUT = value -> Math.sin(value * Math.PI / 2.0D);
-    public static final ValueEasing BACK_OUT = value ->
-            1.0D + 2.70158D * Math.pow(value - 1.0D, 3.0D) + 1.70158D * Math.pow(value - 1.0D, 2.0D);
+    public static final ValueEasing BACK_OUT = value -> 1.0D + 2.70158D * Math.pow(value - 1.0D, 3.0D) + 1.70158D * Math.pow(value - 1.0D, 2.0D);
 
     private long start;
     private double duration;
@@ -39,7 +31,6 @@ public class ValueAnimation {
         return run(valueTo, durationSeconds, LINEAR, safe);
     }
 
-    /** safe = не перезапускать анимацию, если цель уже достигнута/не менялась. */
     public ValueAnimation run(double valueTo, double durationSeconds, ValueEasing easing, boolean safe) {
         if (!check(safe, valueTo)) {
             this.easing = easing;
@@ -101,7 +92,6 @@ public class ValueAnimation {
         return (float) this.prevValue;
     }
 
-    /** Мгновенно выставить значение без анимации. */
     public void set(double value) {
         run(value, 0E-100D);
         update();

@@ -8,10 +8,6 @@ import dev.lookstar.client.render.gui.GuiRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 
-/**
- * Сайдбар нового дизайна: левая колонна со скруглением слева.
- * Автор exrateen
- */
 public class DrawSidebarCategory implements RenderGui {
 
     private final CsGuiManager manager;

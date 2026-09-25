@@ -44,8 +44,7 @@ public class HealthDisplayParser {
                             parsedHealth = score / 2f;
                         }
 
-                        parsedHealth = Math.max(0f, Math.min(parsedHealth, maxHealth));
-
+                        parsedHealth = Math.clamp(parsedHealth, 0f, maxHealth);
                         return new ParsedHealth(parsedHealth, maxHealth, true);
                     }
                 }

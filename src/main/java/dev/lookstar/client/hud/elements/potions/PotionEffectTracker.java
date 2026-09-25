@@ -13,6 +13,7 @@ import dev.lookstar.client.service.PotionEffectService.PotionEffectInfo;
 import dev.lookstar.client.util.animation.Animation;
 import dev.lookstar.client.util.animation.Easing;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -61,13 +62,30 @@ public class PotionEffectTracker {
         }
 
         PotionEffectService service = LookStarClient.getInstance().getPotionEffectService();
-        donatInfos.clear();
         for (PotionEffectInfo info : service.getInfos()) {
             String id = "donat_" + info.getName();
             donatIds.add(id);
             donatInfos.put(info.getName(), info);
             initItem(id, info.getFormattedTime());
             donatItems.computeIfAbsent(id, k -> new AnimatedEffectItem(info.getFormattedTime())).update(info.getFormattedTime());
+        }
+
+        Map<String, Animation> snapshot = new LinkedHashMap<>(effectAnimations);
+        for (Map.Entry<String, Animation> entry : snapshot.entrySet()) {
+            String id = entry.getKey();
+            Animation anim = entry.getValue();
+            boolean active = activeEffectIds.contains(id) || donatIds.contains(id);
+            if (active) {
+                anim.start();
+            } else {
+                anim.reverse();
+                if (anim.isFinished() && anim.getOutput() <= 0.01f) {
+                    effectAnimations.remove(id);
+                    animatedItems.remove(id);
+                    cachedEffects.remove(id);
+                    if (id.startsWith("donat_")) donatInfos.remove(id.substring("donat_".length()));
+                }
+            }
         }
     }
 
@@ -89,12 +107,34 @@ public class PotionEffectTracker {
         animatedItems.put(id, new AnimatedEffectItem(time));
     }
 
-    public float getRequiredHeight() {
-        return 25 + (activeEffectIds.size() * 14) + (donatIds.isEmpty() ? 0 : 6 + donatIds.size() * 14);
+    public List<String> getVisibleIds() {
+        List<String> visible = new ArrayList<>();
+        for (String id : activeEffectIds) {
+            if (getAnimation(id) > 0.01f) visible.add(id);
+        }
+        for (Map.Entry<String, Animation> entry : effectAnimations.entrySet()) {
+            String id = entry.getKey();
+            if (id.startsWith("donat_")) continue;
+            if (!activeEffectIds.contains(id) && entry.getValue().getOutput() > 0.01f) {
+                visible.add(id);
+            }
+        }
+        for (String id : donatIds) {
+            if (getAnimation(id) > 0.01f) visible.add(id);
+        }
+        for (Map.Entry<String, Animation> entry : effectAnimations.entrySet()) {
+            String id = entry.getKey();
+            if (!id.startsWith("donat_")) continue;
+            if (!donatIds.contains(id) && entry.getValue().getOutput() > 0.01f) {
+                visible.add(id);
+            }
+        }
+        return visible;
     }
 
     public float getAnimation(String id) {
-        return (float) effectAnimations.get(id).getOutput();
+        Animation anim = effectAnimations.get(id);
+        return anim == null ? 0f : (float) anim.getOutput();
     }
 
     public MobEffectInstance getCachedEffect(String id) {
@@ -111,14 +151,6 @@ public class PotionEffectTracker {
 
     public AnimatedEffectItem getDonatItem(String id) {
         return donatItems.get(id);
-    }
-
-    public Set<String> getActiveEffectIds() {
-        return activeEffectIds;
-    }
-
-    public Set<String> getDonatIds() {
-        return donatIds;
     }
 
     public String getCurrentFakeIcon() {

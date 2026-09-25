@@ -11,6 +11,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryUtil;
@@ -67,20 +68,20 @@ public final class MenuBackgroundPipeline {
         float framebufferHeight = minecraft.getWindow().getHeight();
         float time = (System.nanoTime() - START_TIME) / 1_000_000_000.0f;
 
-        float ar = ((accentColor >> 16) & 0xFF) / 255.0f;
-        float ag = ((accentColor >> 8) & 0xFF) / 255.0f;
-        float ab = (accentColor & 0xFF) / 255.0f;
-        float aa = ((accentColor >> 24) & 0xFF) / 255.0f;
+        float ar = ColorUtil.redf(accentColor);
+        float ag = ColorUtil.greenf(accentColor);
+        float ab = ColorUtil.bluef(accentColor);
+        float aa = ColorUtil.alphaf(accentColor);
 
-        float c1r = ((color1 >> 16) & 0xFF) / 255.0f;
-        float c1g = ((color1 >> 8) & 0xFF) / 255.0f;
-        float c1b = (color1 & 0xFF) / 255.0f;
-        float c1a = ((color1 >> 24) & 0xFF) / 255.0f;
+        float c1r = ColorUtil.redf(color1);
+        float c1g = ColorUtil.greenf(color1);
+        float c1b = ColorUtil.bluef(color1);
+        float c1a = ColorUtil.alphaf(color1);
 
-        float c2r = ((color2 >> 16) & 0xFF) / 255.0f;
-        float c2g = ((color2 >> 8) & 0xFF) / 255.0f;
-        float c2b = (color2 & 0xFF) / 255.0f;
-        float c2a = ((color2 >> 24) & 0xFF) / 255.0f;
+        float c2r = ColorUtil.redf(color2);
+        float c2g = ColorUtil.greenf(color2);
+        float c2b = ColorUtil.bluef(color2);
+        float c2a = ColorUtil.alphaf(color2);
 
         ByteBuffer buffer = uniformData;
         buffer.clear();

@@ -24,7 +24,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 import org.lwjgl.glfw.GLFW;
 
-import java.awt.*;
+import java.awt.Color;
 import java.util.List;
 
 @ModuleMetadata(name = "ShulkerTooltip", description = "Показывает содержимое шалкера", category = ModuleCategory.UTILITIES)
@@ -56,41 +56,49 @@ public class ShulkerTooltipModule extends ClientModule {
 
         Slot slot = event.hoveredSlot();
         if (slot == null || !slot.hasItem()) return;
-        if (!isStorageItem(slot.getItem())) return;
+
+        ItemStack stack = slot.getItem();
+        if (!isStorageItem(stack)) return;
         if (!shouldShowPreview()) return;
 
-        ItemContainerContents contents = slot.getItem().get(DataComponents.CONTAINER);
+        ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
         if (contents == null) return;
         List<ItemStack> items = contents.stream().toList();
         if (items.isEmpty()) return;
 
-        int color = getShulkerColor(slot.getItem());
+        String title = stack.getHoverName().getString();
 
         if (viewMode.is("Classic")) {
-            renderClassic(event.guiGraphics(), event.mouseX(), event.mouseY(), items, slot.getItem().getHoverName().getString(), color, event.leftPos(), event.topPos(), event.imageWidth(), event.imageHeight());
+            renderClassic(event.guiGraphics(), event.mouseX(), event.mouseY(), items, title, getShulkerColor(stack));
         } else {
-            renderLookStar(event.guiGraphics(), event.mouseX(), event.mouseY(), items, slot.getItem().getHoverName().getString(), event.leftPos(), event.topPos(), event.imageWidth(), event.imageHeight());
+            renderLookStar(event.guiGraphics(), items, title,
+                    event.leftPos(), event.topPos(), event.imageWidth(), event.imageHeight());
         }
     }
 
     @SubscribeEvent
     public void onTooltip(RenderTooltipEvent event) {
         if (!isState() || mc.player == null) return;
+
         Slot slot = event.hoveredSlot();
         if (slot == null || !slot.hasItem()) return;
-        if (!isStorageItem(slot.getItem())) return;
+
+        ItemStack stack = slot.getItem();
+        if (!isStorageItem(stack)) return;
         if (!shouldShowPreview()) return;
 
-        ItemContainerContents contents = slot.getItem().get(DataComponents.CONTAINER);
+        ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
         if (contents == null) return;
-        for (ItemStack stack : contents.stream().toList()) {
-            if (!stack.isEmpty()) {
+
+        for (ItemStack content : contents.stream().toList()) {
+            if (!content.isEmpty()) {
                 event.cancel();
                 return;
             }
         }
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private boolean shouldShowPreview() {
         if (showMode.is("Всегда")) return true;
         int code = showKey.getKeyCode();
@@ -98,11 +106,11 @@ public class ShulkerTooltipModule extends ClientModule {
         return GLFW.glfwGetKey(mc.getWindow().handle(), code) == GLFW.GLFW_PRESS;
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private boolean isStorageItem(ItemStack stack) {
         if (stack.isEmpty()) return false;
         if (isShulkerBox(stack)) return true;
-        if (enableChests.isEnabled() && stack.has(DataComponents.CONTAINER)) return true;
-        return false;
+        return enableChests.isEnabled() && stack.has(DataComponents.CONTAINER);
     }
 
     private boolean isShulkerBox(ItemStack stack) {
@@ -133,8 +141,7 @@ public class ShulkerTooltipModule extends ClientModule {
         boxPart(g, x + 4 + (boxWidth + 1) * 18, y, 22, yStart, 6, howTall, color);
     }
 
-    private void renderClassic(GuiGraphics g, int mouseX, int mouseY, List<ItemStack> items, String title, int color,
-                               int leftPos, int topPos, int imageWidth, int imageHeight) {
+    private void renderClassic(GuiGraphics g, int mouseX, int mouseY, List<ItemStack> items, String title, int color) {
         int boxWidth = 8;
         int toolTipHeight = 8 + calcRows(items, boxWidth) * 18;
         int center = toolTipHeight / 2;
@@ -156,7 +163,7 @@ public class ShulkerTooltipModule extends ClientModule {
         boxPart(g, drawX, drawY + 5, 0, 4, 5, 18, color);
         boxPart(g, drawX + (boxWidth + 1) * 18 + 5, drawY + 5, 23, 5, 5, 18, color);
 
-        for (int i = 0; i < items.size(); i++) {
+        for (ItemStack item : items) {
             if (slot > boxWidth) {
                 slot = 0;
                 row++;
@@ -166,7 +173,7 @@ public class ShulkerTooltipModule extends ClientModule {
             x = drawX + 6 + 18 * slot;
             y = drawY + 6 + 18 * row;
             boxPart(g, x - 1, y - 1, 5, 17, 18, 18, color);
-            renderSmallItem(g, items.get(i), x, y);
+            renderSmallItem(g, item, x, y);
             slot++;
         }
 
@@ -180,7 +187,7 @@ public class ShulkerTooltipModule extends ClientModule {
         g.drawString(Minecraft.getInstance().font, title.replace("[", "").replace("]", ""), drawX + 6, drawY - 6, -1, true);
     }
 
-    private void renderLookStar(GuiGraphics g, int mouseX, int mouseY, List<ItemStack> items, String title,
+    private void renderLookStar(GuiGraphics g, List<ItemStack> items, String title,
                                 int leftPos, int topPos, int imageWidth, int imageHeight) {
         int boxWidth = 9;
         int rows = calcRows(items, boxWidth);

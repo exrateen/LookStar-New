@@ -4,11 +4,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.lookstar.client.render.LookStarRenderPipelines;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.TransparentBlock;
@@ -44,8 +44,8 @@ public class TextureRenderer implements TargetESPRenderer {
 
         float s = scaleSupplier.get();
         stack.scale(s, s, 1.0F);
-        int color1 = withAlpha(c1, (int) (255 * alpha));
-        int color2 = withAlpha(c2, (int) (255 * alpha));
+        int color1 = ColorUtil.withAlpha(c1, (int) (255 * alpha));
+        int color2 = ColorUtil.withAlpha(c2, (int) (255 * alpha));
         Matrix4f m = stack.last().pose();
         consumer.addVertex(m, -1, -1, 0).setUv(0, 1).setColor(color2);
         consumer.addVertex(m, -1, 1, 0).setUv(0, 0).setColor(color1);
@@ -69,9 +69,5 @@ public class TextureRenderer implements TargetESPRenderer {
             return state.getBlock() instanceof TransparentBlock;
         }
         return result.getType() != HitResult.Type.BLOCK;
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return (color & 0x00FFFFFF) | (Mth.clamp(alpha, 0, 255) << 24);
     }
 }

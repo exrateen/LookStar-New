@@ -93,10 +93,6 @@ public abstract class HudElement extends ClientModule {
         return this.drag;
     }
 
-    /**
-     * Элементы с меняющимся размером (стек уведомлений) разрешают коллизии
-     * постоянно, а не только во время перетаскивания.
-     */
     public boolean dynamicCollision() {
         return false;
     }

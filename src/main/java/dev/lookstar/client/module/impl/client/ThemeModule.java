@@ -10,7 +10,6 @@ import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
-import dev.lookstar.client.module.setting.impl.NumberSetting;
 import dev.lookstar.client.theme.ThemeManager;
 
 import java.awt.*;

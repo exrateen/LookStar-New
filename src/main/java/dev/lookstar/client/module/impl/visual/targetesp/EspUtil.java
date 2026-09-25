@@ -98,8 +98,4 @@ public final class EspUtil {
         buf.addVertex(m, -s, -s, s).setColor(color);
         buf.addVertex(m, -s, s, s).setColor(color);
     }
-
-    public static int withAlpha(int color, int alpha) {
-        return ColorUtil.replAlpha(color, Mth.clamp(alpha, 0, 255));
-    }
 }

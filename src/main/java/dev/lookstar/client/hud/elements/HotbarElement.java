@@ -10,6 +10,7 @@ import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.render.gui.GuiItemRenderer;
 import dev.lookstar.client.render.gui.GuiRenderer;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
@@ -65,7 +66,7 @@ public class HotbarElement extends HudElement {
         GuiRenderer.drawRoundedRect(ctx, fullX - paddingX, y - paddingY, fullWidth + paddingX * 2.0f, slot + paddingY * 2.0f, 6.0f, tint, false);
 
         if (offhandAlpha > 0.01f) {
-            GuiRenderer.drawRoundedRect(ctx, x - gap * 0.5f - 0.5f, y + 3.0f, 1.0f, slot - 6.0f, 0.0f, multAlpha(offhandAlpha), false);
+            GuiRenderer.drawRoundedRect(ctx, x - gap * 0.5f - 0.5f, y + 3.0f, 1.0f, slot - 6.0f, 0.0f, ColorUtil.withAlpha(0x22FFFFFF, offhandAlpha), false);
         }
         for (int i = 1; i < 9; i++) {
             float sx = x + i * (slot + gap);
@@ -102,14 +103,5 @@ public class HotbarElement extends HudElement {
             decorator.drawStackCount(ctx, animator.getLastOffhandStack(), offhandX, y, slot, offhandAlpha);
         }
         animator.clearOffhandStackIfHidden(offhandStack, offhandAlpha);
-    }
-
-    private static int multAlpha(float alpha) {
-        int a = Math.round(((0x22FFFFFF >>> 24) & 0xFF) * clamp(alpha));
-        return (0x22FFFFFF & 0x00FFFFFF) | (a << 24);
-    }
-
-    private static float clamp(float value) {
-        return Math.max(0.0f, Math.min(1.0f, value));
     }
 }

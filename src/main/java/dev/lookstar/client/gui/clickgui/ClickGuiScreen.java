@@ -1,5 +1,6 @@
 package dev.lookstar.client.gui.clickgui;
 
+import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.gui.TopLayerScreen;
 import dev.lookstar.client.gui.clickgui.components.ModuleTooltip;
 import dev.lookstar.client.gui.clickgui.components.SearchTextField;
@@ -11,7 +12,6 @@ import dev.lookstar.client.gui.clickgui.panel.ModuleToggleButton;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.render.gui.GuiRenderer;
-import dev.lookstar.client.render.pipeline.RayBackgroundPipeline;
 import dev.lookstar.client.util.animation.Animation;
 import dev.lookstar.client.util.animation.Easing;
 import dev.lookstar.client.util.sound.GuiSoundPlayer;
@@ -238,6 +238,13 @@ public class ClickGuiScreen extends Screen implements TopLayerScreen {
         openAnimation.reverse();
 
         GuiSoundPlayer.playGuiSound(false);
+
+        // сохраняем все изменения настроек, сделанные в гуи (слайдеры,
+        // переключатели, режимы, текст, бинды) — иначе после перезапуска
+        // некоторые настройки возвращаются к старым значениям
+        if (LookStarClient.isInitialized()) {
+            LookStarClient.getInstance().getConfigManager().saveCurrentConfig();
+        }
     }
 
     private float getScaleFactor() {

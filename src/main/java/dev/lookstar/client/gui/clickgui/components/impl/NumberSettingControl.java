@@ -1,5 +1,6 @@
 package dev.lookstar.client.gui.clickgui.components.impl;
 
+import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.gui.clickgui.components.SettingControl;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
 import dev.lookstar.client.render.gui.GuiRenderer;
@@ -34,7 +35,7 @@ public class NumberSettingControl extends SettingControl {
         if (dragging) {
             double diff = s.getMax() - s.getMin();
 
-            double pct = Math.min(1, Math.max(0, (mouseX - barX) / barW));
+            double pct = Math.clamp((mouseX - barX) / barW, 0, 1);
             s.setCurrent(s.getMin() + (pct * diff));
         }
 
@@ -60,6 +61,9 @@ public class NumberSettingControl extends SettingControl {
 
     @Override
     public void mouseReleased(double mouseX, double mouseY, int button) {
-        dragging = false;
+        if (dragging) {
+            dragging = false;
+            LookStarClient.getInstance().getConfigManager().saveCurrentConfig();
+        }
     }
 }

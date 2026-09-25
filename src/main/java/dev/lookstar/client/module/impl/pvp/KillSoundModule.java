@@ -101,14 +101,11 @@ public class KillSoundModule extends ClientModule {
         if (mc.player == null || mc.level == null) return;
 
         try {
-            String path = "death_player.kill";
-            if (soundSelect.getCurrentMode().equals("spiritvvm")) {
-                path = "death_player.kill";
-            } else if (soundSelect.getCurrentMode().equals("fears")) {
-                path = "death_player.fears";
-            } else if (soundSelect.getCurrentMode().equals("awp")) {
-                path = "death_player.awp";
-            }
+            String path = switch (soundSelect.getCurrentMode()) {
+                case "fears" -> "death_player.fears";
+                case "awp" -> "death_player.awp";
+                default -> "death_player.kill";
+            };
 
             Identifier soundId = Identifier.fromNamespaceAndPath("lookstar", path);
             SoundEvent soundEvent = SoundEvent.createVariableRangeEvent(soundId);

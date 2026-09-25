@@ -97,19 +97,14 @@ public class ElytraSwapModule extends ClientModule {
             return;
         }
 
-        boolean wearingElytra =
-                chestSlot.getItem().getItem() == Items.ELYTRA;
+        boolean wearingElytra = chestSlot.getItem().getItem() == Items.ELYTRA;
 
         if (!wearingElytra) {
 
             Slot elytra = findElytra();
 
             if (elytra != null) {
-                swapTask = new SwapTask(
-                        elytra,
-                        chestSlot,
-                        true
-                );
+                swapTask = new SwapTask(elytra, chestSlot, true);
             }
 
         } else {
@@ -117,11 +112,7 @@ public class ElytraSwapModule extends ClientModule {
             Slot armor = findChestplate();
 
             if (armor != null) {
-                swapTask = new SwapTask(
-                        armor,
-                        chestSlot,
-                        false
-                );
+                swapTask = new SwapTask(armor, chestSlot, false);
             }
         }
     }
@@ -166,12 +157,7 @@ public class ElytraSwapModule extends ClientModule {
                         return false;
                     }
 
-                    return stack.is(Items.DIAMOND_CHESTPLATE)
-                            || stack.is(Items.NETHERITE_CHESTPLATE)
-                            || stack.is(Items.IRON_CHESTPLATE)
-                            || stack.is(Items.GOLDEN_CHESTPLATE)
-                            || stack.is(Items.CHAINMAIL_CHESTPLATE)
-                            || stack.is(Items.LEATHER_CHESTPLATE);
+                    return stack.is(Items.DIAMOND_CHESTPLATE) || stack.is(Items.NETHERITE_CHESTPLATE) || stack.is(Items.IRON_CHESTPLATE) || stack.is(Items.GOLDEN_CHESTPLATE) || stack.is(Items.CHAINMAIL_CHESTPLATE) || stack.is(Items.LEATHER_CHESTPLATE);
                 })
                 .findFirst()
                 .orElse(null);

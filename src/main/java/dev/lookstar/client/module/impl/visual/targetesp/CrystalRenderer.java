@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.lookstar.client.render.LookStarRenderPipelines;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.Identifier;
@@ -44,7 +45,7 @@ public class CrystalRenderer implements TargetESPRenderer {
         rotationAngle += speedSupplier.get() * deltaTime * 0.2F;
 
         if (hurtProgress > 0) {
-            c1 = lerpRed(c1, hurtProgress);
+            c1 = ColorUtil.lerpColor(c1, 0xFFFF0000, hurtProgress);
         }
 
         EntityDimensions dims = target.getDimensions(Pose.STANDING);
@@ -134,9 +135,9 @@ public class CrystalRenderer implements TargetESPRenderer {
         for (int i = 0; i < NUM_SIDES; i++) {
             float gradientFactor = (float) i / NUM_SIDES;
             int topColor = getFaceColor(color, gradientFactor, 0);
-            drawTriangle(m, consumer, vTop, topVerts[i], topVerts[(i + 1) % NUM_SIDES], withAlpha(topColor, alpha));
+            drawTriangle(m, consumer, vTop, topVerts[i], topVerts[(i + 1) % NUM_SIDES], ColorUtil.withAlpha(topColor, alpha));
             int bottomColor = getFaceColor(color, gradientFactor, 1);
-            drawTriangle(m, consumer, vBottom, bottomVerts[(i + 1) % NUM_SIDES], bottomVerts[i], withAlpha(bottomColor, alpha));
+            drawTriangle(m, consumer, vBottom, bottomVerts[(i + 1) % NUM_SIDES], bottomVerts[i], ColorUtil.withAlpha(bottomColor, alpha));
         }
 
         for (int i = 0; i < NUM_SIDES; i++) {
@@ -146,13 +147,13 @@ public class CrystalRenderer implements TargetESPRenderer {
             Vector3f v2 = topVerts[(i + 1) % NUM_SIDES];
             Vector3f v3 = bottomVerts[i];
             Vector3f v4 = bottomVerts[(i + 1) % NUM_SIDES];
-            drawTriangle(m, consumer, v1, v2, v3, withAlpha(sideColor, alpha));
-            drawTriangle(m, consumer, v2, v4, v3, withAlpha(sideColor, alpha));
+            drawTriangle(m, consumer, v1, v2, v3, ColorUtil.withAlpha(sideColor, alpha));
+            drawTriangle(m, consumer, v2, v4, v3, ColorUtil.withAlpha(sideColor, alpha));
         }
     }
 
     private void drawGlow(PoseStack stack, VertexConsumer consumer, float x, float y, float z, float size, int color, float anim) {
-        int glowColor = withAlpha(color, (int) (anim * 60));
+        int glowColor = ColorUtil.withAlpha(color, (int) (anim * 60));
         stack.pushPose();
         stack.translate(x, y, z);
 
@@ -180,10 +181,6 @@ public class CrystalRenderer implements TargetESPRenderer {
     }
 
     private int getFaceColor(int baseColor, float gradientFactor, int faceType) {
-        int r = (baseColor >> 16) & 255;
-        int g = (baseColor >> 8) & 255;
-        int b = baseColor & 255;
-
         float brightness;
         if (faceType == 0) {
             brightness = 1.25F + gradientFactor * 0.3F;
@@ -194,10 +191,7 @@ public class CrystalRenderer implements TargetESPRenderer {
         }
         brightness *= 0.75F + 0.25F * (float) Math.sin(gradientFactor * Math.PI * 2.0);
 
-        r = Math.max(0, Math.min(255, (int) (r * brightness)));
-        g = Math.max(0, Math.min(255, (int) (g * brightness)));
-        b = Math.max(0, Math.min(255, (int) (b * brightness)));
-        return 0xFF000000 | (r << 16) | (g << 8) | b;
+        return ColorUtil.withAlpha(ColorUtil.lightenColor(baseColor, brightness), 255);
     }
 
     private void drawTriangle(Matrix4f m, VertexConsumer consumer, Vector3f v1, Vector3f v2, Vector3f v3, int color) {
@@ -209,18 +203,6 @@ public class CrystalRenderer implements TargetESPRenderer {
 
     private float smoothStepEaseInOut(float t) {
         return t < 0.5F ? 4.0F * t * t * t : 1.0F - (float) Math.pow(-2.0F * t + 2.0F, 3.0) / 2.0F;
-    }
-
-    private static int lerpRed(int color, float t) {
-        int a = (int) Mth.lerp(t, (color >> 24) & 255, 255);
-        int r = (int) Mth.lerp(t, (color >> 16) & 255, 255);
-        int g = (int) Mth.lerp(t, (color >> 8) & 255, 0);
-        int b = (int) Mth.lerp(t, color & 255, 0);
-        return (a << 24) | (r << 16) | (g << 8) | b;
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return (color & 0x00FFFFFF) | (Mth.clamp(alpha, 0, 255) << 24);
     }
 
     private record Crystal(float size) {

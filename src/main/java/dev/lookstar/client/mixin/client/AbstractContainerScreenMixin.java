@@ -22,22 +22,19 @@ public abstract class AbstractContainerScreenMixin {
 
     @Shadow
     @Nullable
-    protected Slot hoveredSlot;
+    public Slot hoveredSlot;
 
     @Shadow
-    protected int leftPos;
+    public int leftPos;
 
     @Shadow
-    protected int topPos;
+    public int topPos;
 
     @Shadow
-    protected int imageWidth;
+    public int imageWidth;
 
     @Shadow
-    protected int imageHeight;
-
-    @Unique
-    private Slot lookstar$hoveredSlot;
+    public int imageHeight;
 
     @Inject(method = "renderSlot", at = @At("HEAD"))
     private void onRenderSlot(GuiGraphics guiGraphics, Slot slot, int i, int j, CallbackInfo ci) {
@@ -55,11 +52,11 @@ public abstract class AbstractContainerScreenMixin {
 
     @Inject(method = "render", at = @At("HEAD"))
     private void onRenderStart(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        this.lookstar$hoveredSlot = null;
+        Slot lookstar$hoveredSlot = null;
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
         for (Slot slot : screen.getMenu().slots) {
             if (isPointOverSlot(slot, mouseX, mouseY)) {
-                this.lookstar$hoveredSlot = slot;
+                lookstar$hoveredSlot = slot;
                 break;
             }
         }

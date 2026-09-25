@@ -209,8 +209,7 @@ public final class KawaseBlurPipeline {
         ensureInitialized();
         ensureFramebuffers(width, height);
 
-        iterations = Math.min(Math.max(iterations, 1), MAX_ITERATIONS);
-
+        iterations = Math.clamp(iterations, 1, MAX_ITERATIONS);
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
 

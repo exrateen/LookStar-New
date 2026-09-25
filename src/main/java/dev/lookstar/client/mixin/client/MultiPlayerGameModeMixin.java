@@ -57,26 +57,6 @@ public class MultiPlayerGameModeMixin {
         LookStarClient.getInstance().getEventBus().post(event);
     }
 
-//    @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
-//    private void onAttack(Player player, Entity entity, CallbackInfo ci) {
-//        if (entity instanceof FakePlayerEntity) {
-//            ci.cancel();
-//        }
-//    }
-//    @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
-//    private void onInteract(Player player, Entity entity, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-//        if (entity instanceof FakePlayerEntity) {
-//            cir.setReturnValue(InteractionResult.PASS);
-//        }
-//    }
-//
-//    @Inject(method = "interactAt", at = @At("HEAD"), cancellable = true)
-//    private void onInteractAt(Player player, Entity entity, EntityHitResult hitResult, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-//        if (entity instanceof FakePlayerEntity) {
-//            cir.setReturnValue(InteractionResult.PASS);
-//        }
-//    }
-
     @Inject(method = "startDestroyBlock", at = @At("HEAD"), cancellable = true)
     private void onStartDestroyBlock(BlockPos blockPos, Direction direction, CallbackInfoReturnable<Boolean> cir) {
         if (postBlockDamageEvent(blockPos, direction)) {

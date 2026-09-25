@@ -6,6 +6,7 @@ import com.mojang.math.Axis;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.game.ClientTickEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
@@ -178,37 +179,20 @@ public class JumpCircleModule extends ClientModule {
 
         Matrix4f matrix = matrices.last().pose();
 
-        int color = lerpColor(color1.getColor().getRGB(), color2.getColor().getRGB(), progress);
+        int color = ColorUtil.lerpColor(color1.getColor().getRGB(), color2.getColor().getRGB(), progress);
 
         if (glow.isEnabled()) {
 
             VertexConsumer glowBuffer = immediate.getBuffer(LookStarRenderPipelines.BLOOM_ESP.apply(glowTexture));
 
-            WorldRenderQueue.texturedQuad(matrix, glowBuffer, currentSize * 1.5f, multAlpha(color, alpha * 0.4f), -0.001f);
+            WorldRenderQueue.texturedQuad(matrix, glowBuffer, currentSize * 1.5f, ColorUtil.multAlpha(color, alpha * 0.4f), -0.001f);
         }
 
         VertexConsumer circleBuffer = immediate.getBuffer(LookStarRenderPipelines.BLOOM_ESP.apply(texture));
 
-        WorldRenderQueue.texturedQuad(matrix, circleBuffer, currentSize, multAlpha(color, alpha), 0.0f);
+        WorldRenderQueue.texturedQuad(matrix, circleBuffer, currentSize, ColorUtil.multAlpha(color, alpha), 0.0f);
 
         matrices.popPose();
-    }
-
-    private int lerpColor(int c1, int c2, float t) {
-
-        int a = (int) Mth.lerp(t, (float) ((c1 >> 24) & 0xFF), (float) ((c2 >> 24) & 0xFF));
-        int r = (int) Mth.lerp(t, (float) ((c1 >> 16) & 0xFF), (float) ((c2 >> 16) & 0xFF));
-        int g = (int) Mth.lerp(t, (float) ((c1 >> 8) & 0xFF), (float) ((c2 >> 8) & 0xFF));
-        int b = (int) Mth.lerp(t, (float) (c1 & 0xFF), (float) (c2 & 0xFF));
-
-        return (a << 24) | (r << 16) | (g << 8) | b;
-    }
-
-    private int multAlpha(int color, float alpha) {
-
-        int a = (int) (((color >> 24) & 0xFF) * alpha);
-
-        return (a << 24) | (color & 0x00FFFFFF);
     }
 
     private record Circle(Vec3 pos, long startTime, float yaw) {

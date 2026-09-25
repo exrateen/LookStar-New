@@ -5,6 +5,27 @@ layout(std140) uniform uResolution { vec2 resolution; };
 layout(std140) uniform uColor { vec4 tintColor; };
 layout(std140) uniform uParams { vec4 params; };
 layout(std140) uniform uCamera { vec4 cameraData; };
+layout(std140) uniform Fog {
+    vec4 FogColor;
+    float FogEnvironmentalStart;
+    float FogEnvironmentalEnd;
+    float FogRenderDistanceStart;
+    float FogRenderDistanceEnd;
+    float FogSkyEnd;
+    float FogCloudsEnd;
+};
+
+float lookstarFogFactor() {
+    vec2 llNdc = gl_FragCoord.xy / resolution.xy * 2.0 - 1.0;
+    float llTan = tan(radians(cameraData.z) * 0.5);
+    float llAspect = resolution.x / resolution.y;
+    float llY = cos(cameraData.y) * (llNdc.y * llTan) - sin(cameraData.y);
+    float llZ = sin(cameraData.y) * (llNdc.y * llTan) + cos(cameraData.y);
+    float llX = llNdc.x * llTan * llAspect;
+    float llHoriz = sqrt(llX * llX + llZ * llZ) / max(sqrt(llX * llX + llZ * llZ + llY * llY), 0.0001);
+    float llDist = FogEnvironmentalEnd * llHoriz;
+    return clamp((llDist - FogEnvironmentalStart) / max(FogEnvironmentalEnd - FogEnvironmentalStart, 0.0001), 0.0, 1.0);
+}
 
 out vec4 fragColor;
 
@@ -88,4 +109,5 @@ void main() {
     float coverage = fullSkyAmount(skyDirection.y, amount);
 
     fragColor = vec4(clamp(shaderColor, 0.0, 1.0), coverage * clamp(params.x, 0.0, 1.0));
+    fragColor.rgb = mix(fragColor.rgb, FogColor.rgb, lookstarFogFactor() * FogColor.a);
 }

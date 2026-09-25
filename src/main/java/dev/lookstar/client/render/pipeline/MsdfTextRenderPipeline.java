@@ -17,6 +17,7 @@ import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.render.font.MsdfFont;
 import dev.lookstar.client.render.font.MsdfGlyph;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryUtil;
@@ -234,10 +235,10 @@ public class MsdfTextRenderPipeline {
     }
 
     private static void putColor(ByteBuffer buffer, int color) {
-        buffer.putFloat(((color >> 16) & 0xFF) / 255.0f);
-        buffer.putFloat(((color >> 8) & 0xFF) / 255.0f);
-        buffer.putFloat((color & 0xFF) / 255.0f);
-        buffer.putFloat(((color >> 24) & 0xFF) / 255.0f);
+        buffer.putFloat(ColorUtil.redf(color));
+        buffer.putFloat(ColorUtil.greenf(color));
+        buffer.putFloat(ColorUtil.bluef(color));
+        buffer.putFloat(ColorUtil.alphaf(color));
     }
 
     private static void render(MsdfFont font, int glyphCount) {

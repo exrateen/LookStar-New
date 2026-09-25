@@ -30,6 +30,7 @@ public class BooleanSetting extends ModuleSetting {
 
     public void setEnabled(final boolean enabled) {
         this.enabled = enabled;
+        triggerSave();
     }
 
     @Override

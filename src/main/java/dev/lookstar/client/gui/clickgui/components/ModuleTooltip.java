@@ -57,10 +57,9 @@ public class ModuleTooltip {
             float charDelay = 15f;
             float cx = x + 12;
             for (int i = 0; i < desc.length(); i++) {
-                float t = Math.max(0, Math.min(1, (textElapsed - i * charDelay) / 50f));
-                float charAlpha = t;
+                float t = Math.clamp((textElapsed - i * charDelay) / 50f, 0, 1);
                 float offsetY = (1f - t) * -8f;
-                int ca = (tc & 0xFFFFFF) | (Math.min(255, (int) (a * charAlpha)) << 24);
+                int ca = (tc & 0xFFFFFF) | (Math.min(255, (int) (a * t)) << 24);
                 char c = desc.charAt(i);
                 String cs = String.valueOf(c);
                 MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, cs, cx, y + 6 + offsetY, 7f, ca, false);

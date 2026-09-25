@@ -12,6 +12,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryUtil;
@@ -67,9 +68,9 @@ public final class RayBackgroundPipeline {
         float framebufferHeight = minecraft.getWindow().getHeight();
         float time = (System.nanoTime() - START_TIME) / 1_000_000_000.0f;
 
-        float rr = ((rayColor >> 16) & 0xFF) / 255.0f;
-        float rg = ((rayColor >> 8) & 0xFF) / 255.0f;
-        float rb = (rayColor & 0xFF) / 255.0f;
+        float rr = ColorUtil.redf(rayColor);
+        float rg = ColorUtil.greenf(rayColor);
+        float rb = ColorUtil.bluef(rayColor);
 
         ByteBuffer buffer = uniformData;
         buffer.clear();

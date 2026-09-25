@@ -77,10 +77,7 @@ public class TotemTrackerModule extends ClientModule {
         if (self) {
             msg.append(Component.literal("Вам ").withStyle(ChatFormatting.GRAY)).append(Component.literal("сбили ").withStyle(ChatFormatting.WHITE));
         } else {
-            String name = player.isInvisible()
-                    ? "Кто-то"
-                    : player.getGameProfile().name();
-
+            String name = player.isInvisible() ? "Кто-то" : player.getGameProfile().name();
             msg.append(Component.literal(name).withStyle(ChatFormatting.GOLD)).append(Component.literal(" сбил ").withStyle(ChatFormatting.GRAY));
         }
 
@@ -96,8 +93,6 @@ public class TotemTrackerModule extends ClientModule {
     }
 
     private boolean isEnchantedTotem(ItemStack stack) {
-        return !stack.isEmpty()
-                && stack.is(Items.TOTEM_OF_UNDYING)
-                && stack.isEnchanted();
+        return !stack.isEmpty() && stack.is(Items.TOTEM_OF_UNDYING) && stack.isEnchanted();
     }
 }

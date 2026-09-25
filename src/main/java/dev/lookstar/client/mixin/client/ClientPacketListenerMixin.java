@@ -42,8 +42,7 @@ public class ClientPacketListenerMixin {
     private void lookstar$onSendCommand(String command, CallbackInfo ci) {
         if (LookStarClient.getInstance().getCommandRegistry() == null) return;
 
-        String message = ChatTextFormatter.COMMAND_PREFIX + command;
-        ChatSendEvent event = new ChatSendEvent(true, message);
+        ChatSendEvent event = new ChatSendEvent(true, command);
         LookStarClient.getInstance().getEventBus().post(event);
 
         if (event.isCancelled()) {
@@ -51,9 +50,12 @@ public class ClientPacketListenerMixin {
             return;
         }
 
-        boolean handled = LookStarClient.getInstance().getCommandRegistry().handleCommand(event.getMessage());
-        if (handled) {
-            ci.cancel();
+        if (command.startsWith(ChatTextFormatter.COMMAND_PREFIX)
+                && !command.startsWith(ChatTextFormatter.COMMAND_PREFIX + "/")) {
+            boolean handled = LookStarClient.getInstance().getCommandRegistry().handleCommand(command);
+            if (handled) {
+                ci.cancel();
+            }
         }
     }
 

@@ -14,6 +14,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix4f;
@@ -62,11 +63,7 @@ public final class ClickGuiDotsPipeline {
         ByteBuffer dummyData = MemoryUtil.memAlloc(4);
         dummyData.putInt(0);
         dummyData.flip();
-        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "lookstar:clickgui_dots_dummy_vertex",
-                GpuBuffer.USAGE_VERTEX,
-                dummyData
-        );
+        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:clickgui_dots_dummy_vertex", GpuBuffer.USAGE_VERTEX, dummyData);
         MemoryUtil.memFree(dummyData);
 
         initialized = true;
@@ -109,10 +106,10 @@ public final class ClickGuiDotsPipeline {
     }
 
     private static void putColor(int color, float alphaMul) {
-        dataBuffer.putFloat(((color >> 16) & 0xFF) / 255.0f);
-        dataBuffer.putFloat(((color >> 8) & 0xFF) / 255.0f);
-        dataBuffer.putFloat((color & 0xFF) / 255.0f);
-        dataBuffer.putFloat(((color >> 24) & 0xFF) / 255.0f * alphaMul);
+        dataBuffer.putFloat(ColorUtil.redf(color));
+        dataBuffer.putFloat(ColorUtil.greenf(color));
+        dataBuffer.putFloat(ColorUtil.bluef(color));
+        dataBuffer.putFloat(ColorUtil.alphaf(color) * alphaMul);
     }
 
     private static void uploadAndDraw(RenderTarget framebuffer) {

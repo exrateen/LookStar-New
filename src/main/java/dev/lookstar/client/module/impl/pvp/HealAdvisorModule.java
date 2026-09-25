@@ -3,6 +3,7 @@ package dev.lookstar.client.module.impl.pvp;
 import com.google.common.collect.Streams;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.HudRenderEvent;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
@@ -66,7 +67,7 @@ public class HealAdvisorModule extends ClientModule {
 
     private void renderHighlight(GuiGraphics graphics, int x, int y) {
         float alpha = getBlinkAlpha();
-        int color = withAlpha(alpha);
+        int color = ColorUtil.withAlpha(HealAdvisorModule.HIGHLIGHT_COLOR, Math.round(255.0f * Mth.clamp(alpha, 0.0f, 1.0f)));
         graphics.fill(x, y, x + 16, y + 16, color);
     }
 
@@ -126,11 +127,6 @@ public class HealAdvisorModule extends ClientModule {
         long time = System.currentTimeMillis();
         float pulse = 0.5f + 0.5f * Mth.sin((time % 1000L) / 1000.0f * (float) Math.PI * 2.0f);
         return 0.2f + 0.4f * pulse;
-    }
-
-    private int withAlpha(float alpha) {
-        int a = Math.round(255.0f * Mth.clamp(alpha, 0.0f, 1.0f));
-        return (a << 24) | (HealAdvisorModule.HIGHLIGHT_COLOR & 0x00FFFFFF);
     }
 
     private boolean isPvpActive() {

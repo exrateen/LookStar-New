@@ -24,6 +24,9 @@
   "environment": "client",
   "accessWidener": "lookstar.accesswidener",
   "entrypoints": {
+    "preLaunch": [
+      "dev.lookstar.client.prelaunch.LookStarPreLaunch"
+    ],
     "client": [
       "dev.lookstar.client.LookStarClient"
     ]

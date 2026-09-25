@@ -8,11 +8,7 @@ import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 
-@ModuleMetadata(
-        name = "IRC",
-        description = "Отображение IRC чата разработчиков",
-        category = ModuleCategory.CLIENT
-)
+@ModuleMetadata(name = "IRC", description = "Отображение IRC чата разработчиков", category = ModuleCategory.CLIENT)
 public class IrcModule extends ClientModule {
 
 

@@ -62,6 +62,10 @@ public class HudCollisionResolver {
         drag.setPosition(x, y);
     }
 
+    public boolean isPositionFree(HudElement self, float x, float y) {
+        return totalHudOverlapArea(self, x, y) <= 0.0F;
+    }
+
     private HudElement findBlockingHud(HudElement self, float x, float y) {
         HudElement best = null;
         float bestArea = 0.0F;
@@ -122,6 +126,6 @@ public class HudCollisionResolver {
     }
 
     private float clamp(float value, float max) {
-        return Math.max(0.0F, Math.min(max, value));
+        return Math.clamp(value, 0.0F, max);
     }
 }

@@ -12,16 +12,6 @@ public final class ClientUserProfile {
 
     private static final Minecraft mc = Minecraft.getInstance();
 
-    /*
-     * ============================================================
-     * DISCORD ID WHITELISTS
-     * ============================================================
-     *
-     * СЮДА НУЖНО ПОСТАВИТЬ РЕАЛЬНЫЕ DISCORD USER ID.
-     *
-     * Discord ID — это не username и не global name.
-     */
-
     private static final Set<String> DISCORD_DEVELOPERS = Set.of(
             "910558811348172820", // exrateen
             "883825659598766091", // ꜱᴘɪʀɪᴛᴠᴠᴍ

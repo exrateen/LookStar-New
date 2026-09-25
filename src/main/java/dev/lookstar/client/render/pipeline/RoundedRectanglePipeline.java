@@ -12,6 +12,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryUtil;
@@ -53,8 +54,7 @@ public class RoundedRectanglePipeline {
         }
     }
 
-    public static void draw(Matrix4f matrix, float x, float y, float width, float height,
-                            float tl, float tr, float br, float bl, float z, int... colors) {
+    public static void draw(Matrix4f matrix, float x, float y, float width, float height, float tl, float tr, float br, float bl, float z, int... colors) {
         if (pipeline == null) init();
         if (pipeline == null || uniformBuffer == null || dataBuffer == null) return;
 
@@ -80,10 +80,10 @@ public class RoundedRectanglePipeline {
 
         buffer.position(112);
         for (int color : finalColors) {
-            buffer.putFloat(((color >> 16) & 0xFF) / 255.0f);
-            buffer.putFloat(((color >> 8) & 0xFF) / 255.0f);
-            buffer.putFloat((color & 0xFF) / 255.0f);
-            buffer.putFloat(((color >> 24) & 0xFF) / 255.0f);
+            buffer.putFloat(ColorUtil.redf(color));
+            buffer.putFloat(ColorUtil.greenf(color));
+            buffer.putFloat(ColorUtil.bluef(color));
+            buffer.putFloat(ColorUtil.alphaf(color));
         }
 
         buffer.flip();
@@ -160,11 +160,7 @@ public class RoundedRectanglePipeline {
     }
 
     private static int mix(int c1, int c2, float ratio) {
-        int a = (int) (((c1 >> 24) & 0xFF) * (1 - ratio) + ((c2 >> 24) & 0xFF) * ratio);
-        int r = (int) (((c1 >> 16) & 0xFF) * (1 - ratio) + ((c2 >> 16) & 0xFF) * ratio);
-        int g = (int) (((c1 >> 8) & 0xFF) * (1 - ratio) + ((c2 >> 8) & 0xFF) * ratio);
-        int b = (int) ((c1 & 0xFF) * (1 - ratio) + (c2 & 0xFF) * ratio);
-        return (a << 24) | (r << 16) | (g << 8) | b;
+        return ColorUtil.lerpColor(c1, c2, ratio);
     }
 
     public static void shutdown() {

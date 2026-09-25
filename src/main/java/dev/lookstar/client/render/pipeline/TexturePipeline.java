@@ -16,6 +16,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.AbstractTexture;
@@ -74,7 +75,6 @@ public final class TexturePipeline {
 
     private static final ArrayList<TexDraw> pendingDraws = new ArrayList<>();
 
-    // Кэш texture view — раньше view создавался и уничтожался на каждый draw
     private static final Map<GpuTexture, GpuTextureView> textureViewCache = new HashMap<>();
 
     private TexturePipeline() {
@@ -88,10 +88,7 @@ public final class TexturePipeline {
         ByteBuffer dummyData = MemoryUtil.memAlloc(4);
         dummyData.putInt(0);
         dummyData.flip();
-        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "lookstar:texture_dummy_vertex",
-                GpuBuffer.USAGE_VERTEX,
-                dummyData);
+        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:texture_dummy_vertex", GpuBuffer.USAGE_VERTEX, dummyData);
         MemoryUtil.memFree(dummyData);
 
         uniformBuffers = new GpuBuffer[UNIFORM_RING];
@@ -103,31 +100,22 @@ public final class TexturePipeline {
         GpuBuffer buf = uniformBuffers[uniformRingIndex];
         if (buf == null) {
             final int idx = uniformRingIndex;
-            buf = RenderSystem.getDevice().createBuffer(
-                    () -> "lookstar:texture_uniform_" + idx,
-                    GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
-                    BUFFER_SIZE);
+            buf = RenderSystem.getDevice().createBuffer(() -> "lookstar:texture_uniform_" + idx, GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, BUFFER_SIZE);
             uniformBuffers[uniformRingIndex] = buf;
         }
         uniformRingIndex = (uniformRingIndex + 1) % UNIFORM_RING;
         return buf;
     }
 
-    public static void drawGlowTexture(Identifier textureId, float x, float y, float width, float height,
-                                       float u0, float v0, float u1, float v1,
-                                       int[] colors, float[] radii, float smoothness, float rotation) {
+    public static void drawGlowTexture(Identifier textureId, float x, float y, float width, float height, float u0, float v0, float u1, float v1, int[] colors, float[] radii, float smoothness, float rotation) {
         queueDraw(textureId, x, y, width, height, u0, v0, u1, v1, colors, radii, smoothness, rotation, GLOW_PIPELINE);
     }
 
-    public static void drawTexture(Identifier textureId, float x, float y, float width, float height,
-                                   float u0, float v0, float u1, float v1,
-                                   int[] colors, float[] radii, float smoothness) {
+    public static void drawTexture(Identifier textureId, float x, float y, float width, float height, float u0, float v0, float u1, float v1, int[] colors, float[] radii, float smoothness) {
         drawTexture(textureId, x, y, width, height, u0, v0, u1, v1, colors, radii, smoothness, 0f);
     }
 
-    public static void drawTexture(Identifier textureId, float x, float y, float width, float height,
-                                   float u0, float v0, float u1, float v1,
-                                   int[] colors, float[] radii, float smoothness, float rotation) {
+    public static void drawTexture(Identifier textureId, float x, float y, float width, float height, float u0, float v0, float u1, float v1, int[] colors, float[] radii, float smoothness, float rotation) {
         queueDraw(textureId, x, y, width, height, u0, v0, u1, v1, colors, radii, smoothness, rotation, PIPELINE);
     }
 
@@ -144,8 +132,7 @@ public final class TexturePipeline {
         prepareUniformData(x, y, width, height, u0, v0, u1, v1, fixedScreenWidth, fixedScreenHeight, colors, radii, smoothness, rotation, GuiRenderer.currentProjection());
 
         GpuBuffer uniformBuffer = nextUniformBuffer();
-        RenderSystem.getDevice().createCommandEncoder()
-                .writeToBuffer(uniformBuffer.slice(0, dataBuffer.remaining()), dataBuffer);
+        RenderSystem.getDevice().createCommandEncoder().writeToBuffer(uniformBuffer.slice(0, dataBuffer.remaining()), dataBuffer);
 
         pendingDraws.add(new TexDraw(pipeline, getCachedTextureView(gpuTexture), uniformBuffer));
 
@@ -166,12 +153,7 @@ public final class TexturePipeline {
 
         var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
-        try (RenderPass pass = encoder.createRenderPass(
-                () -> "lookstar:texture_pass",
-                framebuffer.getColorTextureView(),
-                OptionalInt.empty(),
-                null,
-                OptionalDouble.empty())) {
+        try (RenderPass pass = encoder.createRenderPass(() -> "lookstar:texture_pass", framebuffer.getColorTextureView(), OptionalInt.empty(), null, OptionalDouble.empty())) {
 
             pass.setVertexBuffer(0, dummyVertexBuffer);
 
@@ -240,10 +222,10 @@ public final class TexturePipeline {
 
         for (int i = 0; i < 4; i++) {
             int color = i < colors.length ? colors[i] : colors[colors.length - 1];
-            float a = ((color >> 24) & 0xFF) / 255.0f;
-            float r = ((color >> 16) & 0xFF) / 255.0f;
-            float g = ((color >> 8) & 0xFF) / 255.0f;
-            float b = (color & 0xFF) / 255.0f;
+            float a = ColorUtil.alphaf(color);
+            float r = ColorUtil.redf(color);
+            float g = ColorUtil.greenf(color);
+            float b = ColorUtil.bluef(color);
 
             dataBuffer.putFloat(r);
             dataBuffer.putFloat(g);

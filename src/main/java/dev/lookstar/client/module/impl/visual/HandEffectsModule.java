@@ -3,6 +3,7 @@ package dev.lookstar.client.module.impl.visual;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.player.LocalPlayerTickEvent;
 import dev.lookstar.client.event.payload.render.HandGlowEvent;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
@@ -169,18 +170,18 @@ public class HandEffectsModule extends ClientModule {
                 int rgb1 = customColor.getColor().getRGB();
                 int rgb2 = customColor2.getColor().getRGB();
 
-                float r1 = ((rgb1 >> 16) & 0xFF) / 255f;
-                float g1 = ((rgb1 >> 8) & 0xFF) / 255f;
-                float b1 = (rgb1 & 0xFF) / 255f;
+                float r1 = ColorUtil.redf(rgb1);
+                float g1 = ColorUtil.greenf(rgb1);
+                float b1 = ColorUtil.bluef(rgb1);
 
-                float r2 = ((rgb2 >> 16) & 0xFF) / 255f;
-                float g2 = ((rgb2 >> 8) & 0xFF) / 255f;
-                float b2 = (rgb2 & 0xFF) / 255f;
+                float r2 = ColorUtil.redf(rgb2);
+                float g2 = ColorUtil.greenf(rgb2);
+                float b2 = ColorUtil.bluef(rgb2);
 
                 int rgb3 = balatroColor3.getColor().getRGB();
-                float r3 = ((rgb3 >> 16) & 0xFF) / 255f;
-                float g3 = ((rgb3 >> 8) & 0xFF) / 255f;
-                float b3 = (rgb3 & 0xFF) / 255f;
+                float r3 = ColorUtil.redf(rgb3);
+                float g3 = ColorUtil.greenf(rgb3);
+                float b3 = ColorUtil.bluef(rgb3);
 
                 String modeName = mode.getCurrentMode();
                 int modeIdx;
@@ -265,7 +266,7 @@ public class HandEffectsModule extends ClientModule {
         }
         if (colorMode.is("Rainbow")) {
             float hue = (System.currentTimeMillis() % 4000L) / 4000.0F;
-            return 0xE6000000 | (Color.HSBtoRGB(hue, 0.72F, 1F) & 0x00FFFFFF);
+            return ColorUtil.withAlpha(Color.HSBtoRGB(hue, 0.72F, 1F), 230);
         }
         return color.getColor().getRGB();
     }

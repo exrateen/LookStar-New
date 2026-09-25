@@ -8,6 +8,7 @@ import dev.lookstar.client.module.setting.ModuleSetting;
 import dev.lookstar.client.module.setting.impl.*;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.util.animation.Animation;
 import dev.lookstar.client.util.animation.Easing;
 import net.minecraft.client.Minecraft;
@@ -104,12 +105,12 @@ public class ModuleToggleButton {
         float animValue = (float) expandAnim.getOutput();
         float settingsHeight = getSettingsHeight();
 
-        int t = applyAlpha(enabled ? GRAD_ON_TOP : GRAD_OFF_TOP, searchAlpha);
-        int b = applyAlpha(enabled ? GRAD_ON_BOT : GRAD_OFF_BOT, searchAlpha);
-        int outlineColor = applyAlpha(COLOR_RECT_OUTLINE, searchAlpha);
-        int textColor = applyAlpha(TEXT_COLOR, searchAlpha);
-        int textDimColor = applyAlpha(TEXT_DIM, searchAlpha);
-        int settingsBgColor = applyAlpha(SETTING_BG, searchAlpha);
+        int t = ColorUtil.applyAlpha(enabled ? GRAD_ON_TOP : GRAD_OFF_TOP, searchAlpha);
+        int b = ColorUtil.applyAlpha(enabled ? GRAD_ON_BOT : GRAD_OFF_BOT, searchAlpha);
+        int outlineColor = ColorUtil.applyAlpha(COLOR_RECT_OUTLINE, searchAlpha);
+        int textColor = ColorUtil.applyAlpha(TEXT_COLOR, searchAlpha);
+        int textDimColor = ColorUtil.applyAlpha(TEXT_DIM, searchAlpha);
+        int settingsBgColor = ColorUtil.applyAlpha(SETTING_BG, searchAlpha);
 
         if (animValue > VISIBLE_THRESHOLD && !settingComponents.isEmpty()) {
             float settingsH = settingsHeight * animValue;
@@ -132,7 +133,7 @@ public class ModuleToggleButton {
         float textX = !settingComponents.isEmpty() ? x + 20 : x + 10;
 
         drawFittedName(context, module.getName(), textX, y + 6, toggleX - textX - 5, enabled ? textColor : textDimColor);
-        drawToggle(matrix, toggleX, y + 6, enabled);
+        drawToggle(matrix, toggleX, y + 6);
     }
 
     public float getFullHeight() {
@@ -153,19 +154,14 @@ public class ModuleToggleButton {
         return lcFilter.isEmpty() || searchName.contains(lcFilter);
     }
 
-    private int applyAlpha(int color, float alpha) {
-        int a = (int) (((color >> 24) & 255) * alpha);
-        return (color & 16777215) | (a << 24);
-    }
-
-    private void drawToggle(Matrix4f matrix, float x, float y, boolean enabled) {
+    private void drawToggle(Matrix4f matrix, float x, float y) {
         float tw = 18;
         float th = 10;
         float animOut = (float) toggleAnim.getOutput();
         int bgColor = ClickGuiStyle.mix(ClickGuiStyle.TOGGLE_OFF, ClickGuiStyle.TOGGLE_ON, animOut);
-        GuiRenderer.drawRoundedRect(matrix, x, y, tw, th, th / 2.0F, applyAlpha(bgColor, searchAlpha), false);
+        GuiRenderer.drawRoundedRect(matrix, x, y, tw, th, th / 2.0F, ColorUtil.applyAlpha(bgColor, searchAlpha), false);
         float cx = x + 2 + (tw - 10) * animOut;
-        GuiRenderer.drawRoundedRect(matrix, cx, y + 1.5F, 7, 7, 3.5F, applyAlpha(-1, searchAlpha), false);
+        GuiRenderer.drawRoundedRect(matrix, cx, y + 1.5F, 7, 7, 3.5F, ColorUtil.applyAlpha(-1, searchAlpha), false);
     }
 
     public void mouseClicked(double mouseX, double mouseY, int button) {

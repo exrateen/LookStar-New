@@ -3,6 +3,7 @@ package dev.lookstar.client.module.impl.visual.targetesp;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.lookstar.client.render.LookStarRenderPipelines;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.Identifier;
@@ -36,7 +37,7 @@ public class GhostRenderer implements TargetESPRenderer {
             stack.translate(trans.x, trans.y, trans.z);
             stack.mulPose(mc.gameRenderer.getMainCamera().rotation());
             stack.scale(0.25F, 0.25F, 0.25F);
-            int finalColor = withAlpha(lerpColor(colorA, colorB, i / 40.0F), (int) ((255 - i * 15) * alpha));
+            int finalColor = ColorUtil.withAlpha(ColorUtil.lerpColor(colorA, colorB, i / 40.0F), (int) ((255 - i * 15) * alpha));
             Matrix4f m = stack.last().pose();
             consumer.addVertex(m, -1, -1, 0).setUv(0, 0).setColor(finalColor);
             consumer.addVertex(m, -1, 1, 0).setUv(0, 1).setColor(finalColor);
@@ -44,18 +45,6 @@ public class GhostRenderer implements TargetESPRenderer {
             consumer.addVertex(m, 1, -1, 0).setUv(1, 0).setColor(finalColor);
             stack.popPose();
         }
-    }
-
-    private static int lerpColor(int c1, int c2, float t) {
-        int a = (int) Mth.lerp(t, (c1 >> 24) & 255, (c2 >> 24) & 255);
-        int r = (int) Mth.lerp(t, (c1 >> 16) & 255, (c2 >> 16) & 255);
-        int g = (int) Mth.lerp(t, (c1 >> 8) & 255, (c2 >> 8) & 255);
-        int b = (int) Mth.lerp(t, c1 & 255, c2 & 255);
-        return (a << 24) | (r << 16) | (g << 8) | b;
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return (color & 0x00FFFFFF) | (Mth.clamp(alpha, 0, 255) << 24);
     }
 
     @FunctionalInterface

@@ -15,7 +15,6 @@ public class ChatScreenMixin {
 
     @Inject(method = "render", at = @At("TAIL"))
     private void onRender(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-
         LookStarClient.getInstance().getEventBus().post(new ChatRenderEvent(graphics, mouseX, mouseY, partialTicks));
     }
 }

@@ -11,6 +11,7 @@ import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
 import dev.lookstar.client.render.world.WorldRenderQueue;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,7 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
-import java.awt.*;
+import java.awt.Color;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -48,7 +49,9 @@ public class KillEffectModule extends ClientModule {
     @SubscribeEvent
     public void onRender3D(WorldRenderEvent e) {
         if (e.getStage() != WorldRenderEvent.Stage.BEFORE_HAND) return;
-        if (mc.level == null) return;
+
+        ClientLevel level = mc.level;
+        if (level == null) return;
 
         switch (mode.getCurrentMode()) {
             case "Православный" -> renderPositions.forEach((pos, time) -> {
@@ -66,16 +69,17 @@ public class KillEffectModule extends ClientModule {
                 for (int i = 0; i < 20; i++) {
                     for (int j = 0; j < 10; j++) {
                         for (int k = 0; k < 10; k++) {
-                            mc.level.addParticle(ParticleTypes.FALLING_LAVA, pos.x + j * 0.1, pos.y + i * 0.1, pos.z + k * 0.1, 0, 0, 0);
+                            level.addParticle(ParticleTypes.FALLING_LAVA,
+                                    pos.x + j * 0.1, pos.y + i * 0.1, pos.z + k * 0.1, 0, 0, 0);
                         }
                     }
                 }
                 renderPositions.remove(pos);
             });
             case "Молния" -> renderPositions.forEach((pos, time) -> {
-                LightningBolt lightningBolt = new LightningBolt(EntityType.LIGHTNING_BOLT, mc.level);
+                LightningBolt lightningBolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
                 lightningBolt.setPos(pos.x, pos.y, pos.z);
-                mc.level.addEntity(lightningBolt);
+                level.addEntity(lightningBolt);
                 renderPositions.remove(pos);
                 lightingPositions.put(pos, System.currentTimeMillis());
             });
@@ -84,9 +88,10 @@ public class KillEffectModule extends ClientModule {
 
     @SubscribeEvent
     public void onUpdate(ClientTickEvent e) {
-        if (mc.level == null) return;
+        ClientLevel level = mc.level;
+        if (level == null) return;
 
-        for (Entity entity : mc.level.entitiesForRendering()) {
+        for (Entity entity : level.entitiesForRendering()) {
             if (!(entity instanceof Player) && !mobs.isEnabled()) continue;
             if (!(entity instanceof LivingEntity liv)) continue;
 
@@ -98,41 +103,27 @@ public class KillEffectModule extends ClientModule {
 
             Vec3 deathPos = entity.position();
 
-            boolean alreadyExists = false;
-            for (Vec3 pos : renderPositions.keySet()) {
-                if (pos.distanceToSqr(deathPos) < 1.0) {
-                    alreadyExists = true;
-                    break;
-                }
-            }
-            if (alreadyExists) continue;
-
-            for (Vec3 pos : lightingPositions.keySet()) {
-                if (pos.distanceToSqr(deathPos) < 1.0) {
-                    alreadyExists = true;
-                    break;
-                }
-            }
-            if (alreadyExists) continue;
+            if (isNear(renderPositions, deathPos) || isNear(lightingPositions, deathPos)) continue;
 
             if (playSound.isEnabled() && mode.getCurrentMode().equals("Православный"))
-                playOrthodoxSound(entity);
+                playOrthodoxSound();
 
             renderPositions.put(deathPos, System.currentTimeMillis());
         }
 
-        if (!lightingPositions.isEmpty()) {
-            lightingPositions.forEach((pos, time) -> {
-                if (System.currentTimeMillis() - time > 5000) {
-                    lightingPositions.remove(pos);
-                }
-            });
-        }
-
-        triggeredEntities.entrySet().removeIf(entry -> System.currentTimeMillis() - entry.getValue() > 5000);
+        long now = System.currentTimeMillis();
+        lightingPositions.entrySet().removeIf(entry -> now - entry.getValue() > 5000);
+        triggeredEntities.entrySet().removeIf(entry -> now - entry.getValue() > 5000);
     }
 
-    private void playOrthodoxSound(Entity entity) {
+    private boolean isNear(Map<Vec3, Long> positions, Vec3 target) {
+        for (Vec3 pos : positions.keySet()) {
+            if (pos.distanceToSqr(target) < 1.0) return true;
+        }
+        return false;
+    }
+
+    private void playOrthodoxSound() {
         try {
             Identifier soundId = Identifier.fromNamespaceAndPath("lookstar", "orthodox");
             SoundEvent soundEvent = SoundEvent.createVariableRangeEvent(soundId);

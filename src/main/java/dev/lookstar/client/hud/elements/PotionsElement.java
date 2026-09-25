@@ -49,7 +49,6 @@ public class PotionsElement extends HudElement {
         tracker.update();
 
         if (tracker.hasContent() || tracker.isChatOpen()) fade.start(); else fade.reverse();
-        drag.setHeight(tracker.getRequiredHeight());
     }
 
     @SubscribeEvent
@@ -64,43 +63,83 @@ public class PotionsElement extends HudElement {
         float x = drag.getX(), y = drag.getY();
         int a = (int) (255 * alpha);
 
-        GuiRenderer.drawRoundedRect(ctx, x, y, drag.getWidth(), drag.getHeight(), 7, ColorUtil.reAlphaInt(HudColors.BG, a), false);
-        GuiRenderer.drawOutline(ctx, x, y, drag.getWidth(), drag.getHeight(), 7, 0.5f, ColorUtil.reAlphaInt(HudColors.BORDER, a), false);
+        float offset = 25;
+        float maxW = 120f;
+        boolean firstDonatMeasure = true;
+        for (String id : tracker.getVisibleIds()) {
+            float anim = tracker.getAnimation(id);
+            if (anim <= 0.01f) continue;
+
+            boolean isDonat = id.startsWith("donat_");
+            if (isDonat && firstDonatMeasure) {
+                offset += 6 * anim;
+                firstDonatMeasure = false;
+            }
+
+            AnimatedEffectItem item = isDonat ? tracker.getDonatItem(id) : tracker.getAnimatedItem(id);
+            if (item == null) continue;
+            String name = resolveName(id, isDonat);
+            if (name == null) continue;
+
+            maxW = Math.max(maxW, TimedItemRowRenderer.measureRow(name, item.getText()));
+            offset += anim * 14;
+        }
+
+        GuiRenderer.drawRoundedRect(ctx, x, y, maxW, offset, 7, ColorUtil.reAlphaInt(HudColors.BG, a), false);
+        GuiRenderer.drawOutline(ctx, x, y, maxW, offset, 7, 0.5f, ColorUtil.reAlphaInt(HudColors.BORDER, a), false);
 
         MsdfTextRenderer.text(ctx, MsdfTextRenderer.HUDICONSNEW, "r", x + 7, y + 6, 10, ColorUtil.reAlphaInt(HudColors.ICON, a), false);
         MsdfTextRenderer.text(ctx, MsdfTextRenderer.BOLD, "Potions", x + 22, y + 7, 7, ColorUtil.reAlphaInt(HudColors.TEXT, a), false);
-        GuiRenderer.drawRoundedRect(ctx, x + 1, y + 20, drag.getWidth() - 2, 1f, 0, ColorUtil.reAlphaInt(HudColors.LINE, a), false);
+        GuiRenderer.drawRoundedRect(ctx, x + 1, y + 20, maxW - 2, 1f, 0, ColorUtil.reAlphaInt(HudColors.LINE, a), false);
 
-        float offset = 25;
-        for (String id : tracker.getActiveEffectIds()) {
-            AnimatedEffectItem item = tracker.getAnimatedItem(id);
-            if (item == null) continue;
+        float rowY = 25;
+        boolean firstDonat = true;
+        for (String id : tracker.getVisibleIds()) {
             float anim = tracker.getAnimation(id);
-            drawEffectRow(ctx, x, y + offset, id, item, a, drag.getWidth());
-            offset += rowRenderer.getRowHeight(anim);
+            if (anim <= 0.01f) continue;
+
+            boolean isDonat = id.startsWith("donat_");
+            if (isDonat && firstDonat) {
+                GuiRenderer.drawRoundedRect(ctx, x + 1, y + rowY - 2, maxW - 2, 1f, 0, ColorUtil.reAlphaInt(HudColors.LINE, a), false);
+                rowY += 6 * anim;
+                firstDonat = false;
+            }
+
+            AnimatedEffectItem item = isDonat ? tracker.getDonatItem(id) : tracker.getAnimatedItem(id);
+            if (item == null) continue;
+            String name = resolveName(id, isDonat);
+            if (name == null) continue;
+
+            int rowAlpha = (int) (a * anim);
+            if (isDonat) {
+                drawDonatRow(ctx, x, y + rowY, id, item, rowAlpha, maxW);
+            } else {
+                drawEffectRow(ctx, x, y + rowY, id, item, rowAlpha, maxW);
+            }
+            rowY += anim * 14;
         }
 
-        if (!tracker.getDonatIds().isEmpty()) {
-            GuiRenderer.drawRoundedRect(ctx, x + 1, y + offset - 3, drag.getWidth() - 2, 1f, 0, ColorUtil.reAlphaInt(HudColors.LINE, a), false);
-            offset += 4;
-            for (String id : tracker.getDonatIds()) {
-                AnimatedEffectItem item = tracker.getDonatItem(id);
-                if (item == null) continue;
-                float anim = tracker.getAnimation(id);
-                drawDonatRow(ctx, x, y + offset, id, item, a, drag.getWidth());
-                offset += rowRenderer.getRowHeight(anim);
-            }
+        drag.setWidth(maxW);
+        drag.setHeight(offset);
+    }
+
+    private String resolveName(String id, boolean isDonat) {
+        if (isDonat) {
+            PotionEffectInfo info = tracker.getDonatInfo(id.substring("donat_".length()));
+            return info != null ? info.getName() : null;
         }
+        MobEffectInstance effect = tracker.getCachedEffect(id);
+        return effect != null ? PotionEffectTracker.getEffectName(effect) : "Example";
     }
 
     private void drawEffectRow(GuiGraphics ctx, float x, float y, String id, AnimatedEffectItem item, int alpha, float elementWidth) {
+        if (alpha < 5) return;
+
         MobEffectInstance effect = tracker.getCachedEffect(id);
         int duration = (effect != null) ? effect.getDuration() : 100;
         boolean isLow = duration < 200 && duration > 0;
 
-        Identifier icon = (effect != null)
-                ? PotionEffectTracker.getEffectTexture(effect.getEffect())
-                : Identifier.withDefaultNamespace("textures/mob_effect/" + tracker.getCurrentFakeIcon() + ".png");
+        Identifier icon = (effect != null) ? PotionEffectTracker.getEffectTexture(effect.getEffect()) : Identifier.withDefaultNamespace("textures/mob_effect/" + tracker.getCurrentFakeIcon() + ".png");
 
         String name = (effect != null) ? PotionEffectTracker.getEffectName(effect) : "Example";
 
@@ -108,13 +147,14 @@ public class PotionsElement extends HudElement {
     }
 
     private void drawDonatRow(GuiGraphics ctx, float x, float y, String id, AnimatedEffectItem item, int alpha, float elementWidth) {
+        if (alpha < 5) return;
+
         PotionEffectInfo info = tracker.getDonatInfo(id.substring("donat_".length()));
         if (info == null) return;
 
         int remainingTicks = info.getRemainingTicks();
         boolean isLow = remainingTicks < 200 && remainingTicks > 0;
 
-        rowRenderer.drawTextureRow(ctx, PotionEffectTracker.getEffectTexture(info.getEffect()), info.getName(),
-                item.getText(), item.getLastText(), item.getLastAnimStart(), isLow, alpha, x, y, elementWidth);
+        rowRenderer.drawTextureRow(ctx, PotionEffectTracker.getEffectTexture(info.getEffect()), info.getName(), item.getText(), item.getLastText(), item.getLastAnimStart(), isLow, alpha, x, y, elementWidth);
     }
 }

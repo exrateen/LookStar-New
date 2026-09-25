@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.lookstar.client.LookStarClient;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
@@ -195,22 +196,22 @@ public class WingsModule extends ClientModule {
 
         VertexConsumer glowBuf = immediate.getBuffer(LookStarRenderPipelines.WING_GLOW_LAYER);
         drawWingLayerToBuffer(glowBuf, matrix, side, 1.22f,
-                setAlpha(glowColor, (int)(DEFAULT_ALPHA * 0.22f)),
-                setAlpha(glowColor, 0));
+                ColorUtil.withAlpha(glowColor, (int)(DEFAULT_ALPHA * 0.22f)),
+                ColorUtil.withAlpha(glowColor, 0));
         drawWingLayerToBuffer(glowBuf, matrix, side, 0.84f,
-                setAlpha(coreColor, (int)(DEFAULT_ALPHA * 0.26f)),
-                setAlpha(coreColor, 0));
+                ColorUtil.withAlpha(coreColor, (int)(DEFAULT_ALPHA * 0.26f)),
+                ColorUtil.withAlpha(coreColor, 0));
 
         VertexConsumer fillBuf = immediate.getBuffer(LookStarRenderPipelines.WING_FILL_LAYER);
         drawWingLayerToBuffer(fillBuf, matrix, side, 1.0f,
-                setAlpha(baseColor, DEFAULT_ALPHA),
-                setAlpha(baseColor, 10));
+                ColorUtil.withAlpha(baseColor, DEFAULT_ALPHA),
+                ColorUtil.withAlpha(baseColor, 10));
 
         VertexConsumer linesBuf = immediate.getBuffer(LookStarRenderPipelines.WING_LINES_LAYER);
         drawWingOutlineToBuffer(linesBuf, matrix, side,
-                setAlpha(outlineColor, (int)(DEFAULT_ALPHA * 0.62f)));
+                ColorUtil.withAlpha(outlineColor, (int)(DEFAULT_ALPHA * 0.62f)));
         drawWingRibsToBuffer(linesBuf, matrix, side,
-                setAlpha(glowColor, (int)(DEFAULT_ALPHA * 0.20f)));
+                ColorUtil.withAlpha(glowColor, (int)(DEFAULT_ALPHA * 0.20f)));
 
         stack.popPose();
     }
@@ -221,9 +222,9 @@ public class WingsModule extends ClientModule {
             WingPoint next = SHAPE[(i + 1) % SHAPE.length];
             vertex(buffer, matrix, 0f, 0f, rootColor);
             vertex(buffer, matrix, side * cur.x  * scale, cur.y  * scale,
-                    applyPointAlpha(edgeColor, cur.alphaMul));
+                    ColorUtil.withAlpha(edgeColor, Math.clamp((int) (ColorUtil.alpha(edgeColor) * cur.alphaMul), 0, 255)));
             vertex(buffer, matrix, side * next.x * scale, next.y * scale,
-                    applyPointAlpha(edgeColor, next.alphaMul));
+                    ColorUtil.withAlpha(edgeColor, Math.clamp((int) (ColorUtil.alpha(edgeColor) * next.alphaMul), 0, 255)));
         }
     }
 
@@ -245,29 +246,16 @@ public class WingsModule extends ClientModule {
         int[] ribIndices = {2, 4, 7, 9, 11};
         for (int idx : ribIndices) {
             WingPoint point = SHAPE[idx];
-            int rootColor = setAlpha(color, Math.max(8, (int)(alpha(color) * 0.75f)));
-            int tipColor  = applyPointAlpha(color, point.alphaMul);
+            int rootColor = ColorUtil.withAlpha(color, Math.max(8, (int)(ColorUtil.alpha(color) * 0.75f)));
+            int tipColor  = ColorUtil.withAlpha(color, Math.clamp((int) (ColorUtil.alpha(color) * point.alphaMul), 0, 255));
             vertex(buffer, matrix, 0f, 0f, rootColor);
             vertex(buffer, matrix, side * point.x * 0.96f, point.y * 0.96f, tipColor);
         }
     }
 
-    private int applyPointAlpha(int color, float multiplier) {
-        return setAlpha(color, Math.max(0, Math.min(255, (int)(alpha(color) * multiplier))));
-    }
-
-    private static int setAlpha(int color, int a) {
-        return (Mth.clamp(a, 0, 255) << 24) | (color & 0x00FFFFFF);
-    }
-
-    private static int alpha(int color) { return (color >> 24) & 0xFF; }
-    private static int red(int color)   { return (color >> 16) & 0xFF; }
-    private static int green(int color) { return (color >>  8) & 0xFF; }
-    private static int blue(int color)  { return  color        & 0xFF; }
-
     private void vertex(VertexConsumer buffer, Matrix4f matrix, float x, float y, int color) {
         buffer.addVertex(matrix, x, y, 0.0f)
-                .setColor(red(color) / 255f, green(color) / 255f, blue(color) / 255f, alpha(color) / 255f);
+                .setColor(ColorUtil.redf(color), ColorUtil.greenf(color), ColorUtil.bluef(color), ColorUtil.alphaf(color));
     }
 
 
@@ -282,7 +270,7 @@ public class WingsModule extends ClientModule {
         int g = Math.min(255, (int)(c.getGreen() * 1.25f));
         int b = Math.min(255, (int)(c.getBlue() * 1.25f));
 
-        return new Color(r, g, b, 255).getRGB();
+        return ColorUtil.rgb(r, g, b);
     }
 
     private int resolveCoreColor() {
@@ -292,7 +280,7 @@ public class WingsModule extends ClientModule {
         int g = Math.min(255, (int)(c.getGreen() * 1.5f));
         int b = Math.min(255, (int)(c.getBlue() * 1.5f));
 
-        return new Color(r, g, b, 255).getRGB();
+        return ColorUtil.rgb(r, g, b);
     }
 
     private float resolveBodyYaw(Player player, float tickDelta) {

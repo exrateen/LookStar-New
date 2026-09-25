@@ -86,10 +86,7 @@ public class BlurRenderPipeline {
         ByteBuffer dummyData = MemoryUtil.memAlloc(4);
         dummyData.putInt(0);
         dummyData.flip();
-        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "lookstar:blur_dummy_vertex",
-                GpuBuffer.USAGE_VERTEX,
-                dummyData);
+        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:blur_dummy_vertex", GpuBuffer.USAGE_VERTEX, dummyData);
         MemoryUtil.memFree(dummyData);
 
         initialized = true;
@@ -112,11 +109,7 @@ public class BlurRenderPipeline {
             copyTexture = null;
         }
 
-        copyTexture = RenderSystem.getDevice().createTexture(
-                () -> "lookstar:blur_copy",
-                GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
-                TextureFormat.RGBA8,
-                fbWidth, fbHeight, 1, 1);
+        copyTexture = RenderSystem.getDevice().createTexture(() -> "lookstar:blur_copy", GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8, fbWidth, fbHeight, 1, 1);
         copyTextureView = RenderSystem.getDevice().createTextureView(copyTexture);
 
         for (int i = 0; i < 2; i++) {
@@ -130,11 +123,7 @@ public class BlurRenderPipeline {
             }
 
             int idx = i;
-            pingPongTextures[i] = RenderSystem.getDevice().createTexture(
-                    () -> "lookstar:blur_pp_" + idx,
-                    GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT,
-                    TextureFormat.RGBA8,
-                    blurWidth, blurHeight, 1, 1);
+            pingPongTextures[i] = RenderSystem.getDevice().createTexture(() -> "lookstar:blur_pp_" + idx, GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT, TextureFormat.RGBA8, blurWidth, blurHeight, 1, 1);
             pingPongViews[i] = RenderSystem.getDevice().createTextureView(pingPongTextures[i]);
         }
 
@@ -143,8 +132,7 @@ public class BlurRenderPipeline {
         lastFrameTime = -1;
     }
 
-    public static void draw(Matrix4f matrix, float x, float y, float width, float height, float radius,
-                            float strength, float z) {
+    public static void draw(Matrix4f matrix, float x, float y, float width, float height, float radius, float strength, float z) {
         Minecraft client = Minecraft.getInstance();
         var mainTarget = client.getMainRenderTarget();
         if (mainTarget.getColorTexture() == null)
@@ -162,27 +150,17 @@ public class BlurRenderPipeline {
         boolean needsBlur = currentTime != lastFrameTime || Math.abs(strength - cachedStrength) > 0.01f;
 
         GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
-        GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms()
-                .writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
+        GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
 
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
 
         if (needsBlur) {
-            encoder.copyTextureToTexture(
-                    mainTarget.getColorTexture(),
-                    copyTexture,
-                    0, 0, 0, 0, 0,
-                    fbWidth, fbHeight);
+            encoder.copyTextureToTexture(mainTarget.getColorTexture(), copyTexture, 0, 0, 0, 0, 0, fbWidth, fbHeight);
 
             prepareBlurData(fbWidth, fbHeight, blurWidth, blurHeight, 1.0f, strength);
             encoder.writeToBuffer(uniformBuffer.slice(), dataBuffer);
 
-            try (RenderPass downsample = encoder.createRenderPass(
-                    () -> "lookstar:blur_downsample",
-                    pingPongViews[0],
-                    OptionalInt.empty(),
-                    null,
-                    OptionalDouble.empty())) {
+            try (RenderPass downsample = encoder.createRenderPass(() -> "lookstar:blur_downsample", pingPongViews[0], OptionalInt.empty(), null, OptionalDouble.empty())) {
 
                 downsample.setPipeline(PIPELINE_BLUR);
                 downsample.setVertexBuffer(0, dummyVertexBuffer);
@@ -205,12 +183,7 @@ public class BlurRenderPipeline {
                 prepareBlurData(blurWidth, blurHeight, blurWidth, blurHeight, offset, 1.0f);
                 encoder.writeToBuffer(uniformBuffer.slice(), dataBuffer);
 
-                try (RenderPass pass = encoder.createRenderPass(
-                        () -> "lookstar:blur_" + passIdx,
-                        pingPongViews[dst],
-                        OptionalInt.empty(),
-                        null,
-                        OptionalDouble.empty())) {
+                try (RenderPass pass = encoder.createRenderPass(() -> "lookstar:blur_" + passIdx, pingPongViews[dst], OptionalInt.empty(), null, OptionalDouble.empty())) {
 
                     pass.setPipeline(PIPELINE_BLUR);
                     pass.setVertexBuffer(0, dummyVertexBuffer);
@@ -235,12 +208,7 @@ public class BlurRenderPipeline {
         GpuTextureView finalDepthTexture = mainTarget.getDepthTextureView();
         if (finalColorTexture == null || finalDepthTexture == null) return;
 
-        try (RenderPass finalPass = encoder.createRenderPass(
-                () -> "lookstar:blur_final",
-                finalColorTexture,
-                OptionalInt.empty(),
-                finalDepthTexture,
-                OptionalDouble.of(1.0))) {
+        try (RenderPass finalPass = encoder.createRenderPass(() -> "lookstar:blur_final", finalColorTexture, OptionalInt.empty(), finalDepthTexture, OptionalDouble.of(1.0))) {
 
             finalPass.setPipeline(PIPELINE_FINAL);
             finalPass.setVertexBuffer(0, dummyVertexBuffer);
@@ -265,8 +233,7 @@ public class BlurRenderPipeline {
         ensureBuffer();
     }
 
-    private static void prepareFinalData(Matrix4f matrix, float x, float y, float w, float h, int fbW, int fbH,
-                                         float radius, float z) {
+    private static void prepareFinalData(Matrix4f matrix, float x, float y, float w, float h, int fbW, int fbH, float radius, float z) {
         dataBuffer.clear();
         dataBuffer.putFloat(matrix.m00()).putFloat(matrix.m01()).putFloat(matrix.m02()).putFloat(matrix.m03());
         dataBuffer.putFloat(matrix.m10()).putFloat(matrix.m11()).putFloat(matrix.m12()).putFloat(matrix.m13());
@@ -287,9 +254,7 @@ public class BlurRenderPipeline {
         if (uniformBuffer == null || uniformBuffer.size() < size) {
             if (uniformBuffer != null)
                 uniformBuffer.close();
-            uniformBuffer = RenderSystem.getDevice().createBuffer(
-                    () -> "lookstar:blur_uniform",
-                    GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, size);
+            uniformBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:blur_uniform", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, size);
         }
     }
 

@@ -82,7 +82,6 @@ public class DrawBackground implements RenderGui {
 
     @Override
     public void render(GuiGraphics context, Matrix4f projection, float mouseX, float mouseY, float delta) {
-        // мягкий отдельный прогресс: фон проявляется медленнее окна
         float globalAnim = manager.getBackgroundProgress();
         if (globalAnim <= 0.001f) return;
 
@@ -92,18 +91,14 @@ public class DrawBackground implements RenderGui {
         float shaderMouseX = GuiRenderer.mouseFixedX();
         float shaderMouseY = GuiRenderer.mouseFixedY();
 
-        // Серый фон
 
         GuiRenderer.drawHalftoneDots(screenWidth, screenHeight, shaderMouseX, shaderMouseY, globalAnim * 0.1F, ColorUtil.getColor(255), 6, 0.7F, 3, 100);
-
-        // Скан линии
         GuiRenderer.drawScanLines(screenWidth, screenHeight, globalAnim * 0.18F, ColorUtil.getColor(255), 4F, 1F, 50F, 3000F, 100F);
 
 
         int rayDark = ColorUtil.multDark(CLIENT_COLOR, 0.5F);
         GuiRenderer.drawMenuRays(globalAnim, CsGuiStyle.withAlpha(rayDark, 0.9F * globalAnim), CsGuiStyle.withAlpha(CLIENT_COLOR, 0.9F * globalAnim), 0.1F, 0.08F, 0.26F);
 
-        // Частицы
         spawnParticle(screenWidth, screenHeight);
         renderParticles(projection, globalAnim);
 

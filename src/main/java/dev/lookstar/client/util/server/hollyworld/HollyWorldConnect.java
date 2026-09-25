@@ -93,61 +93,6 @@ public final class HollyWorldConnect {
             sleep(100L);
         }
     }
-//    public static void join(String serverId) {
-//        if (mc.player == null || mc.gameMode == null) {
-//            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Игрок или взаимодействие недоступны", NotificationType.ERROR);
-//            return;
-//        }
-//
-//        String currentIp = ServerMatcher.getCurrentServerIP();
-//        boolean isHollyWorld = currentIp.toLowerCase().contains("holyworld") || currentIp.toLowerCase().contains("holly");
-//
-//        if (!isHollyWorld) {
-//            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Эта функция доступна только на сервере HollyWorld!", NotificationType.ERROR);
-//            return;
-//        }
-//
-//        String num = digits(serverId);
-//        if (num.isEmpty()) {
-//            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Не удалось определить номер анархии: " + serverId, NotificationType.ERROR);
-//            return;
-//        }
-//
-//        int anarchyNumber;
-//        try {
-//            anarchyNumber = Integer.parseInt(num);
-//        } catch (NumberFormatException e) {
-//            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Неверный номер анархии: " + num, NotificationType.ERROR);
-//            return;
-//        }
-//
-//        boolean is120 = serverId != null && serverId.toUpperCase().contains("NEW");
-//
-//        executor.execute(() -> {
-//            try {
-//                mc.setScreen(null);
-//                sleep(CLICK_DELAY_MS);
-//
-//                sendCommand("hub");
-//                sleep(HUB_WAIT_MS);
-//
-//                sendCommand("menu");
-//                sleep(MENU_WAIT_MS);
-//
-//                if (is120) {
-//                    join120(anarchyNumber);
-//                } else {
-//                    join116(anarchyNumber);
-//                }
-//
-//                LookStarClient.getInstance().getNotificationManager().post("HollyWorld", "Подключение к Анархия-" + anarchyNumber, NotificationType.INFO);
-//            } catch (InterruptedException e) {
-//                Thread.currentThread().interrupt();
-//            } catch (Exception e) {
-//                LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Сбой автоперехода: " + e.getClass().getSimpleName(), NotificationType.ERROR);
-//            }
-//        });
-//    }
 
     private static void join120(int anarchyNumber) throws InterruptedException {
         clickSlot(10);

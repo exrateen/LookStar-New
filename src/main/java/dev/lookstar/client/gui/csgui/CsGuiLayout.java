@@ -2,13 +2,6 @@ package dev.lookstar.client.gui.csgui;
 
 import net.minecraft.client.Minecraft;
 
-/**
- * Геометрия окна нового дизайна. Пересчитывается один раз за кадр
- * в {@link CsGuiManager#render} до отрисовки компонентов.
- *
- * Окно всегда полного размера; эффект открытия достигается тем,
- * что весь контент масштабируется из центра через матрицу проекции.
- */
 public final class CsGuiLayout {
     public static final float SIDEBAR_W = 122.5f;
     public static final float SETTINGS_SPLIT = 350f;

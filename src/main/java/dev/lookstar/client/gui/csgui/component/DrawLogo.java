@@ -6,7 +6,6 @@ import dev.lookstar.client.gui.csgui.CsGuiStyle;
 import dev.lookstar.client.gui.csgui.RenderGui;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import dev.lookstar.client.render.gui.GuiRenderer;
-import dev.lookstar.client.util.sound.GuiSoundPlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -53,7 +52,7 @@ public class DrawLogo implements RenderGui {
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
-        if (button != 0) return; // Только левая кнопка мыши
+        if (button != 0) return;
         long currentTime = System.currentTimeMillis();
         if (currentTime - lastClickTime < 300L) return;
         lastClickTime = currentTime;
@@ -79,19 +78,15 @@ public class DrawLogo implements RenderGui {
                 double roll = Math.random() * 100.0;
 
                 if (roll < 55.0) {
-                    // 55% шанс: ничего не происходит (тишина)
                     return;
                 }
 
                 Identifier soundId;
                 if (roll < 75.0) {
-                    // 1 трек: ровно 20% шанс (от 55 до 75)
                     soundId = Identifier.fromNamespaceAndPath("lookstar", "track_common");
                 } else if (roll < 95.0) {
-                    // 2 трек: ровно 20% шанс (от 75 до 95)
                     soundId = Identifier.fromNamespaceAndPath("lookstar", "track_rare");
                 } else {
-                    // 3 трек: ровно 5% шанс (от 95 до 100)
                     soundId = Identifier.fromNamespaceAndPath("lookstar", "track_secret");
                 }
 

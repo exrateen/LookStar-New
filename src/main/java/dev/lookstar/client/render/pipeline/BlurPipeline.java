@@ -13,6 +13,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.shader.LookStarShaders;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix4f;
@@ -25,12 +26,6 @@ import java.util.ArrayList;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
-/**
- * Рисует блюр-ректы поверх захваченного кадра (ScreenBlur) — порт BlurPipeline
- * из visauls без DrawBatcher: uniform-данные каждого ректа пишутся в свой буфер
- * из кольца, все накопленные ректы рисуются одним RenderPass (по setUniform+draw
- * на рект). Скругления, тинт и «стеклянное» искажение края — как у них.
- */
 public final class BlurPipeline {
 
 
@@ -54,9 +49,6 @@ public final class BlurPipeline {
     private static final Matrix4f TEXTURE_MATRIX = new Matrix4f();
 
     private static final int BUFFER_SIZE = 128;
-    // Кольцо uniform-буферов: один общий буфер нельзя перезаписывать несколько
-    // раз за кадр — GPU исполняет draw позже записи, и панели рисуются с чужими
-    // данными (случайно «пропадают»). Аналогично KawaseBlurPipeline (буфер на проход).
     private static final int UNIFORM_RING = 64;
 
     private static GpuBuffer[] uniformBuffers;
@@ -65,7 +57,6 @@ public final class BlurPipeline {
     private static ByteBuffer dataBuffer;
     private static boolean initialized = false;
 
-    // Накопленные блюр-ректы: uniform-данные уже загружены, осталось забиндить и нарисовать
     private static final ArrayList<GpuBuffer> pendingDraws = new ArrayList<>();
 
     private BlurPipeline() {
@@ -89,11 +80,7 @@ public final class BlurPipeline {
         ByteBuffer dummyData = MemoryUtil.memAlloc(4);
         dummyData.putInt(0);
         dummyData.flip();
-        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "lookstar:blur_vertex",
-                GpuBuffer.USAGE_VERTEX,
-                dummyData
-        );
+        dummyVertexBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:blur_vertex", GpuBuffer.USAGE_VERTEX, dummyData);
         MemoryUtil.memFree(dummyData);
 
         uniformBuffers = new GpuBuffer[UNIFORM_RING];
@@ -116,34 +103,23 @@ public final class BlurPipeline {
         return buf;
     }
 
-    public static void drawBlur(float x, float y, float width, float height,
-                                float alpha, float radius, int color) {
+    public static void drawBlur(float x, float y, float width, float height, float alpha, float radius, int color) {
         drawBlur(x, y, width, height, alpha, radius, radius, radius, radius, color);
     }
 
-    public static void drawGlassBlur(float x, float y, float width, float height,
-                                     float alpha, float radius, int tintColor,
-                                     float distortion, float waveSize, float edgeLight, float shine) {
-        drawBlur(x, y, width, height, alpha, radius, radius, radius, radius, tintColor,
-                distortion, waveSize, edgeLight, shine);
+    public static void drawGlassBlur(float x, float y, float width, float height, float alpha, float radius, int tintColor, float distortion, float waveSize, float edgeLight, float shine) {
+        drawBlur(x, y, width, height, alpha, radius, radius, radius, radius, tintColor, distortion, waveSize, edgeLight, shine);
     }
 
-    public static void drawBlur(float x, float y, float width, float height,
-                                float alpha, float radius, int color,
-                                float distortion, float waveSize, float edgeLight, float shine) {
-        drawBlur(x, y, width, height, alpha, radius, radius, radius, radius, color,
-                distortion, waveSize, edgeLight, shine);
+    public static void drawBlur(float x, float y, float width, float height, float alpha, float radius, int color, float distortion, float waveSize, float edgeLight, float shine) {
+        drawBlur(x, y, width, height, alpha, radius, radius, radius, radius, color, distortion, waveSize, edgeLight, shine);
     }
 
-    private static void drawBlur(float x, float y, float width, float height,
-                                 float alpha, float tl, float tr, float br, float bl, int color) {
+    private static void drawBlur(float x, float y, float width, float height, float alpha, float tl, float tr, float br, float bl, int color) {
         drawBlur(x, y, width, height, alpha, tl, tr, br, bl, color, 0f, 0f, 0f, 0f);
     }
 
-    private static void drawBlur(float x, float y, float width, float height,
-                                 float alpha, float tl, float tr, float br, float bl, int color,
-                                 float distortion, float waveSize, float edgeLight, float shine) {
-        // Отмечаем ДО проверки isReady — иначе захват никогда не включится
+    private static void drawBlur(float x, float y, float width, float height, float alpha, float tl, float tr, float br, float bl, int color, float distortion, float waveSize, float edgeLight, float shine) {
         ScreenBlur.markUsed();
         if (!ScreenBlur.isReady()) return;
 
@@ -161,7 +137,7 @@ public final class BlurPipeline {
         prepareUniformData(x, y, width, height,
                 fixedScreenWidth, fixedScreenHeight,
                 fbWidth, fbHeight,
-                GuiRenderer.FIXED_SCALE, alpha, radii, color,
+                alpha, radii, color,
                 distortion, waveSize, edgeLight, shine);
 
         GpuBuffer uniformBuffer = nextUniformBuffer();
@@ -169,13 +145,11 @@ public final class BlurPipeline {
                 .writeToBuffer(uniformBuffer.slice(0, dataBuffer.remaining()), dataBuffer);
         pendingDraws.add(uniformBuffer);
 
-        // Кольцо буферов не резиновое — при переполнении сбрасываем досрочно
         if (pendingDraws.size() >= UNIFORM_RING) {
             flush();
         }
     }
 
-    /** Рисует все накопленные блюр-ректы одним собственным пассом. */
     public static void flush() {
         if (pendingDraws.isEmpty()) return;
         if (!ScreenBlur.isReady()) {
@@ -195,12 +169,7 @@ public final class BlurPipeline {
                 .writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
 
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
-        try (RenderPass pass = encoder.createRenderPass(
-                () -> "lookstar:blur_pass",
-                framebuffer.getColorTextureView(),
-                OptionalInt.empty(),
-                framebuffer.getDepthTextureView(),
-                OptionalDouble.empty())) {
+        try (RenderPass pass = encoder.createRenderPass(() -> "lookstar:blur_pass", framebuffer.getColorTextureView(), OptionalInt.empty(), framebuffer.getDepthTextureView(), OptionalDouble.empty())) {
 
             pass.setPipeline(PIPELINE);
             pass.setVertexBuffer(0, dummyVertexBuffer);
@@ -217,12 +186,7 @@ public final class BlurPipeline {
         }
     }
 
-    private static void prepareUniformData(float x, float y, float width, float height,
-                                           float screenWidth, float screenHeight,
-                                           int fbWidth, int fbHeight,
-                                           float guiScale, float blurRadius,
-                                           float[] radii, int color,
-                                           float distortion, float waveSize, float edgeLight, float shine) {
+    private static void prepareUniformData(float x, float y, float width, float height, float screenWidth, float screenHeight, int fbWidth, int fbHeight, float blurRadius, float[] radii, int color, float distortion, float waveSize, float edgeLight, float shine) {
         dataBuffer.clear();
 
         dataBuffer.putFloat(x);
@@ -232,7 +196,7 @@ public final class BlurPipeline {
 
         dataBuffer.putFloat(screenWidth);
         dataBuffer.putFloat(screenHeight);
-        dataBuffer.putFloat(guiScale);
+        dataBuffer.putFloat(GuiRenderer.FIXED_SCALE);
         dataBuffer.putFloat(blurRadius);
 
         dataBuffer.putFloat(fbWidth);
@@ -245,10 +209,10 @@ public final class BlurPipeline {
         dataBuffer.putFloat(radii[2]);
         dataBuffer.putFloat(radii[3]);
 
-        float a = ((color >> 24) & 0xFF) / 255.0f;
-        float r = ((color >> 16) & 0xFF) / 255.0f;
-        float g = ((color >> 8) & 0xFF) / 255.0f;
-        float b = (color & 0xFF) / 255.0f;
+        float a = ColorUtil.alphaf(color);
+        float r = ColorUtil.redf(color);
+        float g = ColorUtil.greenf(color);
+        float b = ColorUtil.bluef(color);
         dataBuffer.putFloat(r);
         dataBuffer.putFloat(g);
         dataBuffer.putFloat(b);

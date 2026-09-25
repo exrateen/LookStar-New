@@ -331,9 +331,9 @@ public class Particle {
 
     private void renderTextured(PoseStack matrices, MultiBufferSource immediate, float relX, float relY, float relZ, float alpha, int color, float cameraYaw, float cameraPitch, float glowSize, boolean whiteCenter) {
         if (texture == null) return;
-        int r = (color >> 16) & 255;
-        int g = (color >> 8) & 255;
-        int b = color & 255;
+        int r = ColorUtil.red(color);
+        int g = ColorUtil.green(color);
+        int b = ColorUtil.blue(color);
         int a = (int) (255 * alpha);
         float tSize = size * 0.5F;
         Matrix4f base = matrices.last().pose();

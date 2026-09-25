@@ -70,11 +70,7 @@ public final class GrayscalePipeline {
         dummyVertexBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:grayscale_dummy_vertex", GpuBuffer.USAGE_VERTEX, dummyData);
         MemoryUtil.memFree(dummyData);
 
-        uniformBuffer = RenderSystem.getDevice().createBuffer(
-                () -> "lookstar:grayscale_uniform",
-                GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
-                BUFFER_SIZE
-        );
+        uniformBuffer = RenderSystem.getDevice().createBuffer(() -> "lookstar:grayscale_uniform", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, BUFFER_SIZE);
 
         initialized = true;
     }
@@ -91,12 +87,7 @@ public final class GrayscalePipeline {
             sceneTexture = null;
         }
 
-        sceneTexture = RenderSystem.getDevice().createTexture(
-                () -> "lookstar:grayscale_scene",
-                GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
-                TextureFormat.RGBA8,
-                width, height, 1, 1
-        );
+        sceneTexture = RenderSystem.getDevice().createTexture(() -> "lookstar:grayscale_scene", GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8, width, height, 1, 1);
         sceneTextureView = RenderSystem.getDevice().createTextureView(sceneTexture);
         lastWidth = width;
         lastHeight = height;
@@ -120,23 +111,17 @@ public final class GrayscalePipeline {
         dataBuffer.putFloat(client.getWindow().getWidth() / 2.0f);
         dataBuffer.putFloat(client.getWindow().getHeight() / 2.0f);
         dataBuffer.putFloat(2.0f);
-        dataBuffer.putFloat(Math.max(0f, Math.min(1f, state)));
+        dataBuffer.putFloat(Math.clamp(state, 0f, 1f));
         dataBuffer.flip();
 
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         encoder.copyTextureToTexture(framebuffer.getColorTexture(), sceneTexture, 0, 0, 0, 0, 0, width, height);
         encoder.writeToBuffer(uniformBuffer.slice(), dataBuffer);
 
-        GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms()
-                .writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
+        GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
         var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
 
-        try (RenderPass renderPass = encoder.createRenderPass(
-                () -> "lookstar:grayscale_pass",
-                framebuffer.getColorTextureView(),
-                OptionalInt.empty(),
-                framebuffer.getDepthTextureView(),
-                OptionalDouble.empty())) {
+        try (RenderPass renderPass = encoder.createRenderPass(() -> "lookstar:grayscale_pass", framebuffer.getColorTextureView(), OptionalInt.empty(), framebuffer.getDepthTextureView(), OptionalDouble.empty())) {
 
             renderPass.setPipeline(PIPELINE);
             renderPass.setVertexBuffer(0, dummyVertexBuffer);

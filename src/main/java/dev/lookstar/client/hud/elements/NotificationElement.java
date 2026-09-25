@@ -36,7 +36,6 @@ public class NotificationElement extends HudElement {
     public NotificationElement() {
         super(10, 10, 115f, HEIGHT);
         drag.setCentered(true);
-        // кламп по номиналу: рост стека вниз не должен сдвигать якорь к краю
         drag.setNominalBounds(115f, HEIGHT);
     }
 
@@ -88,9 +87,6 @@ public class NotificationElement extends HudElement {
 
         drag.setWidth(maxWidth);
 
-        // направление роста стека: вниз по умолчанию; если снизу другой
-        // HUD-элемент (TargetHUD и т.п.) или край экрана — стек растёт ВВЕРХ,
-        // якорь при этом остаётся на месте и одиночное уведомление не двигается
         int count = list.size();
         float[] slots = new float[count];
         for (int i = 0; i < count; i++) {
@@ -104,8 +100,6 @@ public class NotificationElement extends HudElement {
         }
         float totalStack = acc;
         boolean growUp = blockedBelow(maxWidth, totalStack);
-
-        float currentOffsetY = 0f;
 
         for (int i = 0; i < count; i++) {
             Notification n = list.get(i);
@@ -122,7 +116,6 @@ public class NotificationElement extends HudElement {
             float renderY = currentY + HEIGHT * (1f - anim);
 
             NotificationRenderer.render(ctx, n, centeredX, renderY, anim, width);
-            currentOffsetY += slots[i];
         }
 
         float totalHeight = list.isEmpty() ? HEIGHT : Math.max(HEIGHT, totalStack - GAP);
@@ -140,10 +133,6 @@ public class NotificationElement extends HudElement {
         }
     }
 
-    /**
-     * Стек должен расти вверх, если внизу под якорем мешает другой
-     * HUD-элемент или край экрана.
-     */
     private boolean blockedBelow(float width, float stackHeight) {
         if (stackHeight <= HEIGHT + GAP) return false;
         float boundsH = Math.max(540f, mc.getWindow().getScreenHeight() / 2f);

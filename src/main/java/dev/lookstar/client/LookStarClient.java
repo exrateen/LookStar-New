@@ -16,6 +16,7 @@ import dev.lookstar.client.service.PotionEffectService;
 import dev.lookstar.client.theme.ThemeManager;
 import dev.lookstar.client.util.events.EventManager;
 //import dev.lookstar.client.util.player.LookStarPlayerTracker;
+import dev.lookstar.client.util.player.PlayerToServerUtil;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
 import org.slf4j.Logger;
@@ -67,6 +68,7 @@ public final class LookStarClient implements ClientModInitializer {
         EventManager eventManager = new EventManager();
         IrcManager ircManager = new IrcManager();
         RpcManager rpcManager = new RpcManager();
+        PlayerToServerUtil playerToServerUtil = new PlayerToServerUtil();
 //        LookStarPlayerTracker playerTracker = new LookStarPlayerTracker();
         PotionEffectService potionEffectService = new PotionEffectService();
         GifCacheService gifStorageService = new GifCacheService();
@@ -84,6 +86,7 @@ public final class LookStarClient implements ClientModInitializer {
                 friendManager,
                 ircManager,
                 rpcManager,
+                playerToServerUtil,
 //                playerTracker,
                 potionEffectService,
                 gifStorageService,
@@ -116,6 +119,7 @@ public final class LookStarClient implements ClientModInitializer {
 
         this.services.ircManager().start();
         this.services.rpcManager().start();
+        this.services.playerToServerUtil().connectionToServer(10);
 
         LOGGER.info("{} client initialized", MOD_ID);
     }
@@ -160,6 +164,10 @@ public final class LookStarClient implements ClientModInitializer {
         return services().rpcManager();
     }
 
+    public PlayerToServerUtil getPlayerToServerUtil() {
+        return services().playerToServerUtil();
+    }
+
 //    public LookStarPlayerTracker getLookStarPlayerTracker() {
 //        return services().playerTracker();
 //    }
@@ -200,6 +208,7 @@ public final class LookStarClient implements ClientModInitializer {
             FriendManager friendManager,
             IrcManager ircManager,
             RpcManager rpcManager,
+            PlayerToServerUtil playerToServerUtil,
 //            LookStarPlayerTracker playerTracker,
             PotionEffectService potionEffectService,
             GifCacheService gifStorageService,

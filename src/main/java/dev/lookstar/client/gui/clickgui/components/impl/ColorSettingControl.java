@@ -26,10 +26,6 @@ public class ColorSettingControl extends SettingControl {
         return extended ? 116f : 16f;
     }
 
-    private float clamp(double mousePos, float start, float width) {
-        return (float) Math.min(1, Math.max(0, (mousePos - start) / width));
-    }
-
     @Override
     public void draw(GuiGraphics context, Matrix4f matrix, int mouseX, int mouseY) {
         ColorSetting s = (ColorSetting) setting;
@@ -88,14 +84,14 @@ public class ColorSettingControl extends SettingControl {
 
 
             if (draggingSB) {
-                float sat = clamp(mouseX, pX, pW);
-                float bri = 1f - clamp(mouseY, pY, pH);
+                float sat = (float) Math.clamp((mouseX - pX) / pW, 0, 1);
+                float bri = 1f - (float) Math.clamp((mouseY - pY) / pH, 0, 1);
                 s.setColor(copyAlpha(Color.getHSBColor(hsb[0], sat, bri), c.getAlpha()));
             } else if (draggingHue) {
-                float hue = clamp(mouseX, pX, pW);
+                float hue = (float) Math.clamp((mouseX - pX) / pW, 0, 1);
                 s.setColor(copyAlpha(Color.getHSBColor(hue, hsb[1], hsb[2]), c.getAlpha()));
             } else if (draggingAlpha) {
-                int nextAlpha = (int) (clamp(mouseX, pX, pW) * 255);
+                int nextAlpha = (int) ((float) Math.clamp((mouseX - pX) / pW, 0, 1) * 255);
                 s.setColor(new Color(c.getRed(), c.getGreen(), c.getBlue(), nextAlpha));
             }
         }

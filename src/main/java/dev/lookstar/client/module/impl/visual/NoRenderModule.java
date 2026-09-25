@@ -15,6 +15,7 @@ import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -54,14 +55,7 @@ public class NoRenderModule extends ClientModule {
     private int potionCounter, xpCounter, arrowCounter, itemsCounter;
 
     public NoRenderModule() {
-        addSettings(
-                fireOverlay, waterOverlay, vignette, portal,
-                hurtCam, nausea, fog,
-                items, xp, arrows, eggs, potions,
-                explosions, armorStands, weather, fireEntity, breakParticles,
-                antiTitle, bossbar, signText, noWeather, auto,
-                spawnerEntity, hotbarItemName, playerGlow
-        );
+        addSettings(fireOverlay, waterOverlay, vignette, portal, hurtCam, nausea, fog, items, xp, arrows, eggs, potions, explosions, armorStands, weather, fireEntity, breakParticles, antiTitle, bossbar, signText, noWeather, auto, spawnerEntity, hotbarItemName, playerGlow);
     }
 
     @SubscribeEvent
@@ -191,8 +185,11 @@ public class NoRenderModule extends ClientModule {
             }
         }
 
+        ClientLevel level = mc.level;
+        if (level == null) return;
+
         toRemove.forEach(id -> {
-            Entity entity = mc.level.getEntity(id);
+            Entity entity = level.getEntity(id);
             if (entity != null) entity.remove(Entity.RemovalReason.KILLED);
         });
 

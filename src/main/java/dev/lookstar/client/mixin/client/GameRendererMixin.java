@@ -8,7 +8,6 @@ import com.mojang.math.Axis;
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.event.payload.render.*;
 import dev.lookstar.client.gui.TopLayerScreen;
-import dev.lookstar.client.module.impl.pvp.AspectRatioModule;
 import dev.lookstar.client.render.hand.HandGlowRenderer;
 import dev.lookstar.client.render.hand.HandsFlameRenderer;
 import dev.lookstar.client.render.world.WorldRenderQueue;
@@ -20,7 +19,6 @@ import net.minecraft.client.gui.screens.ProgressScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
-import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 import org.joml.Quaternionf;
@@ -180,60 +178,26 @@ public abstract class GameRendererMixin {
 
         modelViewStack.popMatrix();
     }
-//    @Inject(method = "renderLevel", at = @At(value = "INVOKE_STRING", target = "Lnet/minecraft/util/profiling/ProfilerFiller;popPush(Ljava/lang/String;)V", args = "ldc=hand"))
-//    private void lookstar$hookWorldRender(DeltaTracker tickCounter, CallbackInfo ci, @Local(ordinal = 1) Matrix4f view, @Local(ordinal = 0) float tickDelta, @Local PoseStack matrixStack) {
-//        if (minecraft.level == null || minecraft.player == null) return;
-//
-//        PoseStack worldSpaceStack = new PoseStack();
-//        worldSpaceStack.mulPose(Axis.XP.rotationDegrees(mainCamera.xRot()));
-//        worldSpaceStack.mulPose(Axis.YP.rotationDegrees(mainCamera.yRot() + 180.0F));
-//
-//        GameRenderer gameRenderer = (GameRenderer) (Object) this;
-//        WorldRenderQueue.lastProjMat.set(gameRenderer.getProjectionMatrix(gameRenderer.getFov(mainCamera, tickDelta, true)));
-//        WorldRenderQueue.lastWorldSpaceMatrix.set(worldSpaceStack.last().pose());
-//
-//        WorldRenderQueue.setLastWorldSpaceEntry(matrixStack.last());
-//        WorldRenderQueue.setLastTickDelta(tickDelta);
-//        WorldRenderQueue.setLastCameraPos(mainCamera.position());
-//        WorldRenderQueue.setLastCameraRotation(new Quaternionf(mainCamera.rotation()));
-//
-//        Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
-//        modelViewStack.pushMatrix().mul(view);
-//
-//        lookstar$matrices.pushPose();
-//        HurtCameraEvent hurtEvent = new HurtCameraEvent();
-//        LookStarClient.getInstance().getEventBus().post(hurtEvent);
-//        if (!hurtEvent.isCancelled()) {
-//            bobHurt(lookstar$matrices, tickDelta);
-//        }
-//        if (minecraft.options.bobView().get()) bobView(lookstar$matrices, tickDelta);
-//
-//        Matrix4f invertedBob = new Matrix4f(lookstar$matrices.last().pose()).invert();
-//        modelViewStack.mul(invertedBob);
-//        WorldRenderQueue.lastModMat.set(RenderSystem.getModelViewMatrix());
-//        lookstar$matrices.popPose();
-//
-//        WorldRenderEvent event = new WorldRenderEvent(matrixStack, tickDelta, WorldRenderEvent.Stage.BEFORE_HAND);
-//        LookStarClient.getInstance().getEventBus().post(event);
-//        WorldRenderQueue.onWorldRender(event);
-//
-//        modelViewStack.popMatrix();
-//    }
 
     @Inject(method = "render", at = @At("HEAD"))
     private void lookstar$resetHandGlow(DeltaTracker tickCounter, boolean tick, CallbackInfo ci) {
         HandGlowRenderer.resetOverrides();
     }
 
-    @Inject(method = "render", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
-            shift = At.Shift.BEFORE))
-    public void hookRender(DeltaTracker tickCounter, boolean tick, CallbackInfo ci) {
+    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V"))
+    private void lookstar$hookRender(DeltaTracker tickCounter, boolean tick, CallbackInfo ci) {
         if (mc.screen instanceof ProgressScreen) return;
         if (!tick || mc.level == null || mc.player == null) return;
 
         LookStarClient.getInstance().getEventBus().post(new HandGlowEvent(HandGlowEvent.Stage.RENDER));
     }
+//    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V", shift = At.Shift.BEFORE))
+//    public void hookRender(DeltaTracker tickCounter, boolean tick, CallbackInfo ci) {
+//        if (mc.screen instanceof ProgressScreen) return;
+//        if (!tick || mc.level == null || mc.player == null) return;
+//
+//        LookStarClient.getInstance().getEventBus().post(new HandGlowEvent(HandGlowEvent.Stage.RENDER));
+//    }
 
     @Inject(method = "renderItemInHand", at = @At("HEAD"))
     private void lookstar$preHandGlow(float tickDelta, boolean notAffectingFov, Matrix4f viewMatrix, CallbackInfo ci) {

@@ -28,7 +28,7 @@ public class SocialLinkButton {
 
         boolean hovered = mx >= x && mx <= x + size && my >= y && my <= y + size;
 
-        hoverProgress = Math.max(0, Math.min(1, hoverProgress + (hovered ? 0.20f : -0.20f)));
+        hoverProgress = Math.clamp(hoverProgress + (hovered ? 0.20f : -0.20f), 0, 1);
 
         float expand = hoverProgress * 6.0f;
 

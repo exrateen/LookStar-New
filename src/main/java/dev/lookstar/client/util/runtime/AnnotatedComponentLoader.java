@@ -1,6 +1,6 @@
 package dev.lookstar.client.util.runtime;
 
-  import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import org.objectweb.asm.*;
 

@@ -13,18 +13,10 @@ import net.minecraft.world.item.Item;
 public class TimedItemRowRenderer {
     private static final float ROW_HEIGHT = 14f;
 
-    public void drawItemRow(GuiGraphics ctx, Item item, String name, String text, String lastText, long lastAnim, boolean isLow, int alpha, float x, float y, float elementWidth) {
+    public void drawItemRow(GuiGraphics ctx, Item item, String name, String text, String lastText, long lastAnim, boolean isLow, int iconAlpha, int alpha, float x, float y, float elementWidth) {
         if (alpha < 5) return;
 
-        GuiItemRenderer.drawItemNoDecorations(
-                ctx,
-                item.getDefaultInstance(),
-                x + 7,
-                y - 2,
-                0.65f,
-                alpha / 255f
-        );
-
+        GuiItemRenderer.drawItemNoDecorations(ctx, item.getDefaultInstance(), x + 7, y - 2, 0.65f, Math.max(0f, iconAlpha) / 255f);
         drawBody(ctx, name, text, lastText, lastAnim, isLow, alpha, x, y, elementWidth);
     }
 

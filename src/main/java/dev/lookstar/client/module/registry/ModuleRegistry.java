@@ -24,40 +24,12 @@ public class ModuleRegistry {
 
         List<ClientModule> loadedModules = new ArrayList<>();
 
-        loadedModules.addAll(
-                AnnotatedComponentLoader.loadAnnotatedInstances(
-                        LookStarClient.MOD_ID,
-                        MODULE_PACKAGE,
-                        ModuleMetadata.class,
-                        ClientModule.class,
-                        Comparator.comparingInt((ClientModule module) -> module.getCategory().ordinal())
-                                .thenComparing(ClientModule::getName, String.CASE_INSENSITIVE_ORDER)
-                                .thenComparing(module -> module.getClass().getName()),
-                        ClientModule::getName,
-                        "modules"
-                )
-        );
-
-        loadedModules.addAll(
-                AnnotatedComponentLoader.loadAnnotatedInstances(
-                        LookStarClient.MOD_ID,
-                        HUD_PACKAGE,
-                        ModuleMetadata.class,
-                        ClientModule.class,
-                        Comparator.comparingInt((ClientModule module) -> module.getCategory().ordinal())
-                                .thenComparing(ClientModule::getName, String.CASE_INSENSITIVE_ORDER)
-                                .thenComparing(module -> module.getClass().getName()),
-                        ClientModule::getName,
-                        "hud"
-                )
-        );
+        loadedModules.addAll(AnnotatedComponentLoader.loadAnnotatedInstances(LookStarClient.MOD_ID, MODULE_PACKAGE, ModuleMetadata.class, ClientModule.class, Comparator.comparingInt((ClientModule module) -> module.getCategory().ordinal()).thenComparing(ClientModule::getName, String.CASE_INSENSITIVE_ORDER).thenComparing(module -> module.getClass().getName()), ClientModule::getName, "modules"));
+        loadedModules.addAll(AnnotatedComponentLoader.loadAnnotatedInstances(LookStarClient.MOD_ID, HUD_PACKAGE, ModuleMetadata.class, ClientModule.class, Comparator.comparingInt((ClientModule module) -> module.getCategory().ordinal()).thenComparing(ClientModule::getName, String.CASE_INSENSITIVE_ORDER).thenComparing(module -> module.getClass().getName()), ClientModule::getName, "hud"));
 
         this.modules = loadedModules;
 
-        LookStarClient.LOGGER.info(
-                "Auto-discovered {} LookStar modules",
-                modules.size()
-        );
+        LookStarClient.LOGGER.info("Auto-discovered {} LookStar modules", modules.size());
     }
 
     public List<ClientModule> getModules(ModuleCategory category) {
@@ -82,7 +54,6 @@ public class ModuleRegistry {
         }
 
         for (ClientModule m : modules) {
-
             if (m.isState() && m.getRestriction().isVisible()) {
                 m.setState(false);
             }

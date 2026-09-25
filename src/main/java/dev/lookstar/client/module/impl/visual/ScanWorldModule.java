@@ -8,6 +8,7 @@ import dev.lookstar.client.event.payload.player.TotemPopEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.hud.HudColors;
 import dev.lookstar.client.module.api.ClientModule;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
@@ -20,11 +21,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.awt.Color;
 
-/**
- * Сканирующая волна по миру: кольцо, расходящееся от игрока / тотема / убитой цели.
- * Порт ScanWorld из другого клиента; композит рисуется реконструкцией мировых
- * координат из depth-буфера (ScanWorldRenderer + ScanWorldPipeline).
- */
 @ModuleMetadata(name = "ScanWorld", description = "Сканирующая волна по миру", category = ModuleCategory.VISUAL)
 public class ScanWorldModule extends ClientModule {
 
@@ -40,7 +36,6 @@ public class ScanWorldModule extends ClientModule {
     private final NumberSetting width = new NumberSetting("Ширина", 1, 10, 32);
     private final NumberSetting maxRadius = new NumberSetting("Радиус", 10, 80, 256);
 
-    /** Смерть засчитывается как килл, если цель атакована не раньше чем за это окно. */
     private static final long KILL_WINDOW_MS = 6500L;
 
     private final ScanWorldRenderer renderer = new ScanWorldRenderer();
@@ -80,7 +75,6 @@ public class ScanWorldModule extends ClientModule {
         if (event.getStage() != LocalPlayerTickEvent.Stage.PRE) return;
         if (mc.player == null || mc.level == null) return;
 
-        // килл: атакованная цель умерла в пределах окна после атаки
         if (lastTarget != null) {
             boolean dead = lastTarget.isDeadOrDying() || lastTarget.isRemoved();
             if (dead) {
@@ -127,59 +121,13 @@ public class ScanWorldModule extends ClientModule {
 
         int col = getColor();
 
-        int r = (col >> 16) & 0xFF;
-        int g = (col >> 8) & 0xFF;
-        int b = col & 0xFF;
+        int r = ColorUtil.red(col);
+        int g = ColorUtil.green(col);
+        int b = ColorUtil.blue(col);
 
-        renderer.render(event.getPositionMatrix(), event.getProjectionMatrix(),
-                duration.getValue(),
-                width.getValue(),
-                maxRadius.getValue(),
-                0.25f,
-                new Color(r, g, b, 90),
-                new Color(r, g, b, 90),
-                new Color(r, g, b, 180),
-                new Color(r, g, b, 90)
-        );
+        renderer.render(event.getPositionMatrix(), event.getProjectionMatrix(), duration.getValue(), width.getValue(), maxRadius.getValue(), 0.25f, new Color(r, g, b, 90), new Color(r, g, b, 90), new Color(r, g, b, 180), new Color(r, g, b, 90));
     }
 
-    private float getZoomCompensation(float normalFov, float zoomedFov) {
-        float normalHalfFov = (float) Math.toRadians(normalFov * 0.5f);
-        float zoomedHalfFov = (float) Math.toRadians(zoomedFov * 0.5f);
-
-        float normalTan = (float) Math.tan(normalHalfFov);
-        float zoomedTan = (float) Math.tan(zoomedHalfFov);
-
-        if (normalTan <= 0.0001f) {
-            return 1.0f;
-        }
-
-        return zoomedTan / normalTan;
-    }
-//    @SubscribeEvent
-//    public void onWorldRender(WorldRenderEvent event) {
-//        if (event.getStage() != WorldRenderEvent.Stage.AFTER_LEVEL) return;
-//        if (mc.player == null || mc.level == null) return;
-//        if (event.getPositionMatrix() == null || event.getProjectionMatrix() == null) return;
-//
-//        int col = getColor();
-//        int r = (col >> 16) & 0xFF;
-//        int g = (col >> 8) & 0xFF;
-//        int b = col & 0xFF;
-//
-//        renderer.render(
-//                event.getPositionMatrix(),
-//                event.getProjectionMatrix(),
-//                duration.getValue(),
-//                width.getValue(),
-//                maxRadius.getValue(),
-//                0.25f,
-//                new Color(r, g, b, 90),
-//                new Color(r, g, b, 90),
-//                new Color(r, g, b, 180),
-//                new Color(r, g, b, 90)
-//        );
-//    }
 
     private int getColor() {
         if (typeColor.is("Тема")) {

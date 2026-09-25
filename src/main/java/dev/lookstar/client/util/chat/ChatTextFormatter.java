@@ -4,6 +4,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import dev.lookstar.client.util.color.ColorUtil;
 
 import java.awt.*;
 
@@ -25,11 +26,7 @@ public class ChatTextFormatter {
         for (int i = 0; i < length; i++) {
             float ratio = length > 1 ? (float) i / (float) (length - 1) : 1;
 
-            int r = (int) (startColor.getRed() * (1 - ratio) + endColor.getRed() * ratio);
-            int g = (int) (startColor.getGreen() * (1 - ratio) + endColor.getGreen() * ratio);
-            int b = (int) (startColor.getBlue() * (1 - ratio) + endColor.getBlue() * ratio);
-
-            Style style = Style.EMPTY.withColor(TextColor.fromRgb(new Color(r, g, b).getRGB())).withBold(true);
+            Style style = Style.EMPTY.withColor(TextColor.fromRgb(ColorUtil.withAlpha(ColorUtil.lerpColor(startColor.getRGB(), endColor.getRGB(), ratio), 255))).withBold(true);
 
             result.append(Component.literal(String.valueOf(text.charAt(i))).setStyle(style));
         }

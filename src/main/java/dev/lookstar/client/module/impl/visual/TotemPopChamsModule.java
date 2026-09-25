@@ -17,8 +17,8 @@ import dev.lookstar.client.render.LookStarRenderPipelines;
 import dev.lookstar.client.render.chams.ChamsBodyPart;
 import dev.lookstar.client.render.chams.ChamsCapturedPlayer;
 import dev.lookstar.client.render.chams.ChamsRenderer;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -118,7 +118,7 @@ public class TotemPopChamsModule extends ClientModule {
 
             VertexConsumer buffer = immediate.getBuffer(LookStarRenderPipelines.TRANSLUCENT_ENTITY_HIGHLIGHT);
 
-            int color = alphaColor(filledColor.getColor().getRGB(), alpha(player, delta));
+            int color = ColorUtil.withAlpha(filledColor.getColor().getRGB(), (int) (ColorUtil.alpha(filledColor.getColor().getRGB()) * alpha(player, delta)));
 
             player.model.renderToBuffer(matrices, buffer, LIGHT, OverlayTexture.NO_OVERLAY, color);
 
@@ -131,7 +131,7 @@ public class TotemPopChamsModule extends ClientModule {
 
             VertexConsumer buffer = immediate.getBuffer(LookStarRenderPipelines.WIREFRAME);
 
-            int color = alphaColor(wireframeColor.getColor().getRGB(), alpha(player, delta));
+            int color = ColorUtil.withAlpha(wireframeColor.getColor().getRGB(), (int) (ColorUtil.alpha(wireframeColor.getColor().getRGB()) * alpha(player, delta)));
 
             for (ChamsBodyPart part : ChamsBodyPart.values()) {
                 renderWireframePart(player.model, part, matrices, buffer, color, wireframeThickness.getValue());

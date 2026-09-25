@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.lookstar.client.event.SubscribeEvent;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.event.payload.player.PlayerAttackEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
@@ -113,7 +114,7 @@ public class HitBubblesModule extends ClientModule {
             matrices.mulPose(Axis.ZP.rotationDegrees(rotation));
 
             Matrix4f matrix = matrices.last().pose();
-            int colorInt = multiplyAlpha(color.getColor().getRGB(), alpha);
+            int colorInt = ColorUtil.multAlpha(color.getColor().getRGB(), alpha);
 
             WorldRenderQueue.texturedQuad(matrix, buffer, currentSize, colorInt);
 
@@ -131,11 +132,6 @@ public class HitBubblesModule extends ClientModule {
             default -> "textures/effects/rings/lookstar_ring.png";
         };
         return Identifier.fromNamespaceAndPath("lookstar", path);
-    }
-
-    private int multiplyAlpha(int color, float alpha) {
-        int a = (int) (((color >> 24) & 0xFF) * alpha);
-        return (a << 24) | (color & 0x00FFFFFF);
     }
 
     private static class Bubble {

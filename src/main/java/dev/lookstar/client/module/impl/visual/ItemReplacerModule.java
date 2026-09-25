@@ -8,6 +8,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.lookstar.client.module.api.ClientModule;
+import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
@@ -404,7 +405,7 @@ public class ItemReplacerModule extends ClientModule {
                 NativeImage image = NativeImage.read(Minecraft.getInstance().getResourceManager().open(id));
                 for (int y = 0; y < image.getHeight(); y++)
                     for (int x = 0; x < image.getWidth(); x++)
-                        if (((image.getPixel(x, y) >> 24) & 0xFF) > 0 && ((image.getPixel(x, y) >> 24) & 0xFF) < 255)
+                        if (ColorUtil.alpha(image.getPixel(x, y)) > 0 && ColorUtil.alpha(image.getPixel(x, y)) < 255)
                             return true;
             } catch (Exception ignored) {}
             return false;

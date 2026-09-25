@@ -17,6 +17,7 @@ import dev.lookstar.client.render.LookStarRenderPipelines;
 import dev.lookstar.client.render.chams.ChamsBodyPart;
 import dev.lookstar.client.render.chams.ChamsCapturedPlayer;
 import dev.lookstar.client.render.chams.ChamsRenderer;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -231,7 +232,7 @@ public class JumpChamsModule extends ClientModule {
 
             final VertexConsumer buffer = immediate.getBuffer(LookStarRenderPipelines.TRANSLUCENT_ENTITY_HIGHLIGHT);
 
-            final int color = alphaColor(state.filledColorState, state.alpha);
+            final int color = ColorUtil.withAlpha(state.filledColorState, (int) (ColorUtil.alpha(state.filledColorState) * state.alpha));
 
             if (!state.disperseState) {
                 model.renderToBuffer(matrices, buffer, LIGHT, OverlayTexture.NO_OVERLAY, color);
@@ -266,7 +267,7 @@ public class JumpChamsModule extends ClientModule {
 
             final VertexConsumer buffer = immediate.getBuffer(LookStarRenderPipelines.WIREFRAME);
 
-            final int color = alphaColor(state.wireframeColorState, state.alpha);
+            final int color = ColorUtil.withAlpha(state.wireframeColorState, (int) (ColorUtil.alpha(state.wireframeColorState) * state.alpha));
 
             for (final ChamsBodyPart part : ChamsBodyPart.values()) {
 

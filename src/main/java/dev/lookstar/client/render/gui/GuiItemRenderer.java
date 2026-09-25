@@ -25,20 +25,10 @@ public final class GuiItemRenderer {
         return true;
     }
 
-    public static void drawItem(ItemStack stack,
-                                float x,
-                                float y,
-                                float scale,
-                                float alpha) {
+    public static void drawItem(ItemStack stack, float x, float y, float scale, float alpha) {
     }
 
-    public static void drawItemWithContext(GuiGraphics gui,
-                                           ItemStack stack,
-                                           float x,
-                                           float y,
-                                           float scale,
-                                           float alpha) {
-
+    public static void drawItemWithContext(GuiGraphics gui, ItemStack stack, float x, float y, float scale, float alpha) {
         if (stack.isEmpty() || alpha <= 0.01f)
             return;
 
@@ -51,10 +41,7 @@ public final class GuiItemRenderer {
 
         pose.pushMatrix();
 
-        pose.translate(
-                (x + size * 0.5f) * compensation,
-                (y + size * 0.5f) * compensation
-        );
+        pose.translate((x + size * 0.5f) * compensation, (y + size * 0.5f) * compensation);
 
         pose.scale(finalScale, finalScale);
         pose.translate(-8.0f, -8.0f);
@@ -65,13 +52,7 @@ public final class GuiItemRenderer {
         pose.popMatrix();
     }
 
-    public static void drawItemNoDecorations(GuiGraphics gui,
-                                             ItemStack stack,
-                                             float x,
-                                             float y,
-                                             float scale,
-                                             float alpha) {
-
+    public static void drawItemNoDecorations(GuiGraphics gui, ItemStack stack, float x, float y, float scale, float alpha) {
         if (stack.isEmpty() || alpha <= 0.01f)
             return;
 
@@ -84,10 +65,7 @@ public final class GuiItemRenderer {
 
         pose.pushMatrix();
 
-        pose.translate(
-                (x + size * 0.5f) * compensation,
-                (y + size * 0.5f) * compensation
-        );
+        pose.translate((x + size * 0.5f) * compensation, (y + size * 0.5f) * compensation);
 
         pose.scale(finalScale, finalScale);
         pose.translate(-8.0f, -8.0f);
@@ -97,12 +75,7 @@ public final class GuiItemRenderer {
         pose.popMatrix();
     }
 
-    public static void drawItem(GuiGraphics gui,
-                                ItemStack stack,
-                                float x,
-                                float y,
-                                float scale,
-                                float alpha) {
+    public static void drawItem(GuiGraphics gui, ItemStack stack, float x, float y, float scale, float alpha) {
         drawItemWithContext(gui, stack, x, y, scale, alpha);
     }
 }

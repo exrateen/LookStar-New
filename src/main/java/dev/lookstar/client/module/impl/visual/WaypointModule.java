@@ -1,22 +1,19 @@
 package dev.lookstar.client.module.impl.visual;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
+import dev.lookstar.client.render.font.MsdfTextRenderer;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.world.WorldRenderQueue;
-import dev.lookstar.client.render.font.MsdfTextRenderer;
 import net.minecraft.client.Camera;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.joml.Vector4f;
 
 import java.awt.*;
-
 
 @ModuleMetadata(name = "Waypoint", description = "Показывает GPS-точку и направление до заданных координат", category = ModuleCategory.VISUAL)
 public class WaypointModule extends ClientModule {
@@ -26,17 +23,19 @@ public class WaypointModule extends ClientModule {
 
     @SubscribeEvent
     public void onRender3D(WorldRenderEvent e) {
-        if (e.getStage() != WorldRenderEvent.Stage.BEFORE_HAND) return;
-        if (targetPos == null || mc.player == null || mc.level == null) return;
+        if (e.getStage() != WorldRenderEvent.Stage.BEFORE_HAND)
+            return;
 
-        PoseStack matrices = e.getStack();
+        if (targetPos == null || mc.player == null || mc.level == null)
+            return;
+
         Camera camera = mc.gameRenderer.getMainCamera();
+
         Vec3 camPos = camera.position();
 
         double dist = mc.player.getPosition(e.getPartialTicks()).distanceTo(targetPos);
-        String text = String.format("%s [%.1f m]", targetName, dist);
 
-        matrices.pushPose();
+        String text = String.format("%s [%.1f m]", targetName, dist);
 
         double x = targetPos.x - camPos.x;
         double y = targetPos.y - camPos.y + 2.5;
@@ -44,33 +43,64 @@ public class WaypointModule extends ClientModule {
 
         if (dist > 100.0) {
             double multiplier = 100.0 / dist;
+
             x *= multiplier;
             y *= multiplier;
             z *= multiplier;
         }
 
-        matrices.translate((float) x, (float) y, (float) z);
 
-        matrices.mulPose(Axis.YP.rotationDegrees(-camera.yRot()));
-        matrices.mulPose(Axis.XP.rotationDegrees(camera.xRot()));
+        Matrix4f worldMatrix = new Matrix4f(WorldRenderQueue.lastModMat);
 
-        float scale = (float) Mth.clamp(dist * 0.015f, 0.03f, 0.5f);
-        matrices.scale(-scale, -scale, scale);
+        Vector4f pos = new Vector4f((float) x, (float) y, (float) z, 1.0f);
 
-        Matrix4f modelMatrix = new Matrix4f(matrices.last().pose());
-        Matrix4f combined = new Matrix4f(WorldRenderQueue.lastProjMat).mul(WorldRenderQueue.lastModMat).mul(modelMatrix);
+        pos.mul(worldMatrix);
 
-        float fontSize = 7f;
+        pos.mul(new Matrix4f(WorldRenderQueue.lastProjMat));
+
+        if (pos.w <= 0.001f)
+            return;
+
+
+        float ndcX = pos.x / pos.w;
+        float ndcY = pos.y / pos.w;
+
+        if (Float.isNaN(ndcX) || Float.isNaN(ndcY))
+            return;
+
+        float screenWidth = GuiRenderer.getFixedScaledWidth();
+        float screenHeight = GuiRenderer.getFixedScaledHeight();
+
+        float screenX = (ndcX * 0.5f + 0.5f) * screenWidth;
+
+        float screenY = (1.0f - (ndcY * 0.5f + 0.5f)) * screenHeight;
+
+
+        float fontSize = 7.0f;
+
         float width = MsdfTextRenderer.width(text, fontSize);
-        float h = MsdfTextRenderer.height(fontSize);
-        float padding = 2.5f;
+        float height = MsdfTextRenderer.height(fontSize);
 
-        int bgColor = new Color(0, 0, 0, 180).getRGB();
-        GuiRenderer.drawRoundedRect(combined, -width / 2f - padding, -padding, width + padding * 2f, h + padding * 2f, 2f, false, bgColor);
+        float padding = 2.5f;
+        float radius = 2.0f;
+
+        float rectX = screenX - width / 2.0f - padding;
+        float rectY = screenY - padding;
+
+        float rectWidth = width + padding * 2.0f;
+        float rectHeight = height + padding * 2.0f;
+
+
+        Matrix4f guiProjection = GuiRenderer.createProjection();
+
+
+
+        int bgColor = new Color(0, 0, 0, 255).getRGB();
+
+        GuiRenderer.drawRoundedRect(guiProjection, rectX, rectY, rectWidth, rectHeight, radius, bgColor, false);
 
         int textColor = new Color(0, 255, 255, 255).getRGB();
-        MsdfTextRenderer.text(combined, text, -width / 2f, 0f, fontSize, textColor);
 
-        matrices.popPose();
+        MsdfTextRenderer.text(guiProjection, text, screenX - width / 2.0f, screenY, fontSize, textColor);
     }
 }

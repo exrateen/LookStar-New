@@ -2,20 +2,19 @@ package dev.lookstar.client.module.impl.visual;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.render.BlockOutlineEvent;
 import dev.lookstar.client.event.payload.render.WorldRenderEvent;
 import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
-import dev.lookstar.client.module.impl.pvp.AspectRatioModule;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.module.setting.impl.ColorSetting;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
 import dev.lookstar.client.render.blockoutline.BlockOutlineRenderer;
 import dev.lookstar.client.render.world.WorldRenderQueue;
+import dev.lookstar.client.util.animation.AnimationMath;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
@@ -59,8 +58,7 @@ public class BlockOutlineModule extends ClientModule {
             if (event.getStage() != WorldRenderEvent.Stage.AFTER_LEVEL) return;
         }
 
-        if (mc.level == null || mc.hitResult == null
-                || mc.hitResult.getType() != HitResult.Type.BLOCK) {
+        if (mc.level == null || mc.hitResult == null || mc.hitResult.getType() != HitResult.Type.BLOCK) {
 
             firstSelection = true;
             lastPos = null;
@@ -93,17 +91,8 @@ public class BlockOutlineModule extends ClientModule {
         if (mode.is("Ванилла")) {
             renderVanilla(matrices, shape, cameraPos, c);
         } else {
-            renderShader(
-                    event.getWorldProjectionMatrix(),
-                    cameraPos,
-                    c
-            );
+            renderShader(event.getWorldProjectionMatrix(), cameraPos, c);
         }
-//        if (mode.is("Ванилла")) {
-//            renderVanilla(matrices, shape, cameraPos, c);
-//        } else {
-//            renderShader(targetPos.getBottomCenter(), cameraPos, c, camera);
-//        }
     }
 
     @SubscribeEvent
@@ -122,9 +111,9 @@ public class BlockOutlineModule extends ClientModule {
                 animZ = targetPos.getZ();
                 firstSelection = false;
             } else {
-                animX = lerp(animX, targetPos.getX(), frameSpeed);
-                animY = lerp(animY, targetPos.getY(), frameSpeed);
-                animZ = lerp(animZ, targetPos.getZ(), frameSpeed);
+                animX = AnimationMath.lerp((float) animX, (float) targetPos.getX(), (float) frameSpeed);
+                animY = AnimationMath.lerp((float) animY, (float) targetPos.getY(), (float) frameSpeed);
+                animZ = AnimationMath.lerp((float) animZ, (float) targetPos.getZ(), (float) frameSpeed);
             }
         } else {
             animX = targetPos.getX();
@@ -176,9 +165,7 @@ public class BlockOutlineModule extends ClientModule {
             default -> BlockOutlineRenderer.PLASMA;
         };
 
-        float alpha = fill.isEnabled()
-                ? (fillAlpha.getValue() / 255.0f) * 1.5f
-                : 0.0f;
+        float alpha = fill.isEnabled() ? (fillAlpha.getValue() / 255.0f) * 1.5f : 0.0f;
 
         if (fill.isEnabled() && alpha < 0.2f) {
             alpha = 0.2f;
@@ -196,28 +183,6 @@ public class BlockOutlineModule extends ClientModule {
                 alpha
         );
     }
-//    private void renderShader(Vec3 animatedPos, Vec3 camPos, Color c, Camera camera) {
-//        Matrix4f matrix = new Matrix4f(WorldRenderQueue.lastProjMat);
-//        matrix.mul(WorldRenderQueue.lastWorldSpaceMatrix);
-//
-//        var pipeline = switch (shaderType.getCurrentMode()) {
-//            case "Nebula" -> BlockOutlineRenderer.NEBULA;
-//            case "Starfield" -> BlockOutlineRenderer.STARFIELD;
-//            case "Cobweb" -> BlockOutlineRenderer.COBWEB;
-//            case "Solid" -> BlockOutlineRenderer.SOLID;
-//            default -> BlockOutlineRenderer.PLASMA;
-//        };
-//
-//        float alpha = (fill.isEnabled()) ? (fillAlpha.getValue() / 255.0f) * 1.5f : 0.0f;
-//
-//        if (fill.isEnabled() && alpha < 0.2f) {
-//            alpha = 0.2f;
-//        }
-//
-//        Vec3 smoothPos = new Vec3(animX, animY, animZ);
-//
-//        BlockOutlineRenderer.render(pipeline, smoothPos, lastPos, matrix, camPos, c.getRGB(), alpha);
-//    }
 
     private void drawOutline(Matrix4f mat, VertexConsumer vc, float x1, float y1, float z1, float x2, float y2, float z2, float r, float g, float b, float a) {
         float lw = 0.004f;
@@ -244,8 +209,4 @@ public class BlockOutlineModule extends ClientModule {
         WorldRenderQueue.quad(vc, mat, x2, y1, z1, x2, y2, z1, x2, y2, z2, x2, y1, z2, r, g, b, a);
     }
 
-
-    private double lerp(double start, double end, double delta) {
-        return start + (end - start) * delta;
-    }
 }

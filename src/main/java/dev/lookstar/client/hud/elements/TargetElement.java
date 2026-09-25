@@ -100,7 +100,7 @@ public class TargetElement extends HudElement {
 
     private void renderHealthBar(GuiGraphics context, float x, float y, float width, int alpha) {
         GuiRenderer.drawRoundedRect(context, x, y, width, 6f, 3f, ColorUtil.reAlphaInt(HudColors.BAR_BG, (int)(180 * (alpha / 255f))), false);
-        float healthPercent = Math.max(0.0f, Math.min(1.0f, tracker.getDisplayedHealth() / tracker.getMaxTargetHealth()));
+        float healthPercent = Math.clamp(tracker.getDisplayedHealth() / tracker.getMaxTargetHealth(), 0.0f, 1.0f);
         if (width * healthPercent > 1.0f) {
             GuiRenderer.drawRoundedRect(context, x, y, width * healthPercent, 6f, 3f, false, ColorUtil.reAlphaInt(HudColors.BAR_BOTTOM, alpha), ColorUtil.reAlphaInt(HudColors.BAR_TOP, alpha), ColorUtil.reAlphaInt(HudColors.BAR_TOP, alpha), ColorUtil.reAlphaInt(HudColors.BAR_BOTTOM, alpha));
         }

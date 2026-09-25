@@ -1,11 +1,10 @@
 package dev.lookstar.client.gui.csgui;
 
+import dev.lookstar.client.util.color.ColorUtil;
+
 import java.awt.*;
 
 public class CsGuiStyle {
-
-
-
 
     public static final int COLOR_BG = new Color(19, 17, 17, 255).getRGB();
     public static final int COLOR_OUTLINE = new Color(38, 33, 33, 255).getRGB();
@@ -44,7 +43,6 @@ public class CsGuiStyle {
     public static final int COL_SEARCH_BG = new Color(32, 32, 38).getRGB();
     public static final int COL_BUTTON_BG = new Color(32, 32, 38).getRGB();
 
-    // ── Палитра нового дизайна (порт GuiNewTestModule от exrateen) ──
     public static final int COL_DESIGN_BG = new Color(19, 17, 17).getRGB();
     public static final int COL_DESIGN_OUTLINE = new Color(38, 33, 33).getRGB();
     public static final int COL_DESIGN_SIDEBAR = new Color(19, 17, 31).getRGB();
@@ -54,16 +52,14 @@ public class CsGuiStyle {
     public static final int COL_DESIGN_LOGO_TEXT = new Color(200, 195, 200).getRGB();
 
     public static int withAlpha(int color, float alpha) {
-        int a = (int) (Math.max(0f, Math.min(1f, alpha)) * 255f);
-        return (color & 0x00FFFFFF) | (a << 24);
+        return ColorUtil.withAlpha(color, (int) (Math.clamp(alpha, 0f, 1f) * 255f));
+    }
+
+    public static int withAlpha(int color, int alpha) {
+        return withAlpha(color, (float) alpha);
     }
 
     public static int lerpColor(int from, int to, float t) {
-        t = Math.max(0f, Math.min(1f, t));
-        int a = (int) (((from >>> 24) & 0xFF) + (((to >>> 24) & 0xFF) - ((from >>> 24) & 0xFF)) * t);
-        int r = (int) (((from >> 16) & 0xFF) + (((to >> 16) & 0xFF) - ((from >> 16) & 0xFF)) * t);
-        int g = (int) (((from >> 8) & 0xFF) + (((to >> 8) & 0xFF) - ((from >> 8) & 0xFF)) * t);
-        int b = (int) ((from & 0xFF) + ((to & 0xFF) - (from & 0xFF)) * t);
-        return (a << 24) | (r << 16) | (g << 8) | b;
+        return ColorUtil.lerpColor(from, to, Math.clamp(t, 0f, 1f));
     }
 }

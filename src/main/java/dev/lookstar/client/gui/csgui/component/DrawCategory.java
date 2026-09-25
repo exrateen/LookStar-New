@@ -8,6 +8,7 @@ import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.util.animation.AnimationMath;
+import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 
@@ -37,9 +38,6 @@ public class DrawCategory implements RenderGui {
         float h = 445f / 2f;
         float r = 0;
 
-//        float r = CsGuiLayout.radius;
-
-        // Фон панели
         GuiRenderer.drawRoundedRect(projection, x, y, w, h, r, al(CsGuiStyle.COL_DESIGN_BG), false);
         GuiRenderer.drawOutline(projection, x, y, w, h, r, 1.0f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
 
@@ -55,7 +53,6 @@ public class DrawCategory implements RenderGui {
         float spacingY = 25f;
         float[] textXOffsets = {45f, 53f, 51f, 51f, 46f};
 
-        // Вычисляем целевую позицию выделения
         float targetY = -1f;
         float targetAlpha = 0f;
 
@@ -80,7 +77,6 @@ public class DrawCategory implements RenderGui {
             }
         }
 
-        // Анимация выделения
         if (targetY < 0f) {
             animAlpha = AnimationMath.lerp(animAlpha, 0f, 0.2f);
             if (animAlpha < 0.01f) animAlpha = 0f;
@@ -91,18 +87,16 @@ public class DrawCategory implements RenderGui {
             animAlpha = AnimationMath.lerp(animAlpha, targetAlpha, 0.2f);
         }
 
-        // Фон выделения (рисуем ДО текста)
         if (animAlpha > 0.01f) {
             int baseAlpha = (int) (animAlpha * 255) & 0xFF;
             int openAlpha = (int) (baseAlpha * manager.getOpenProgress()) & 0xFF;
-            int bgColor = (openAlpha << 24) | (CATEGORY_COLOR & 0x00FFFFFF);
-            int outlineColor = (openAlpha << 24) | (CsGuiStyle.COL_DESIGN_OUTLINE & 0x00FFFFFF);
+            int bgColor = ColorUtil.withAlpha(CATEGORY_COLOR, openAlpha);
+            int outlineColor = ColorUtil.withAlpha(CsGuiStyle.COL_DESIGN_OUTLINE, openAlpha);
             float rectX = CsGuiLayout.x + 11f;
             GuiRenderer.drawRoundedRect(projection, rectX, animY - 5, 100.0f, 48f / 2f, 10f / 2f, bgColor, false);
             GuiRenderer.drawOutline(projection, rectX, animY - 5, 100.0f, 48f / 2f, 10f / 2f, 1.0f, outlineColor, false);
         }
 
-        // 1. Отрисовка основных категорий (текст поверх выделения)
         for (int i = 0; i < categories.length; i++) {
             ModuleCategory category = categories[i];
             float currentY = startY + (i * spacingY);
@@ -111,10 +105,8 @@ public class DrawCategory implements RenderGui {
             MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, category.getName(), CsGuiLayout.x + textXOffsets[i], currentY, 10, al(CsGuiStyle.COL_DESIGN_VALUE), false);
         }
 
-        // Разделитель
         GuiRenderer.drawRoundedRect(projection, x, CsGuiLayout.y + 175f, w, 1, 0, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
 
-        // 2. Отрисовка дополнительных элементов
         for (int i = 0; i < extraItems.length; i++) {
             float currentY = extraStartY + (i * spacingY);
 
@@ -158,6 +150,4 @@ public class DrawCategory implements RenderGui {
             }
         }
     }
-
-
 }

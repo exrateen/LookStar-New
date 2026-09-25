@@ -42,7 +42,6 @@
     "PlayerMixin",
     "PlayerTabOverlayMixin",
     "ScreenEffectRendererMixin",
-    "ServerListMixin",
     "ShaderManagerCompilationCacheMixin",
     "ShaderManagerMixin",
     "SoundEngineMixin",

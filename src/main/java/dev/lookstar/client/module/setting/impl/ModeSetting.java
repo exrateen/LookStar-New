@@ -56,5 +56,8 @@ public class ModeSetting extends ModuleSetting {
 
     public void setCurrentMode(final String currentMode) {
         this.currentMode = currentMode;
+        this.index = Arrays.asList(modes).indexOf(currentMode);
+        if (this.index == -1) this.index = 0;
+        triggerSave();
     }
 }

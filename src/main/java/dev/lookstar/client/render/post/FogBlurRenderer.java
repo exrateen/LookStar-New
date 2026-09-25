@@ -100,22 +100,21 @@ public final class FogBlurRenderer {
         if (!ensureTargets(renderTarget.width, renderTarget.height, renderScale, passes)) {
             return;
         }
-
         try {
             CommandEncoder copyEncoder = RenderSystem.getDevice().createCommandEncoder();
             copyEncoder.copyTextureToTexture(renderTarget.getColorTexture(), sceneCopyTexture, 0, 0, 0, 0, 0, renderTarget.width, renderTarget.height);
             copyEncoder.copyTextureToTexture(renderTarget.getDepthTexture(), depthCopyTexture, 0, 0, 0, 0, 0, renderTarget.width, renderTarget.height);
 
-            float offsetScale = clamp(0.85f + strength * 0.06f, 0.85f, 2.0f);
+            float offsetScale = Math.clamp(0.85f + strength * 0.06f, 0.85f, 2.0f);
             GpuTextureView blurred = renderBlurChain(sceneCopyTextureView, renderTarget.width, renderTarget.height, passes, offsetScale);
 
             float farPlane = viewDistance();
             float maxStartDistance = Math.max(1.0f, farPlane * 0.96f);
-            float startDistance = clamp(distanceBlocks, 1.0f, maxStartDistance);
-            float fadeDistance = clamp(32.0f + strength * 1.8f, 36.0f, 72.0f);
-            float minThreshold = clamp(startDistance / farPlane, 0.0f, 0.995f);
-            float maxThreshold = clamp((startDistance + fadeDistance) / farPlane, minThreshold + 0.002f, 1.0f);
-            float opacity = clamp(opacityPercent / 100.0f, 0.0f, 1.0f);
+            float startDistance = Math.clamp(distanceBlocks, 1.0f, maxStartDistance);
+            float fadeDistance = Math.clamp(32.0f + strength * 1.8f, 36.0f, 72.0f);
+            float minThreshold = Math.clamp(startDistance / farPlane, 0.0f, 0.995f);
+            float maxThreshold = Math.clamp((startDistance + fadeDistance) / farPlane, minThreshold + 0.002f, 1.0f);
+            float opacity = Math.clamp(opacityPercent / 100.0f, 0.0f, 1.0f);
             composite(renderTarget.getColorTextureView(), sceneCopyTextureView, blurred, depthCopyTextureView, opacity, farPlane, minThreshold, maxThreshold);
         } catch (Throwable throwable) {
             disabledAfterError = true;
@@ -209,44 +208,20 @@ public final class FogBlurRenderer {
             return false;
         }
 
-        int targetWidth = Math.max(1, Math.round(width * clamp(renderScale, 0.25f, 0.75f)));
-        int targetHeight = Math.max(1, Math.round(height * clamp(renderScale, 0.25f, 0.75f)));
+        float scale = Math.clamp(renderScale, 0.25f, 0.75f);
+        int targetWidth = Math.max(1, Math.round(width * scale));
+        int targetHeight = Math.max(1, Math.round(height * scale));
         if (sceneCopyTexture != null && depthCopyTexture != null && sceneWidth == width && sceneHeight == height && blurWidth == targetWidth && blurHeight == targetHeight && allocatedPasses >= passes) {
             return true;
         }
 
         closeTargets();
 
-//        sceneCopyTexture = device.createTexture(
-//                () -> "lookstar:fog_blur_scene_copy",
-//                GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
-//                TextureFormat.RGBA8,
-//                width,
-//                height,
-//                1,
-//                1
-//        );
 
-        sceneCopyTexture = device.createTexture(
-                () -> "lookstar:fog_blur_scene_copy",
-                GpuTexture.USAGE_COPY_SRC | GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
-                TextureFormat.RGBA8,
-                width,
-                height,
-                1,
-                1
-        );
+        sceneCopyTexture = device.createTexture(() -> "lookstar:fog_blur_scene_copy", GpuTexture.USAGE_COPY_SRC | GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8, width, height, 1, 1);
 
         sceneCopyTextureView = device.createTextureView(sceneCopyTexture);
-        depthCopyTexture = device.createTexture(
-                () -> "lookstar:fog_blur_depth_copy",
-                GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
-                TextureFormat.DEPTH32,
-                width,
-                height,
-                1,
-                1
-        );
+        depthCopyTexture = device.createTexture(() -> "lookstar:fog_blur_depth_copy", GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.DEPTH32, width, height, 1, 1);
         depthCopyTextureView = device.createTextureView(depthCopyTexture);
 
         int currentWidth = targetWidth;
@@ -444,9 +419,5 @@ public final class FogBlurRenderer {
             kawaseUniformBuffer.close();
             kawaseUniformBuffer = null;
         }
-    }
-
-    private static float clamp(float value, float min, float max) {
-        return Math.max(min, Math.min(max, value));
     }
 }

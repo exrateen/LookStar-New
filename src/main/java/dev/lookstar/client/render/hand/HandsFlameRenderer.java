@@ -166,12 +166,12 @@ public final class HandsFlameRenderer {
     }
 
     public static void configure(float strength, float riseSpeed, float wobble, float length, float brightness, int colorMode, int color, boolean itemsOnly) {
-        flameStrength = clamp(strength, 0.0f, 2.0f);
-        flameRiseSpeed = clamp(riseSpeed, 0.0f, 2.0f);
-        flameWobble = clamp(wobble, 0.0f, 2.0f);
-        flameLength = clamp(length, 0.1f, 2.5f);
-        flameBrightness = clamp(brightness, 0.0f, 2.0f);
-        flameColorMode = Math.max(0, Math.min(2, colorMode));
+        flameStrength = Math.clamp(strength, 0.0f, 2.0f);
+        flameRiseSpeed = Math.clamp(riseSpeed, 0.0f, 2.0f);
+        flameWobble = Math.clamp(wobble, 0.0f, 2.0f);
+        flameLength = Math.clamp(length, 0.1f, 2.5f);
+        flameBrightness = Math.clamp(brightness, 0.0f, 2.0f);
+        flameColorMode = Math.clamp(colorMode, 0, 2);
         flameColor = color;
         flameItemsOnly = itemsOnly;
     }
@@ -384,10 +384,6 @@ public final class HandsFlameRenderer {
 
     private static float flameTime() {
         return (System.nanoTime() % 180_000_000_000L) / 1_000_000_000.0f;
-    }
-
-    private static float clamp(float value, float min, float max) {
-        return Math.max(min, Math.min(max, value));
     }
 
     private static void disableAfterError(Throwable throwable) {

@@ -66,7 +66,6 @@ public final class DiscordAvatarService {
     }
 
     private void loadDefaultAvatar() {
-        // У Discord в новой системе сброшен дискриминатор, используем дефолтную иконку (индекс 0)
         String url = "https://cdn.discordapp.com/embed/avatars/0.png";
         DOWNLOAD_EXECUTOR.submit(() -> downloadAndProcess(url, ""));
     }
