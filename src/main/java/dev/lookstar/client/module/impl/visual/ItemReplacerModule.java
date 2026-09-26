@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -26,6 +27,8 @@ import net.minecraft.world.item.Items;
 import org.joml.*;
 import org.joml.Math;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -298,8 +301,7 @@ public class ItemReplacerModule extends ClientModule {
         private void loadIfNeeded() {
             if (loaded) return;
             loaded = true;
-            Minecraft mc = Minecraft.getInstance();
-            try (InputStream input = mc.getResourceManager().open(Identifier.fromNamespaceAndPath(NAMESPACE, modelPath));
+            try (InputStream input = openAsset(modelPath);
                  InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
                 JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
                 readModel(root);
@@ -319,7 +321,7 @@ public class ItemReplacerModule extends ClientModule {
             if (primaryPath == null) return;
             String texName = primaryPath.contains("/") ? primaryPath.substring(primaryPath.lastIndexOf('/') + 1) : primaryPath;
             textureId = Identifier.fromNamespaceAndPath(NAMESPACE, TEXTURE_ROOT + texName + ".png");
-            renderLayer = hasPartialAlpha(textureId)
+            renderLayer = setupTexture(textureId)
                     ? RenderTypes.entityTranslucent(textureId)
                     : RenderTypes.entityCutoutNoCull(textureId);
             JsonArray elements = root.getAsJsonArray("elements");
@@ -400,9 +402,19 @@ public class ItemReplacerModule extends ClientModule {
             return textureMap.keySet().iterator().next();
         }
 
-        private boolean hasPartialAlpha(Identifier id) {
+        private static InputStream openAsset(String path) throws IOException {
+            InputStream stream = RuntimeSwordModel.class.getClassLoader()
+                    .getResourceAsStream("assets/" + NAMESPACE + "/" + path);
+            if (stream == null) {
+                throw new FileNotFoundException(path);
+            }
+            return stream;
+        }
+
+        private boolean setupTexture(Identifier id) {
             try {
-                NativeImage image = NativeImage.read(Minecraft.getInstance().getResourceManager().open(id));
+                NativeImage image = NativeImage.read(openAsset(id.getPath()));
+                Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(id::toString, image));
                 for (int y = 0; y < image.getHeight(); y++)
                     for (int x = 0; x < image.getWidth(); x++)
                         if (ColorUtil.alpha(image.getPixel(x, y)) > 0 && ColorUtil.alpha(image.getPixel(x, y)) < 255)

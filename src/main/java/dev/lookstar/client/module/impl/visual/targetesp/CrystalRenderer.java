@@ -53,9 +53,6 @@ public class CrystalRenderer implements TargetESPRenderer {
         float targetWidth = dims.width();
         float smoothAlpha = smoothStepEaseInOut(alpha);
 
-        VertexConsumer filledConsumer = provider.getBuffer(LookStarRenderPipelines.CRYSTAL_FILLED);
-        VertexConsumer glowConsumer = provider.getBuffer(LookStarRenderPipelines.BLOOM_ESP.apply(BLOOM_TEXTURE));
-
         stack.pushPose();
 
         for (int i = 0; i < crystals.size(); i++) {
@@ -93,11 +90,12 @@ public class CrystalRenderer implements TargetESPRenderer {
             }
 
             stack.scale(scale, scale, scale);
-            drawCrystal(stack, filledConsumer, c1, alpha);
+            drawCrystal(stack, provider.getBuffer(LookStarRenderPipelines.CRYSTAL_FILLED), c1, alpha);
 
             stack.popPose();
 
-            drawGlow(stack, glowConsumer, finalX, height, finalZ, scale * 1.5F, c1, alpha);
+            drawGlow(stack, provider.getBuffer(LookStarRenderPipelines.BLOOM_ESP.apply(BLOOM_TEXTURE)),
+                    finalX, height, finalZ, scale * 1.5F, c1, alpha);
         }
 
         stack.popPose();

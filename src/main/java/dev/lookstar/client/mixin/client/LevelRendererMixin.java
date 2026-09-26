@@ -3,6 +3,8 @@ package dev.lookstar.client.mixin.client;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
+import com.mojang.blaze3d.systems.CommandEncoder;
+import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.event.payload.render.BlockOutlineEvent;
@@ -21,6 +23,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -55,6 +58,10 @@ public class LevelRendererMixin {
         if (LookStarClient.getInstance().getEventBus() != null) {
             LookStarClient.getInstance().getEventBus().post(event);
         }
+    }
+
+    @Redirect(method = "method_75413", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;clearDepthTexture(Lcom/mojang/blaze3d/textures/GpuTexture;D)V"))
+    private void lookstar$keepMainDepth(CommandEncoder encoder, GpuTexture texture, double depth) {
     }
 
     @Inject(method = "doesMobEffectBlockSky", at = @At("HEAD"), cancellable = true)

@@ -27,19 +27,20 @@ public class GifCacheService implements ResourceManagerReloadListener {
     }
 
     private void loadGif(Identifier location) {
-        try {
-            var resourceOptional = Minecraft.getInstance().getResourceManager().getResource(location);
-            if (resourceOptional.isPresent()) {
-                try (InputStream inputStream = resourceOptional.get().open()) {
-                    GifTexture gifTexture = new GifTexture(inputStream);
-                    gifCache.put(location, gifTexture);
-                }
-            } else {
+        try (InputStream inputStream = openGif(location)) {
+            if (inputStream == null) {
                 LookStarClient.LOGGER.error("Gif resource not found: {}", location);
+                return;
             }
+            gifCache.put(location, new GifTexture(inputStream));
         } catch (Exception e) {
             LookStarClient.LOGGER.error("Failed to load gif texture: {}", location, e);
         }
+    }
+
+    private static InputStream openGif(Identifier location) {
+        return GifCacheService.class.getClassLoader()
+                .getResourceAsStream("assets/" + location.getNamespace() + "/" + location.getPath());
     }
 
     public GifTexture getGif(Identifier location) {

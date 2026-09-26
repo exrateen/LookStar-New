@@ -79,6 +79,20 @@ public class CsGuiScreen extends Screen implements TopLayerScreen {
     }
 
     @Override
+    public boolean mouseDragged(@NonNull MouseButtonEvent event, double dragX, double dragY) {
+        if (closing) return true;
+
+        int guiScale = currentGuiScale();
+        float baseScale = GuiRenderer.FIXED_SCALE / guiScale;
+
+        float mx = (float) (event.x() / baseScale);
+        float my = (float) (event.y() / baseScale);
+
+        manager.mouseDragged(mx, my, event.button());
+        return true;
+    }
+
+    @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (closing) return true;
 

@@ -110,11 +110,7 @@ public class LineGlyphsModule extends ClientModule {
             for (Vec3 p : pts) {
                 float apc = g.alpha() * (0.25f + (float) step / pts.size() / 1.75f);
                 int c = stateColorInt(ci, apc);
-                strip.addVertex(mat,
-                        (float)(p.x - cam.x),
-                        (float)(p.y - cam.y),
-                        (float)(p.z - cam.z))
-                        .setColor(ColorUtil.red(c), ColorUtil.green(c), ColorUtil.blue(c), ColorUtil.alpha(c));
+                strip.addVertex(mat, (float)(p.x - cam.x), (float)(p.y - cam.y), (float)(p.z - cam.z)).setColor(ColorUtil.red(c), ColorUtil.green(c), ColorUtil.blue(c), ColorUtil.alpha(c));
                 ci += 180;
                 step++;
             }
@@ -125,11 +121,7 @@ public class LineGlyphsModule extends ClientModule {
             for (Vec3 p : pts) {
                 float apc = g.alpha() * (0.25f + (float) step / pts.size() / 1.75f);
                 int c = stateColorInt(ci, apc);
-                dots.addVertex(mat,
-                        (float)(p.x - cam.x),
-                        (float)(p.y - cam.y),
-                        (float)(p.z - cam.z))
-                        .setColor(ColorUtil.red(c), ColorUtil.green(c), ColorUtil.blue(c), ColorUtil.alpha(c));
+                dots.addVertex(mat, (float)(p.x - cam.x), (float)(p.y - cam.y), (float)(p.z - cam.z)).setColor(ColorUtil.red(c), ColorUtil.green(c), ColorUtil.blue(c), ColorUtil.alpha(c));
                 ci += 180;
                 step++;
             }
@@ -155,9 +147,7 @@ public class LineGlyphsModule extends ClientModule {
         double fov = mc.options.fov().get();
         double yaw = 0;
         if (mc.player != null) {
-            yaw = Math.toRadians(rand.nextInt(
-                    (int)(mc.player.getYRot() - fov * 0.75),
-                    (int)(mc.player.getYRot() + fov * 0.75)));
+            yaw = Math.toRadians(rand.nextInt((int)(mc.player.getYRot() - fov * 0.75), (int)(mc.player.getYRot() + fov * 0.75)));
         }
         double dst = rand.nextInt(6, 24);
         int dx = (int)(-(Math.sin(yaw) * dst));

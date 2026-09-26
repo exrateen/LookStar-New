@@ -9,6 +9,7 @@ public interface RenderGui {
     default void render(GuiGraphics context, Matrix4f projection, float mouseX, float mouseY, float delta) {}
     default void mouseClicked(float mouseX, float mouseY, int button) {}
     default void mouseReleased(float mouseX, float mouseY, int button) {}
+    default void mouseDragged(float mouseX, float mouseY, int button) {}
     default void mouseScrolled(float mouseX, float mouseY, double amount) {}
     default void init(CsGuiManager manager) {}
     default void onClose() {}

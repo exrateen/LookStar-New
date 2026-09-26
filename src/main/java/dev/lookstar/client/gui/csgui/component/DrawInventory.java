@@ -1,0 +1,35 @@
+package dev.lookstar.client.gui.csgui.component;
+
+import dev.lookstar.client.gui.csgui.CsGuiLayout;
+import dev.lookstar.client.gui.csgui.CsGuiManager;
+import dev.lookstar.client.gui.csgui.CsGuiStyle;
+import dev.lookstar.client.gui.csgui.RenderGui;
+import dev.lookstar.client.render.font.MsdfTextRenderer;
+import net.minecraft.client.gui.GuiGraphics;
+import org.joml.Matrix4f;
+
+public class DrawInventory implements RenderGui {
+
+    private final CsGuiManager manager;
+
+    public DrawInventory(CsGuiManager manager) {
+        this.manager = manager;
+    }
+
+    @Override
+    public void render(GuiGraphics context, Matrix4f projection, float mouseX, float mouseY, float delta) {
+        if (!manager.isExtraSelected() || manager.getSelectedExtraIndex() != 5) {
+            return;
+        }
+
+        float progress = manager.getOpenProgress();
+        int value = CsGuiStyle.withAlpha(CsGuiStyle.COL_DESIGN_VALUE, progress);
+        int label = CsGuiStyle.withAlpha(CsGuiStyle.COL_DESIGN_LABEL, progress);
+
+        float x = CsGuiLayout.x + 130f;
+        float y = CsGuiLayout.y + 150f;
+
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Inventory", x, y, 10, value, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "раздел в разработке", x, y + 14f, 6f, label, false);
+    }
+}

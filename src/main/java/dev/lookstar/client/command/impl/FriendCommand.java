@@ -37,10 +37,6 @@ public class FriendCommand extends Command {
         }
     }
 
-    private String normalize(String name) {
-        return name == null ? null : name.toLowerCase().trim();
-    }
-
     @Override
     public void execute(String[] args) {
 
@@ -54,16 +50,15 @@ public class FriendCommand extends Command {
                     return;
                 }
 
-                String name = normalize(args[1]);
+                String name = args[1].trim();
                 String self = selfName();
 
-                if (self != null && self.equals(name)) {
+                if (self != null && name.equalsIgnoreCase(self)) {
                     error("§cТы не можешь добавить себя в друзья!");
                     return;
                 }
 
-                if (fm.getFriends().stream()
-                        .anyMatch(friend -> friend.equalsIgnoreCase(name))) {
+                if (fm.isFriend(name)) {
                     error("§e" + name + " §7уже находится в списке друзей!");
                     return;
                 }
@@ -78,7 +73,7 @@ public class FriendCommand extends Command {
                     return;
                 }
 
-                String name = normalize(args[1]);
+                String name = args[1].trim();
 
                 if (!fm.removeFriend(name)) {
                     error("§cНик §f" + name + " §cне найден в списке друзей!");

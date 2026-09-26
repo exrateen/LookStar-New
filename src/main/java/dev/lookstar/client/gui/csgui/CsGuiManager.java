@@ -42,6 +42,9 @@ public class CsGuiManager {
         add(new DrawEvents(this));
         add(new DrawTheme(this));
         add(new DrawConfig(this));
+        add(new DrawFriends(this));
+        add(new DrawWaypoints(this));
+        add(new DrawInventory(this));
         add(new DrawSetting(this));
     }
 
@@ -77,6 +80,12 @@ public class CsGuiManager {
     public void mouseReleased(float mouseX, float mouseY, int button) {
         for (RenderGui gui : renderGuis) {
             gui.mouseReleased(mouseX, mouseY, button);
+        }
+    }
+
+    public void mouseDragged(float mouseX, float mouseY, int button) {
+        for (int i = renderGuis.size() - 1; i >= 0; i--) {
+            renderGuis.get(i).mouseDragged(mouseX, mouseY, button);
         }
     }
 

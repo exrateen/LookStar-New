@@ -8,8 +8,9 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 
  
@@ -22,7 +23,7 @@ public class FriendManager {
 
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    private final Set<String> friends = new HashSet<>();
+    private final Map<String, String> friends = new LinkedHashMap<>();
 
     public FriendManager() {
         ensureDir();
@@ -43,50 +44,43 @@ public class FriendManager {
         }
     }
 
-    private String normalize(String name) {
+    private String key(String name) {
         return name == null ? null : name.toLowerCase().trim();
     }
 
     public void addFriend(String name) {
         if (name == null || name.isBlank()) return;
 
-        name = normalize(name);
-
         String self = getSelfName();
 
-        if (self != null && self.equals(name)) return;
+        if (self != null && self.equals(key(name))) return;
 
-        friends.add(name);
+        friends.putIfAbsent(key(name), name.trim());
         save();
     }
 
     public boolean removeFriend(String name) {
         if (name == null || name.isBlank()) return false;
 
-        name = normalize(name);
+        if (friends.remove(key(name)) == null) return false;
 
-        boolean removed = friends.remove(name);
-
-        if (removed) {
-            save();
-        }
-
-        return removed;
+        save();
+        return true;
     }
 
     public boolean isFriend(String name) {
-        return name != null && friends.contains(name.toLowerCase().trim());
+        return name != null && friends.containsKey(key(name));
     }
 
-    public Set<String> getFriends() {
-        return friends;
+    public Collection<String> getFriends() {
+        return friends.values();
     }
 
     public void save() {
         try {
             JsonArray array = new JsonArray();
 
-            for (String f : friends) {
+            for (String f : friends.values()) {
                 array.add(f);
             }
 
@@ -127,13 +121,13 @@ public class FriendManager {
                     continue;
                 }
 
-                String name = normalize(e.getAsString());
+                String name = e.getAsString().trim();
 
-                if (name == null || name.isBlank()) continue;
+                if (name.isEmpty()) continue;
 
-                if (self != null && self.equals(name)) continue;
+                if (self != null && self.equals(key(name))) continue;
 
-                friends.add(name);
+                friends.put(key(name), name);
             }
 
         } catch (Exception e) {

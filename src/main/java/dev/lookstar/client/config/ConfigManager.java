@@ -201,6 +201,26 @@ public class ConfigManager {
         Util.getPlatform().openFile(configDir);
     }
 
+    public boolean deleteConfig(String name) {
+        File file = new File(configDir, name + ".json");
+
+        if (!file.exists()) return false;
+
+        try {
+            Files.deleteIfExists(file.toPath());
+        } catch (IOException e) {
+            LookStarClient.LOGGER.error("Failed to delete config {}", name, e);
+            return false;
+        }
+
+        if (name.equals(currentConfigName)) {
+            currentConfigName = "default";
+            saveLastConfigName(currentConfigName);
+        }
+
+        return true;
+    }
+
     public String getCurrentConfigName() {
         return currentConfigName;
     }
