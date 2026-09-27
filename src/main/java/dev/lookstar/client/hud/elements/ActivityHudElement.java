@@ -50,15 +50,13 @@ public class ActivityHudElement extends HudElement {
     private final BooleanSetting showSession = new BooleanSetting("Текущая сессия", true);
     private final BooleanSetting showDays = new BooleanSetting("Дней в логе", true);
 
-    // NumberSetting принимает (name, min, current, max)
     private final NumberSetting textScale = new NumberSetting("Масштаб", 50, 100, 300);
 
     private final List<Row> rows = new ArrayList<>();
 
     public ActivityHudElement() {
         super(10f, 60f, 170f, 80f);
-        addSettings(showTodayLaunches, showTotalLaunches, showTodayPlaytime, showTotalPlaytime,
-                showSession, showDays, textScale);
+        addSettings(showTodayLaunches, showTotalLaunches, showTodayPlaytime, showTotalPlaytime, showSession, showDays, textScale);
     }
 
     @Override
@@ -129,30 +127,21 @@ public class ActivityHudElement extends HudElement {
         float rowY = y + PAD + headerSize + HEADER_GAP;
         for (Row row : rows) {
             MsdfTextRenderer.text(ctx, MsdfTextRenderer.ROUNDBOLD, row.key(), x + PAD, rowY, keySize, keyColor, false);
-            int valueColor = row.color() != null
-                    ? ColorUtil.reAlphaInt(row.color(), (int) (255 * alpha))
-                    : textColor;
-            // У textRight() нет перегрузки под MsdfFont, поэтому выравниваем вправо
-            // тем же замером, по которому считалась ширина панели.
+            int valueColor = row.color() != null ? ColorUtil.reAlphaInt(row.color(), (int) (255 * alpha)) : textColor;
+
             float valueW = width(row.value(), valueSize);
-            MsdfTextRenderer.text(ctx, MsdfTextRenderer.ROUNDBOLD, row.value(),
-                    x + boxW - PAD - valueW, rowY, valueSize, valueColor, false);
+            MsdfTextRenderer.text(ctx, MsdfTextRenderer.ROUNDBOLD, row.value(), x + boxW - PAD - valueW, rowY, valueSize, valueColor, false);
             rowY += rowGap;
         }
     }
 
     private void buildRows(ActivityTracker tracker) {
         if (showTodayLaunches.isEnabled()) {
-            // One reference for both values: getDay() hands out the live log, so
-            // asking it directly avoids a second lookup that a tick could split.
             DailyActivityLog today = tracker.getToday();
             boolean measured = today.hasLaunchData();
-            rows.add(new Row("Запуски: сегодня",
-                    measured ? String.valueOf(today.launchCount()) : "нет данных",
-                    measured ? null : SESSION_OFF));
+            rows.add(new Row("Запуски: сегодня", measured ? String.valueOf(today.launchCount()) : "нет данных", measured ? null : SESSION_OFF));
         }
         if (showTotalLaunches.isEnabled()) {
-            // "+" marks that older days predate launch counting, so the total is a lower bound.
             String total = String.valueOf(tracker.getTotalLaunchCount());
             rows.add(new Row("Запуски: всего", total, null));
         }
@@ -163,20 +152,13 @@ public class ActivityHudElement extends HudElement {
             rows.add(new Row("Плейтайм: всего", tracker.getFormattedTotalPlaytime(), null));
         }
         if (showSession.isEnabled()) {
-            rows.add(tracker.isSessionRunning()
-                    ? new Row("Сессия", PlaytimeFormatter.toHoursAndMinutes(tracker.getTodayPlayedMillis()), SESSION_ON)
-                    : new Row("Сессия", "нет данных", null));
+            rows.add(tracker.isSessionRunning() ? new Row("Сессия", PlaytimeFormatter.toHoursAndMinutes(tracker.getTodayPlayedMillis()), SESSION_ON) : new Row("Сессия", "нет данных", null));
         }
         if (showDays.isEnabled()) {
             rows.add(new Row("Дней в логе", String.valueOf(tracker.getTrackedDayCount()), null));
         }
     }
 
-    /**
-     * MSDF-шрифты грузятся асинхронно и до этого могут быть пустыми, в этом случае
-     * их width() вернёт 0 и панель схлопнется. Грубая оценка ширины — лишь чтобы
-     * блок не сжимался в ноль.
-     */
     private static float width(String text, float size) {
         float measured = MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, text, size);
         return measured > 0.01f ? measured : text.length() * size * 0.55f;

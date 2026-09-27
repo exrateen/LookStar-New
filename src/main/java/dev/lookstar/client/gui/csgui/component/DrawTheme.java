@@ -24,7 +24,7 @@ public class DrawTheme implements RenderGui {
     private static final float CARD_W = 114f;
     private static final float CARD_H = 74f;
     private static final float CARD_GAP = 8f;
-    private static final float GRID_Y = 8f;
+    private static final float GRID_Y = -2f;
 
     private static final float CONTENT_W = 365f;
     private static final float SECTION_LABEL_H = 12f;
@@ -40,9 +40,9 @@ public class DrawTheme implements RenderGui {
     private static final float SLIDER_GAP = 5f;
 
 
-    private static final float SCROLL_PADDING_TOP = 35f;
+    private static final float SCROLL_PADDING_TOP = 1f;
 
-    private static final float SCROLL_PADDING_BOTTOM = 25f;
+    private static final float SCROLL_PADDING_BOTTOM = -2f;
 
     private static final float SCROLL_VIEWPORT_H = 284f;
 
@@ -337,10 +337,8 @@ public class DrawTheme implements RenderGui {
 
         int hueColor = Color.getHSBColor(hsb[0], 1f, 1f).getRGB();
         GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, ColorUtil.applyAlpha(hueColor, manager.getOpenProgress()), false);
-        GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, 4f, 4f, 4f, false,
-                ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00FFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00FFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()));
-        GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, 4f, 4f, 4f, false,
-                ColorUtil.applyAlpha(0xFF000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0xFF000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00000000, manager.getOpenProgress()));
+        GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, 4f, 4f, 4f, false, ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00FFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00FFFFFF, manager.getOpenProgress()), ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()));
+        GuiRenderer.drawRoundedRect(projection, pX, pY, pW, pH, 4f, 4f, 4f, 4f, false, ColorUtil.applyAlpha(0xFF000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0xFF000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00000000, manager.getOpenProgress()), ColorUtil.applyAlpha(0x00000000, manager.getOpenProgress()));
         GuiRenderer.drawOutline(projection, pX, pY, pW, pH, 4f, 1f, ColorUtil.applyAlpha(0x30FFFFFF, manager.getOpenProgress()), false);
 
         float sbX = pX + (hsb[1] * pW);
@@ -353,8 +351,7 @@ public class DrawTheme implements RenderGui {
         for (int i = 0; i < 6; i++) {
             int c1 = Color.HSBtoRGB(i / 6f, 1f, 1f);
             int c2 = Color.HSBtoRGB((i + 1f) / 6f, 1f, 1f);
-            GuiRenderer.drawRoundedRect(projection, pX + i * segW, hueY, segW + 0.5f, SLIDER_H, 0f, 0f, 0f, 0f, false,
-                    ColorUtil.applyAlpha(c1, manager.getOpenProgress()), ColorUtil.applyAlpha(c2, manager.getOpenProgress()), ColorUtil.applyAlpha(c2, manager.getOpenProgress()), ColorUtil.applyAlpha(c1, manager.getOpenProgress()));
+            GuiRenderer.drawRoundedRect(projection, pX + i * segW, hueY, segW + 0.5f, SLIDER_H, 0f, 0f, 0f, 0f, false, ColorUtil.applyAlpha(c1, manager.getOpenProgress()), ColorUtil.applyAlpha(c2, manager.getOpenProgress()), ColorUtil.applyAlpha(c2, manager.getOpenProgress()), ColorUtil.applyAlpha(c1, manager.getOpenProgress()));
         }
         GuiRenderer.drawOutline(projection, pX, hueY, pW, SLIDER_H, 3f, 1f, ColorUtil.applyAlpha(0x30FFFFFF, manager.getOpenProgress()), false);
         float hX = pX + (hsb[0] * pW);
@@ -368,8 +365,7 @@ public class DrawTheme implements RenderGui {
             }
         }
         int colorNoAlpha = customColors[customElement] & 0x00FFFFFF;
-        GuiRenderer.drawRoundedRect(projection, pX, alphaY, pW, SLIDER_H, 0f, 0f, 0f, 0f, false,
-                ColorUtil.applyAlpha(colorNoAlpha, manager.getOpenProgress()), ColorUtil.applyAlpha(customColors[customElement], manager.getOpenProgress()), ColorUtil.applyAlpha(customColors[customElement], manager.getOpenProgress()), ColorUtil.applyAlpha(colorNoAlpha, manager.getOpenProgress()));
+        GuiRenderer.drawRoundedRect(projection, pX, alphaY, pW, SLIDER_H, 0f, 0f, 0f, 0f, false, ColorUtil.applyAlpha(colorNoAlpha, manager.getOpenProgress()), ColorUtil.applyAlpha(customColors[customElement], manager.getOpenProgress()), ColorUtil.applyAlpha(customColors[customElement], manager.getOpenProgress()), ColorUtil.applyAlpha(colorNoAlpha, manager.getOpenProgress()));
         GuiRenderer.drawOutline(projection, pX, alphaY, pW, SLIDER_H, 3f, 1f, ColorUtil.applyAlpha(0x30FFFFFF, manager.getOpenProgress()), false);
         float aX = pX + ((c.getAlpha() / 255f) * pW);
         GuiRenderer.drawRoundedRect(projection, aX - 1.5f, alphaY - 1, 3, SLIDER_H + 2, 1, ColorUtil.applyAlpha(0xFFFFFFFF, manager.getOpenProgress()), false);

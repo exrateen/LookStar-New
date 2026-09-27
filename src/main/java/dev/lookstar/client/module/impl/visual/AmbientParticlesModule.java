@@ -140,13 +140,7 @@ public class AmbientParticlesModule extends ClientModule {
             long lifeTimeMs = (long) (lifeTime.getValue() * 1000);
 
             for (int i = 0; i < spawnCount && particles.size() < maxParts; i++) {
-                Particle particle = ParticleSpawner.createParticle(
-                        currentPos,
-                        playerVelocity,
-                        playerSpeed,
-                        lifeTimeMs,
-                        getRandomEnabledParticleType()
-                );
+                Particle particle = ParticleSpawner.createParticle(currentPos, playerVelocity, playerSpeed, lifeTimeMs, getRandomEnabledParticleType());
 
                 particle.setPhysicsMode(physicsMode.getCurrentMode());
                 particle.setSize(size.getValue());

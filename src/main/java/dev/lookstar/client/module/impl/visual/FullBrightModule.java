@@ -29,7 +29,7 @@ public class FullBrightModule extends ClientModule {
         super.onEnable();
         lastMode = "";
 
-        animatedGamma = mc.options.gamma().get().floatValue();
+        animatedGamma = (float) Math.clamp(mc.options.gamma().get(), 1.0D, gammaTarget());
 
         applyCurrentMode();
         updateRenderer();
@@ -74,19 +74,19 @@ public class FullBrightModule extends ClientModule {
             return;
         }
 
-        double rawValue = brightness.getValue();
-        float target = (float) (Math.round(rawValue * 10.0) / 10.0);
+        float target = gammaTarget();
 
-        mc.getDeltaTracker();
-        float delta = mc.getDeltaTracker().getRealtimeDeltaTicks();
+        float delta = Math.clamp(mc.getDeltaTracker().getRealtimeDeltaTicks(), 0.0F, 1.0F);
+        float step = Math.clamp(1.20F * delta, 0.0F, 1.0F);
 
-        animatedGamma += (target - animatedGamma) * 1.20F * delta;
-
-        if (Math.abs(animatedGamma - target) < 0.01F) {
-            animatedGamma = target;
-        }
+        animatedGamma += (target - animatedGamma) * step;
+        animatedGamma = Math.clamp(animatedGamma, 1.0F, target);
 
         event.setGammaValue(animatedGamma);
+    }
+
+    private float gammaTarget() {
+        return Math.max(1.0F, (float) (Math.round(brightness.getValue() * 10.0) / 10.0));
     }
 
     private void applyCurrentMode() {

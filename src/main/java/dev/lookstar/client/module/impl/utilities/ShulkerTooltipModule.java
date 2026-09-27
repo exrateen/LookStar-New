@@ -9,8 +9,6 @@ import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.module.setting.impl.KeyBindSetting;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
-import dev.lookstar.client.render.gui.GuiItemRenderer;
-import dev.lookstar.client.render.gui.GuiRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -22,31 +20,20 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
-import org.lwjgl.glfw.GLFW;
 
-import java.awt.Color;
 import java.util.List;
 
 @ModuleMetadata(name = "ShulkerTooltip", description = "Показывает содержимое шалкера", category = ModuleCategory.UTILITIES)
 public class ShulkerTooltipModule extends ClientModule {
 
-    public final ModeSetting viewMode = new ModeSetting("Вид", "Classic", "Classic", "LookStar");
     public final ModeSetting showMode = new ModeSetting("Режим показа", "Всегда", "Всегда", "По клавише");
     public final KeyBindSetting showKey = new KeyBindSetting("Клавиша показа", 342);
     public final BooleanSetting enableChests = new BooleanSetting("Сундуки", false);
 
-    private static final int SLOT_SIZE = 16;
-    private static final int GAP = 2;
-    private static final int PADDING = 5;
-    private static final float ITEM_SCALE = 0.75f;
-
-    private static final int BG = new Color(19, 17, 31, 255).getRGB();
-    private static final int BORDER = new Color(30, 30, 30, 255).getRGB();
-
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("lookstar", "textures/gui/shulker_parts.png");
 
     public ShulkerTooltipModule() {
-        addSettings(viewMode, showMode, showKey, enableChests);
+        addSettings(showMode, showKey, enableChests);
     }
 
     @SubscribeEvent
@@ -68,12 +55,7 @@ public class ShulkerTooltipModule extends ClientModule {
 
         String title = stack.getHoverName().getString();
 
-        if (viewMode.is("Classic")) {
-            renderClassic(event.guiGraphics(), event.mouseX(), event.mouseY(), items, title, getShulkerColor(stack));
-        } else {
-            renderLookStar(event.guiGraphics(), items, title,
-                    event.leftPos(), event.topPos(), event.imageWidth(), event.imageHeight());
-        }
+        renderClassic(event.guiGraphics(), event.mouseX(), event.mouseY(), items, title, getShulkerColor(stack));
     }
 
     @SubscribeEvent
@@ -101,9 +83,7 @@ public class ShulkerTooltipModule extends ClientModule {
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private boolean shouldShowPreview() {
         if (showMode.is("Всегда")) return true;
-        int code = showKey.getKeyCode();
-        if (code == -1) return true;
-        return GLFW.glfwGetKey(mc.getWindow().handle(), code) == GLFW.GLFW_PRESS;
+        return showKey.isPressed(mc.getWindow().handle());
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -185,57 +165,6 @@ public class ShulkerTooltipModule extends ClientModule {
 
         drawBar(g, drawX, drawY + (row + 1) * 18 + 5, 35, boxWidth, 5, color);
         g.drawString(Minecraft.getInstance().font, title.replace("[", "").replace("]", ""), drawX + 6, drawY - 6, -1, true);
-    }
-
-    private void renderLookStar(GuiGraphics g, List<ItemStack> items, String title,
-                                int leftPos, int topPos, int imageWidth, int imageHeight) {
-        int boxWidth = 9;
-        int rows = calcRows(items, boxWidth);
-        int contentW = boxWidth * (SLOT_SIZE + GAP) - GAP;
-        int contentH = rows * (SLOT_SIZE + GAP) - GAP;
-        int titleHeight = 12;
-        int widgetWidth = contentW + PADDING * 2;
-        int widgetHeight = titleHeight + PADDING + contentH + PADDING;
-
-        int rightEdge = leftPos + imageWidth;
-        int x = rightEdge + 6;
-        int y = topPos + 10;
-        if (x + widgetWidth > g.guiWidth() - 4) {
-            x = g.guiWidth() - widgetWidth - 4;
-            y = topPos + imageHeight + 6;
-        }
-        x = Math.max(4, x);
-        y = Math.max(4, y);
-        if (y + widgetHeight > g.guiHeight() - 4) {
-            y = g.guiHeight() - widgetHeight - 4;
-        }
-
-        GuiRenderer.drawRoundedRect(g, x, y, widgetWidth, widgetHeight, 7, BG, false);
-        GuiRenderer.drawOutline(g, x, y, widgetWidth, widgetHeight, 7, 0.5f, BORDER, false);
-
-        g.drawString(Minecraft.getInstance().font, title, x + PADDING, y + 4, 0xFFFFFFFF, false);
-
-        float startX = x + PADDING;
-        float startY = y + titleHeight + PADDING;
-        int slotBg = 0x64000000;
-
-        for (int i = 0; i < items.size(); i++) {
-            int col = i % boxWidth;
-            int row = i / boxWidth;
-            float sx = startX + col * (SLOT_SIZE + GAP);
-            float sy = startY + row * (SLOT_SIZE + GAP);
-
-            GuiRenderer.drawRoundedRect(g, sx, sy, SLOT_SIZE, SLOT_SIZE, 3, slotBg, false);
-
-            ItemStack itemStack = items.get(i);
-            if (itemStack.isEmpty()) continue;
-
-            float itemSize = SLOT_SIZE * ITEM_SCALE;
-            GuiItemRenderer.drawItem(g, itemStack,
-                    sx + (SLOT_SIZE - itemSize) / 2,
-                    sy + (SLOT_SIZE - itemSize) / 2,
-                    ITEM_SCALE, 1f);
-        }
     }
 
     private void renderSmallItem(GuiGraphics g, ItemStack stack, int x, int y) {

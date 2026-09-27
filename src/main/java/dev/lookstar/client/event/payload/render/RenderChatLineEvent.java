@@ -1,46 +1,79 @@
 package dev.lookstar.client.event.payload.render;
 
 import dev.lookstar.client.event.LookStarEvent;
+import net.minecraft.client.GuiMessage;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.util.FormattedCharSequence;
 
- 
+/**
+ * Вызывается для каждой отрисованной строки чата.
+ * <p>
+ * Строка обрабатывается дважды за кадр: сначала {@link Pass#BACKGROUND} (подложка и полосы тегов),
+ * затем {@link Pass#TEXT} (сам текст и иконка тега). Значения, выставленные в обоих проходах,
+ * одинаковы, поэтому обработчикам достаточно просто выставлять смещение и прозрачность.
+ */
 public class RenderChatLineEvent extends LookStarEvent {
     private final GuiGraphics graphics;
-    private final FormattedCharSequence text;
-    private final int y;
+    private final GuiMessage.Line line;
+    private final int tickCount;
+    private final int index;
+    private final int width;
+    private final int lineHeight;
     private final float alpha;
-    private final Stage stage;
+    private final Pass pass;
     private float xOffset;
+    private float alphaScale = 1.0F;
+    private boolean textOnly;
 
-
-    public RenderChatLineEvent(final GuiGraphics graphics, final FormattedCharSequence text, final int y, final float alpha, final Stage stage, final float xOffset) {
+    public RenderChatLineEvent(final GuiGraphics graphics, final GuiMessage.Line line, final int tickCount, final int index,
+                               final float alpha, final Pass pass, final int width, final int lineHeight) {
         this.graphics = graphics;
-        this.text = text;
-        this.y = y;
+        this.line = line;
+        this.tickCount = tickCount;
+        this.index = index;
+        this.width = width;
+        this.lineHeight = lineHeight;
         this.alpha = alpha;
-        this.stage = stage;
-        this.xOffset = xOffset;
+        this.pass = pass;
+        this.xOffset = 0.0F;
+        this.textOnly = false;
     }
 
     public GuiGraphics getGraphics() {
         return this.graphics;
     }
 
-    public FormattedCharSequence getText() {
-        return this.text;
+    public GuiMessage.Line getLine() {
+        return this.line;
     }
 
-    public int getY() {
-        return this.y;
+    public int getTickCount() {
+        return this.tickCount;
     }
 
+    /**
+     * Индекс строки снизу вверх, начиная с нуля.
+     */
+    public int getIndex() {
+        return this.index;
+    }
+
+    public int getWidth() {
+        return this.width;
+    }
+
+    public int getLineHeight() {
+        return this.lineHeight;
+    }
+
+    /**
+     * Ванильная прозрачность строки с учётом времени жизни сообщения.
+     */
     public float getAlpha() {
         return this.alpha;
     }
 
-    public Stage getStage() {
-        return this.stage;
+    public Pass getPass() {
+        return this.pass;
     }
 
     public float getXOffset() {
@@ -51,7 +84,37 @@ public class RenderChatLineEvent extends LookStarEvent {
         this.xOffset = xOffset;
     }
 
-    public enum Stage {
-        BEFORE, AFTER
+    /**
+     * Множитель прозрачности строки, {@code 1.0} — без изменений.
+     */
+    public float getAlphaScale() {
+        return this.alphaScale;
+    }
+
+    public void setAlphaScale(final float alphaScale) {
+        this.alphaScale = alphaScale;
+    }
+
+    /**
+     * Если {@code true}, {@link #getXOffset()} и {@link #getAlphaScale()} применяются только к тексту
+     * строки, а её подложка рисуется на своём месте с обычной прозрачностью.
+     */
+    public boolean isTextOnly() {
+        return this.textOnly;
+    }
+
+    public void setTextOnly(final boolean textOnly) {
+        this.textOnly = textOnly;
+    }
+
+    public enum Pass {
+        /**
+         * Проход подложек чата.
+         */
+        BACKGROUND,
+        /**
+         * Проход текста и тегов чата.
+         */
+        TEXT
     }
 }

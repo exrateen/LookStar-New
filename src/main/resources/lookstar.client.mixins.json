@@ -10,6 +10,7 @@
     "AvatarRendererMixin",
     "BossHealthOverlayMixin",
     "CameraMixin",
+    "ChatComponentMixin",
     "ChatScreenMixin",
     "ClientLevelDataMixin",
     "ClientPacketListenerMixin",

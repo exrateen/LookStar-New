@@ -90,7 +90,7 @@ public class DrawUserInfo implements RenderGui {
         float btnY = y + 4f;
 
         if (mouseX >= btnX && mouseX <= btnX + btnWidth && mouseY >= btnY && mouseY <= btnY + sqHeight) {
-            manager.setSelectedExtra(3);
+            manager.setSelectedExtra(6);
         }
     }
 

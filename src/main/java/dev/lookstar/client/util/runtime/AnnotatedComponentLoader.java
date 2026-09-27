@@ -25,15 +25,7 @@ public final class AnnotatedComponentLoader {
     private AnnotatedComponentLoader() {
     }
 
-    public static <T> List<T> loadAnnotatedInstances(
-            String modId,
-            String basePackage,
-            Class<? extends Annotation> annotationType,
-            Class<T> targetType,
-            Comparator<? super T> order,
-            Function<? super T, String> uniquenessKey,
-            String componentLabel
-    ) {
+    public static <T> List<T> loadAnnotatedInstances(String modId, String basePackage, Class<? extends Annotation> annotationType, Class<T> targetType, Comparator<? super T> order, Function<? super T, String> uniquenessKey, String componentLabel) {
         Objects.requireNonNull(modId, "modId");
         Objects.requireNonNull(basePackage, "basePackage");
         Objects.requireNonNull(annotationType, "annotationType");
@@ -159,16 +151,14 @@ public final class AnnotatedComponentLoader {
             @SuppressWarnings("unchecked")
             Class<? extends T> concreteType = (Class<? extends T>) rawType;
             if (concreteType.isMemberClass() && !Modifier.isStatic(concreteType.getModifiers())) {
-                throw new IllegalStateException(capitalize(componentLabel) + " " + className
-                        + " must be static if declared as a nested class");
+                throw new IllegalStateException(capitalize(componentLabel) + " " + className + " must be static if declared as a nested class");
             }
 
             MethodHandle constructor = MethodHandles.privateLookupIn(concreteType, LOOKUP)
                     .findConstructor(concreteType, MethodType.methodType(void.class));
             return targetType.cast(constructor.invoke());
         } catch (NoSuchMethodException exception) {
-            throw new IllegalStateException(capitalize(componentLabel) + " " + className
-                    + " must declare a no-args constructor", exception);
+            throw new IllegalStateException(capitalize(componentLabel) + " " + className + " must declare a no-args constructor", exception);
         } catch (IllegalStateException exception) {
             throw exception;
         } catch (ClassNotFoundException | IllegalAccessException exception) {
@@ -235,10 +225,7 @@ public final class AnnotatedComponentLoader {
         }
 
         private boolean isConcreteClass() {
-            int excludedFlags = Opcodes.ACC_ABSTRACT
-                    | Opcodes.ACC_INTERFACE
-                    | Opcodes.ACC_ANNOTATION
-                    | Opcodes.ACC_ENUM;
+            int excludedFlags = Opcodes.ACC_ABSTRACT | Opcodes.ACC_INTERFACE | Opcodes.ACC_ANNOTATION | Opcodes.ACC_ENUM;
             return (access & excludedFlags) == 0;
         }
 

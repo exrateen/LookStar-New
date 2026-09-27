@@ -17,6 +17,14 @@ accessible field net/minecraft/world/item/ItemCooldowns$CooldownInstance startTi
 accessible field net/minecraft/world/item/ItemCooldowns$CooldownInstance endTime I
 accessible method net/minecraft/client/renderer/GameRenderer getFov (Lnet/minecraft/client/Camera;FZ)F
 
+accessible class net/minecraft/client/gui/components/ChatComponent$AlphaCalculator
+accessible class net/minecraft/client/gui/components/ChatComponent$LineConsumer
+accessible field net/minecraft/client/gui/components/ChatComponent chatScrollbarPos I
+accessible method net/minecraft/client/gui/components/ChatComponent getWidth ()I
+accessible method net/minecraft/client/gui/components/ChatComponent getLineHeight ()I
+accessible method net/minecraft/client/gui/components/ChatComponent forEachLine (Lnet/minecraft/client/gui/components/ChatComponent$AlphaCalculator;Lnet/minecraft/client/gui/components/ChatComponent$LineConsumer;)I
+accessible method net/minecraft/client/gui/components/ChatComponent render (Lnet/minecraft/client/gui/components/ChatComponent$ChatGraphicsAccess;IIZ)V
+
 accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen hoveredSlot Lnet/minecraft/world/inventory/Slot;
 accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen leftPos I
 accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen topPos I
@@ -25,3 +33,8 @@ accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScr
 accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance volume F
 accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance pitch F
 accessible field net/minecraft/network/protocol/game/ServerboundInteractPacket entityId I
+
+accessible class net/minecraft/client/gui/components/ChatComponent$AlphaCalculator
+accessible class net/minecraft/client/gui/components/ChatComponent$LineConsumer
+
+

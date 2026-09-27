@@ -7,7 +7,6 @@ import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -16,10 +15,8 @@ public class GhostRenderer implements TargetESPRenderer {
     private static final Minecraft mc = Minecraft.getInstance();
 
     @Override
-    public void render(PoseStack stack, MultiBufferSource provider, LivingEntity target,
-                       float alpha, float hurtProgress, int c1, int c2, int c3) {
-        VertexConsumer consumer = provider.getBuffer(LookStarRenderPipelines.GHOSTS_ESP.apply(
-                Identifier.fromNamespaceAndPath("lookstar", "textures/effects/target_marker/ghost_particle.png")));
+    public void render(PoseStack stack, MultiBufferSource provider, LivingEntity target, float alpha, float hurtProgress, int c1, int c2, int c3) {
+        VertexConsumer consumer = provider.getBuffer(LookStarRenderPipelines.GHOSTS_ESP.apply(Identifier.fromNamespaceAndPath("lookstar", "textures/effects/target_marker/ghost_particle.png")));
         stack.pushPose();
         stack.translate(0, target.getBbHeight() * 0.5F, 0);
         particle(stack, consumer, (sin, cos) -> new Vec3(sin, cos, -cos), alpha, c1, c2);
