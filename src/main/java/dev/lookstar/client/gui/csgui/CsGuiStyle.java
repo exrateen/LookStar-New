@@ -6,42 +6,13 @@ import java.awt.*;
 
 public class CsGuiStyle {
 
-    public static final int COLOR_BG = new Color(19, 17, 17, 255).getRGB();
     public static final int COLOR_OUTLINE = new Color(38, 33, 33, 255).getRGB();
-    public static final int COLOR_SIDEBAR_BG = new Color(19, 17, 31, 255).getRGB();
+    public static final int MODULE_BG = new Color(24, 22, 23, 255).getRGB();
+    public static final int MODULE_ACTIVE_BG = new Color(28, 26, 27, 255).getRGB();
 
-    public static final int COLOR_LABEL = new Color(164, 164, 164, 255).getRGB();
-    public static final int COLOR_VALUE = new Color(224, 224, 224, 224).getRGB();
-    public static final int COLOR_LOGO_ICON = new Color(132, 123, 217, 255).getRGB();
-    public static final int COLOR_LOGO_TEXT = new Color(200, 195, 200, 255).getRGB();
-
-
-    public static final int PANEL_RADIUS = 10;
-
-    public static final int SIDEBAR_W = 170;
-    public static final int SIDEBAR_ITEM_H = 34;
-    public static final int LOGO_H = 54;
-    public static final int PROFILE_H = 55;
-
-    public static final int HEADER_H = 40;
-    public static final int SEARCH_H = 30;
-
-    public static final int PADDING = 12;
-
-    public static final int COL_OVERLAY = 0x99000000;
-    public static final int COL_PANEL_BG = new Color(22, 22, 28).getRGB();
-    public static final int COL_PANEL_BORDER = new Color(42, 42, 50).getRGB();
-    public static final int COL_SIDEBAR_BG = new Color(18, 18, 24).getRGB();
     public static final int COL_SIDEBAR_HOVER = new Color(32, 32, 40).getRGB();
     public static final int COL_SIDEBAR_ACTIVE_BG = new Color(28, 28, 36).getRGB();
-    public static final int COL_ACCENT = new Color(139, 92, 246).getRGB();
-    public static final int COL_ACCENT_DIM = new Color(100, 60, 200).getRGB();
-    public static final int COL_TEXT = new Color(230, 230, 235).getRGB();
-    public static final int COL_TEXT_DIM = new Color(130, 130, 140).getRGB();
     public static final int COL_TEXT_MUTED = new Color(90, 90, 100).getRGB();
-    public static final int COL_DIVIDER = new Color(38, 38, 44).getRGB();
-    public static final int COL_SEARCH_BG = new Color(32, 32, 38).getRGB();
-    public static final int COL_BUTTON_BG = new Color(32, 32, 38).getRGB();
 
     public static final int COL_DESIGN_BG = new Color(19, 17, 17).getRGB();
     public static final int COL_DESIGN_OUTLINE = new Color(38, 33, 33).getRGB();

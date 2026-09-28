@@ -56,9 +56,7 @@ public class LookStarPreLaunch implements PreLaunchEntrypoint {
         String token = System.getProperty("lookstar.auth.token");
         String mode = System.getProperty("lookstar.auth.mode");
 
-        if (token != null && mode != null &&
-                token.equals("lk_override_99a8b7c6_secret") &&
-                mode.equalsIgnoreCase("developer_debug")) {
+        if (token != null && mode != null && token.equals("lk_override_99a8b7c6_secret") && mode.equalsIgnoreCase("developer_debug")) {
             return;
         }
 

@@ -112,9 +112,9 @@ public final class HollyWorldConnect {
     }
 
     private static int getArmorStandCount(int number) {
-        if (number <= 12) return 1;
-        if (number <= 26) return 2;
-        if (number <= 39) return 3;
+        if (number <= 9) return 1;
+        if (number <= 19) return 2;
+        if (number <= 29) return 3;
         return 16;
     }
 

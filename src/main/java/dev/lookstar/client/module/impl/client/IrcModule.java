@@ -20,6 +20,7 @@ public class IrcModule extends ClientModule {
 
     @Override
     public void onEnable() {
+        super.onEnable();
         IrcManager manager = LookStarClient.getInstance().getIrcManager();
         if (manager.isJoined()) {
             manager.printSystem("Отображение IRC чата включено.");
@@ -31,6 +32,7 @@ public class IrcModule extends ClientModule {
     @Override
     public void onDisable() {
         LookStarClient.getInstance().getIrcManager().printSystem("Отображение IRC чата выключено.");
+        super.onDisable();
     }
 
     @SubscribeEvent

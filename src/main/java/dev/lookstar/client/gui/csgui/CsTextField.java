@@ -83,15 +83,6 @@ public class CsTextField {
         return textX + MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, text.substring(0, cursor), size) + 1f;
     }
 
-    public void drawSelection(Matrix4f projection, float textX, float textY, float size, float h, int color) {
-        if (!hasSelection()) return;
-
-        float startX = textX + MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, text.substring(0, selectionStart()), size);
-        float endX = textX + MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, text.substring(0, selectionEnd()), size);
-
-        GuiRenderer.drawRoundedRect(projection, startX, textY, Math.max(endX - startX, 1f), h, 1f, color, false);
-    }
-
     public boolean keyPressed(int keyCode, int modifiers) {
         if (!focused) return false;
 
@@ -147,13 +138,27 @@ public class CsTextField {
     }
 
     private int selectionStart() {
-        return anchor < 0 ? cursor : Math.min(anchor, cursor);
+        int start = anchor < 0 ? cursor : Math.min(anchor, cursor);
+        return Math.clamp(start, 0, text.length());
     }
 
     private int selectionEnd() {
-        return anchor < 0 ? cursor : Math.max(anchor, cursor);
+        int end = anchor < 0 ? cursor : Math.max(anchor, cursor);
+        return Math.clamp(end, 0, text.length());
     }
 
+    public void drawSelection(Matrix4f projection, float textX, float textY, float size, float h, int color) {
+        if (!hasSelection()) return;
+
+        int start = selectionStart();
+        int end = selectionEnd();
+        if (start >= end) return;
+
+        float startX = textX + MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, text.substring(0, start), size);
+        float endX = textX + MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, text.substring(0, end), size);
+
+        GuiRenderer.drawRoundedRect(projection, startX, textY, Math.max(endX - startX, 1f), h, 1f, color, false);
+    }
     private int indexAt(float mouseX, float textX, float size) {
         if (mouseX <= textX) return 0;
 

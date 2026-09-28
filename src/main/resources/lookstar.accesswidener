@@ -34,7 +34,5 @@ accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance vol
 accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance pitch F
 accessible field net/minecraft/network/protocol/game/ServerboundInteractPacket entityId I
 
-accessible class net/minecraft/client/gui/components/ChatComponent$AlphaCalculator
-accessible class net/minecraft/client/gui/components/ChatComponent$LineConsumer
 
 

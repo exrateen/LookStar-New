@@ -27,6 +27,7 @@ public class TotemTrackerModule extends ClientModule {
 
     @Override
     public void onEnable() {
+        super.onEnable();
         popCounts.clear();
         trackedWorld = null;
     }
@@ -34,6 +35,7 @@ public class TotemTrackerModule extends ClientModule {
     @Override
     public void onDisable() {
         popCounts.clear();
+        super.onDisable();
     }
 
     @SubscribeEvent
@@ -75,6 +77,7 @@ public class TotemTrackerModule extends ClientModule {
         MutableComponent msg = ChatTextFormatter.getClientPrefix();
 
         if (self) {
+            System.out.println("test");
             msg.append(Component.literal("Вам ").withStyle(ChatFormatting.GRAY)).append(Component.literal("сбили ").withStyle(ChatFormatting.WHITE));
         } else {
             String name = player.isInvisible() ? "Кто-то" : player.getGameProfile().name();

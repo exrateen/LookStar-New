@@ -23,8 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 public class DrawModule implements RenderGui {
-    private static final int MODULE_BG = new Color(24, 22, 23, 255).getRGB();
-    private static final int MODULE_ACTIVE_BG = new Color(28, 26, 27, 255).getRGB();
+
     private static float savedScrollOffset;
     private static ModuleCategory savedCategory;
 
@@ -289,7 +288,7 @@ public class DrawModule implements RenderGui {
             float knobProgress = (float) toggleState.knob.getOutput();
             float glowProgress = (float) toggleState.glow.getOutput();
 
-            int bgColor = CsGuiStyle.lerpColor(MODULE_BG, MODULE_ACTIVE_BG, glowProgress);
+            int bgColor = CsGuiStyle.lerpColor(CsGuiStyle.MODULE_BG, CsGuiStyle.MODULE_ACTIVE_BG, glowProgress);
 
             float drawY = currentY + slideY;
 
