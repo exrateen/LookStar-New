@@ -25,16 +25,18 @@ import java.util.Set;
 public class DrawFriends implements RenderGui {
 
     private static final float CONTENT_W = 365f;
-    private static final float BODY_TOP_GAP = 8f;
+    private static final float BODY_TOP_GAP = 1f;
     private static final float VIEWPORT_H = 284f;
 
-    private static final float FIELD_H = 18f;
+    private static final float FIELD_H = 24f;
     private static final float FIELD_W = 228f;
     private static final float BTN_GAP = 4f;
     private static final float ADD_BTN_W = 58f;
 
     private static final float LIST_TOP_GAP = 8f;
-    private static final float ROW_H = 22f;
+    private static final float ROW_H = 26f;
+    public static final float ROW_RADIUS = 4f;
+
     private static final float ROW_GAP = 3f;
     private static final float ROW_PAD = 6f;
     private static final float DELETE_W = 42f;
@@ -150,10 +152,6 @@ public class DrawFriends implements RenderGui {
 
     private boolean isInside(float mouseX, float mouseY, float x, float y, float w, float h) {
         return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
-    }
-
-    private static float radius(float w, float h) {
-        return Math.min(w, h) / 6f;
     }
 
     private char iconOf(String name) {
@@ -308,8 +306,8 @@ public class DrawFriends implements RenderGui {
         int bg = focused || hover ? CsGuiStyle.COL_SIDEBAR_HOVER : CsGuiStyle.COL_DESIGN_BG;
         int outline = focused ? CsGuiStyle.COL_DESIGN_LOGO_ICON : CsGuiStyle.COL_DESIGN_OUTLINE;
 
-        GuiRenderer.drawRoundedRect(projection, x, y, FIELD_W, FIELD_H, radius(FIELD_W, FIELD_H), al(bg), false);
-        GuiRenderer.drawOutline(projection, x, y, FIELD_W, FIELD_H, radius(FIELD_W, FIELD_H), 1f, al(outline), false);
+        GuiRenderer.drawRoundedRect(projection, x, y, FIELD_W, FIELD_H, ROW_RADIUS, al(bg), false);
+        GuiRenderer.drawOutline(projection, x, y, FIELD_W, FIELD_H, ROW_RADIUS, 1f, al(outline), false);
 
         if (statusVisible()) {
             MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, status, textX, textY, TEXT_SIZE, al(statusColor), false);
@@ -346,8 +344,8 @@ public class DrawFriends implements RenderGui {
         int bg = hover ? CsGuiStyle.COL_SIDEBAR_HOVER : CsGuiStyle.COL_DESIGN_BG;
         int color = hover ? CsGuiStyle.COL_DESIGN_VALUE : CsGuiStyle.COL_DESIGN_LABEL;
 
-        GuiRenderer.drawRoundedRect(projection, x, y, ADD_BTN_W, FIELD_H, radius(ADD_BTN_W, FIELD_H), al(bg), false);
-        GuiRenderer.drawOutline(projection, x, y, ADD_BTN_W, FIELD_H, radius(ADD_BTN_W, FIELD_H), 1f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
+        GuiRenderer.drawRoundedRect(projection, x, y, ADD_BTN_W, FIELD_H, ROW_RADIUS, al(bg), false);
+        GuiRenderer.drawOutline(projection, x, y, ADD_BTN_W, FIELD_H, ROW_RADIUS, 1f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
 
         float textW = MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, "add", TEXT_SIZE);
         MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "add", x + (ADD_BTN_W / 2f) - (textW / 2f), y + 6f, TEXT_SIZE, al(color), false);
@@ -358,8 +356,8 @@ public class DrawFriends implements RenderGui {
         float y = getFieldY();
         float w = getInfoW();
 
-        GuiRenderer.drawRoundedRect(projection, x, y, w, FIELD_H, radius(w, FIELD_H), al(CsGuiStyle.COL_DESIGN_BG), false);
-        GuiRenderer.drawOutline(projection, x, y, w, FIELD_H, radius(w, FIELD_H), 1f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
+        GuiRenderer.drawRoundedRect(projection, x, y, w, FIELD_H, ROW_RADIUS, al(CsGuiStyle.COL_DESIGN_BG), false);
+        GuiRenderer.drawOutline(projection, x, y, w, FIELD_H, ROW_RADIUS, 1f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
 
         int onlineCount = 0;
         for (String name : names) {
@@ -376,8 +374,8 @@ public class DrawFriends implements RenderGui {
 
         int bg = ColorUtil.lerpColor(CsGuiStyle.COL_DESIGN_BG, CsGuiStyle.COL_SIDEBAR_HOVER, hover ? 0.5f : 0f);
 
-        GuiRenderer.drawRoundedRect(projection, x, rowY, CONTENT_W, ROW_H, radius(CONTENT_W, ROW_H), al(bg), false);
-        GuiRenderer.drawOutline(projection, x, rowY, CONTENT_W, ROW_H, radius(CONTENT_W, ROW_H), 1f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
+        GuiRenderer.drawRoundedRect(projection, x, rowY, CONTENT_W, ROW_H,ROW_RADIUS, al(bg), false);
+        GuiRenderer.drawOutline(projection, x, rowY, CONTENT_W, ROW_H, ROW_RADIUS, 1f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
 
         MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, String.valueOf(iconOf(name)), x + ROW_PAD, rowY + TEXT_Y, TEXT_SIZE, al(CsGuiStyle.COL_DESIGN_LABEL), false);
         MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, name, x + ROW_PAD + 12f, rowY + TEXT_Y, TEXT_SIZE, al(CsGuiStyle.COL_DESIGN_VALUE), false);
@@ -395,8 +393,8 @@ public class DrawFriends implements RenderGui {
         String label = armed ? "sure?" : "delete";
         float textW = MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, label, SMALL_TEXT_SIZE);
 
-        GuiRenderer.drawRoundedRect(projection, deleteX, deleteY, DELETE_W, DELETE_H, radius(DELETE_W, DELETE_H), al(CsGuiStyle.COL_DESIGN_BG), false);
-        GuiRenderer.drawOutline(projection, deleteX, deleteY, DELETE_W, DELETE_H, radius(DELETE_W, DELETE_H), 1f, al(armed ? CsGuiStyle.COL_DESIGN_LOGO_ICON : CsGuiStyle.COL_DESIGN_OUTLINE), false);
+        GuiRenderer.drawRoundedRect(projection, deleteX, deleteY, DELETE_W, DELETE_H, ROW_RADIUS, al(CsGuiStyle.COL_DESIGN_BG), false);
+        GuiRenderer.drawOutline(projection, deleteX, deleteY, DELETE_W, DELETE_H, ROW_RADIUS, 1f, al(armed ? CsGuiStyle.COL_DESIGN_LOGO_ICON : CsGuiStyle.COL_DESIGN_OUTLINE), false);
         MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, label, deleteX + (DELETE_W / 2f) - (textW / 2f), deleteY + 5f, SMALL_TEXT_SIZE, al(armed ? CsGuiStyle.COL_DESIGN_LOGO_ICON : CsGuiStyle.COL_DESIGN_LABEL), false);
     }
 

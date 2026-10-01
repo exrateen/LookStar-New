@@ -17,14 +17,6 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Persists the activity log as a single JSON document, keyed by day.
- *
- * Writes are done to a temporary file first and then moved into place, so a
- * crash or power loss mid-write can never leave behind a half-written,
- * corrupted data file - the readable file is always either the old complete
- * version or the new complete version, never something in between.
- */
 public final class JsonFileActivityStore implements ActivityStore {
 
     private static final Logger LOG = Logger.getLogger(JsonFileActivityStore.class.getName());
@@ -34,10 +26,6 @@ public final class JsonFileActivityStore implements ActivityStore {
     private final Path dataFile;
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    /**
-     * @param dataDirectory directory the data file lives in; created if missing.
-     * @param fileName      e.g. "activity.json"
-     */
     public JsonFileActivityStore(Path dataDirectory, String fileName) {
         this.dataFile = dataDirectory.resolve(fileName);
         ensureDirectoryExists(dataDirectory);
@@ -64,10 +52,6 @@ public final class JsonFileActivityStore implements ActivityStore {
             Map<String, DailyActivityLog> parsed = gson.fromJson(json, MAP_TYPE);
             return parsed != null ? parsed : new HashMap<>();
         } catch (IOException | RuntimeException e) {
-            // Gson throws unchecked JsonSyntaxException/MalformedJsonException on a
-            // damaged file. load() runs from the ActivityTracker constructor, which
-            // runs from the client entrypoint, so letting that escape would take the
-            // whole client down over a corrupt stats file. Start empty instead.
             LOG.log(Level.SEVERE, "Could not read activity data file: " + dataFile, e);
             return new HashMap<>();
         }
@@ -90,7 +74,6 @@ public final class JsonFileActivityStore implements ActivityStore {
         try {
             Files.move(tempFile, dataFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (AtomicMoveNotSupportedException e) {
-            // Network shares and some container filesystems reject ATOMIC_MOVE.
             Files.move(tempFile, dataFile, StandardCopyOption.REPLACE_EXISTING);
         }
     }
@@ -99,7 +82,6 @@ public final class JsonFileActivityStore implements ActivityStore {
         try {
             Files.deleteIfExists(file);
         } catch (IOException e) {
-            // A leftover temp file is harmless; the next save overwrites it.
             LOG.log(Level.FINE, "Could not remove stale temp file: " + file, e);
         }
     }

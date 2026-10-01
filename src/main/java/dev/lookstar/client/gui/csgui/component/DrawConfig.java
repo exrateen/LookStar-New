@@ -35,7 +35,7 @@ public class DrawConfig implements RenderGui {
     private static final float SAVE_BTN_W = 58f;
 
     private static final float LIST_TOP_GAP = 5f;
-    private static final float ROW_H = 22f;
+    private static final float ROW_H = 26f;
     private static final float ROW_GAP = 3f;
     private static final float ROW_PAD = 6f;
     private static final float DELETE_W = 42f;

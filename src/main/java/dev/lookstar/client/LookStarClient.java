@@ -17,6 +17,7 @@ import dev.lookstar.client.theme.ThemeManager;
 import dev.lookstar.client.util.activity.ActivityTracker;
 import dev.lookstar.client.util.events.EventManager;
 import dev.lookstar.client.util.lang.TranslationManager;
+import dev.lookstar.client.util.music.MusicTracker;
 import dev.lookstar.client.util.player.PlayerToServerUtil;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
@@ -74,6 +75,7 @@ public final class LookStarClient implements ClientModInitializer {
         GifCacheService gifStorageService = new GifCacheService();
         DiscordAvatarService discordAvatarService = new DiscordAvatarService();
         ActivityTracker activityTracker = new ActivityTracker();
+        MusicTracker musicTracker = new MusicTracker();
 
         return new Services(
                 eventBus,
@@ -91,7 +93,8 @@ public final class LookStarClient implements ClientModInitializer {
                 potionEffectService,
                 gifStorageService,
                 discordAvatarService,
-                activityTracker
+                activityTracker,
+                musicTracker
         );
     }
 
@@ -122,8 +125,13 @@ public final class LookStarClient implements ClientModInitializer {
 
         TranslationManager.preloadAll();
 
+
         Minecraft.getInstance().execute(() -> this.services.configManager().loadConfig(this.services.configManager().getCurrentConfigName()));
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> this.services.activityTracker().close()));
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            this.services.activityTracker().close();
+            this.services.musicTracker().shutdown();
+        }));
+//        Runtime.getRuntime().addShutdownHook(new Thread(() -> this.services.activityTracker().close()));
 
 
         this.services.ircManager().start();
@@ -193,6 +201,10 @@ public final class LookStarClient implements ClientModInitializer {
         return services().activityTracker();
     }
 
+    public MusicTracker getMusicTracker() {
+        return services().musicTracker();
+    }
+
 
 
     private Services services() {
@@ -222,7 +234,8 @@ public final class LookStarClient implements ClientModInitializer {
             PotionEffectService potionEffectService,
             GifCacheService gifStorageService,
             DiscordAvatarService discordAvatarService,
-            ActivityTracker activityTracker
+            ActivityTracker activityTracker,
+            MusicTracker musicTracker
     ) {
     }
 }

@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -13,20 +14,28 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 public class TrapCooldownTracker {
     private static final TrapCooldownTracker INSTANCE = new TrapCooldownTracker();
     private final Minecraft mc = Minecraft.getInstance();
 
-    private TrapCountdown activeCountdown;
-    private BlockPos activeTrapCenter;
-    private int prevScrap = -1, prevPrismarine = -1, prevChorus = -1;
+    private final List<Timer> timers = new ArrayList<>();
+
+    private int prevScrap = -1, prevPrismarine = -1, prevChorus = -1, prevKelp = -1;
     private int structureCheckDelay = 0;
+    private Direction structureFacing = Direction.SOUTH;
     private boolean rightClicked = false;
     private int countBeforeClick = -1;
     private int clickTimeout = 0;
     private TrapType pendingType = null;
+    private boolean pendingPlast = false;
+    private boolean pendingVertical = false;
+    private Direction pendingFacing = Direction.SOUTH;
 
     public static TrapCooldownTracker getInstance() {
         return INSTANCE;
@@ -36,21 +45,29 @@ public class TrapCooldownTracker {
         LocalPlayer player = mc.player;
         if (player == null) return;
 
-
         if (isHolding(player, Items.PRISMARINE_SHARD)) {
-            setupClick(countItem(player, Items.PRISMARINE_SHARD), TrapType.EXPLOSIVE);
+            setupClick(countItem(player, Items.PRISMARINE_SHARD), TrapType.EXPLOSIVE, false);
         } else if (isHolding(player, Items.CHORUS_FRUIT)) {
-            setupClick(countItem(player, Items.CHORUS_FRUIT), TrapType.HOLYWORLD);
+            setupClick(countItem(player, Items.CHORUS_FRUIT), TrapType.HOLYWORLD, false);
         } else if (isHolding(player, Items.NETHERITE_SCRAP)) {
-            setupClick(countItem(player, Items.NETHERITE_SCRAP), null);
+            setupClick(countItem(player, Items.NETHERITE_SCRAP), null, false);
+        } else if (isHolding(player, Items.DRIED_KELP)) {
+            setupClick(countItem(player, Items.DRIED_KELP), null, true);
         }
     }
 
-    private void setupClick(int count, TrapType type) {
+    private void setupClick(int count, TrapType type, boolean isPlast) {
+        LocalPlayer player = mc.player;
+
         this.countBeforeClick = count;
         this.rightClicked = true;
         this.clickTimeout = 10;
         this.pendingType = type;
+        this.pendingPlast = isPlast;
+
+        Direction facing = player == null ? Direction.SOUTH : Direction.getApproximateNearest(player.getLookAngle());
+        this.pendingFacing = facing;
+        this.pendingVertical = isPlast && facing.getAxis() == Direction.Axis.Y;
     }
 
     public void clientTick(TrapCooldownsModule module) {
@@ -65,6 +82,7 @@ public class TrapCooldownTracker {
         int scrap = countItem(player, Items.NETHERITE_SCRAP);
         int prism = countItem(player, Items.PRISMARINE_SHARD);
         int chor = countItem(player, Items.CHORUS_FRUIT);
+        int kelp = countItem(player, Items.DRIED_KELP);
 
         if (clickTimeout > 0) {
             if (--clickTimeout == 0) resetClickState();
@@ -72,71 +90,44 @@ public class TrapCooldownTracker {
 
         if (rightClicked && countBeforeClick >= 0) {
 
-            boolean used = (pendingType == TrapType.EXPLOSIVE && prism < prevPrismarine) ||
-                    (pendingType == TrapType.HOLYWORLD && chor < prevChorus) ||
-                    (pendingType == null && scrap < prevScrap);
+            boolean used = (pendingType == TrapType.EXPLOSIVE && prism < prevPrismarine)
+                    || (pendingType == TrapType.HOLYWORLD && chor < prevChorus)
+                    || (pendingType == null && !pendingPlast && scrap < prevScrap)
+                    || (pendingPlast && kelp < prevKelp);
 
             if (used) {
-                if (pendingType != null) startCountdown(pendingType, findTrapCenter(mc.level, player.blockPosition()));
-                else structureCheckDelay = 3;
-                resetClickState();
+                if (pendingPlast) {
+                    startCountdown(pendingVertical ? TrapType.PLAST_LONG : TrapType.PLAST_NORMAL, player.blockPosition(), pendingFacing);
+                    resetClickState();
+                } else if (pendingType != null) {
+                    startCountdown(pendingType, findTrapCenter(mc.level, player.blockPosition()), pendingFacing);
+                    resetClickState();
+                } else {
+                    structureCheckDelay = 3;
+                    structureFacing = pendingFacing;
+                    resetClickState();
+                }
             }
         }
 
         if (structureCheckDelay > 0 && --structureCheckDelay == 0) {
-            startCountdown(detectTrap(player, mc.level), findTrapCenter(mc.level, player.blockPosition()));
+            startCountdown(detectTrap(player, mc.level),
+                    findTrapCenter(mc.level, player.blockPosition()),
+                    structureFacing);
         }
 
         prevScrap = scrap;
         prevPrismarine = prism;
         prevChorus = chor;
+        prevKelp = kelp;
 
-        if (activeCountdown != null) {
-            boolean isAllowed = switch (activeCountdown.type) {
-                case NORMAL -> module.ftNormal.isEnabled();
-                case DRAGON -> module.ftDragon.isEnabled();
-                case EXPLOSIVE -> module.ftExplosive.isEnabled();
-                case HOLYWORLD -> module.hwTrap.isEnabled();
-            };
-
-            if (isAllowed && module.displayMode.is("ActionBar")) {
-                sendActionBar(player, module.barColor.getColor());
-            }
-
-            if (activeCountdown.isFinished()) {
-                activeCountdown = null;
-                activeTrapCenter = null;
-            }
-        }
-    }
-
-    private void sendActionBar(LocalPlayer player, Color color) {
-        String text = activeCountdown.type.format(activeCountdown.getRemSeconds());
-        String bar = buildBar(activeCountdown.getProgress());
-        player.displayClientMessage(Component.literal(text + " ")
-                .withStyle(style -> style.withColor(color.getRGB()))
-                .append(Component.literal(bar)), true);
-    }
-
-    private String buildBar(float progress) {
-        int filled = Mth.floor(progress * 10.0F);
-
-        ChatFormatting colorCode = switch (activeCountdown.type) {
-            case DRAGON -> ChatFormatting.LIGHT_PURPLE;
-            case EXPLOSIVE -> ChatFormatting.BLUE;
-            case HOLYWORLD -> ChatFormatting.DARK_PURPLE;
-            default -> ChatFormatting.RED;
-        };
-
-        return "§8▌" + colorCode + "█".repeat(filled) +
-                "§8" + "░".repeat(10 - filled) +
-                "▌";
+        long now = System.currentTimeMillis();
+        timers.removeIf(t -> now - t.start >= t.type.dur);
     }
 
     private TrapType detectTrap(LocalPlayer p, Level w) {
         BlockPos pos = p.blockPosition();
 
-        int small = countNetherite(w, pos, 1);
         int big = countNetherite(w, pos, 3);
 
         if (big == 0) return TrapType.NORMAL;
@@ -156,7 +147,6 @@ public class TrapCooldownTracker {
                 count++;
             }
         }
-
         return count;
     }
 
@@ -186,47 +176,42 @@ public class TrapCooldownTracker {
         return new BlockPos(centerX, centerY, centerZ);
     }
 
-    private void startCountdown(TrapType t, BlockPos center) {
-        activeCountdown = new TrapCountdown(t);
-        activeTrapCenter = center;
+    private void startCountdown(TrapType t, BlockPos center, Direction facing) {
+        timers.removeIf(timer -> timer.type == t);
+        timers.add(new Timer(UUID.randomUUID(), t, System.currentTimeMillis(), center, facing));
     }
 
-    public boolean hasActiveCountdown() {
-        return activeCountdown != null;
-    }
+    public List<TimerEntry> getActiveTimers() {
+        long now = System.currentTimeMillis();
 
-    public TrapType getActiveTrapType() {
-        return activeCountdown == null ? null : activeCountdown.type;
-    }
+        List<TimerEntry> entries = new ArrayList<>(timers.size());
+        for (Timer timer : timers) {
+            long elapsed = now - timer.start;
+            if (elapsed >= timer.type.dur) continue;
 
-    public int getRemSeconds() {
-        return activeCountdown == null ? 0 : activeCountdown.getRemSeconds();
-    }
+            int rem = (int) Math.ceil((timer.type.dur - elapsed) / 1000.0);
+            float progress = Mth.clamp(elapsed / (float) timer.type.dur, 0.0F, 1.0F);
 
-    public float getProgress() {
-        return activeCountdown == null ? 0f : activeCountdown.getProgress();
-    }
+            entries.add(new TimerEntry(timer.id, timer.type, timer.type.format(rem), rem, progress, timer.center, timer.facing));
+        }
 
-    public String getActiveCountdownText() {
-        if (activeCountdown == null) return "";
-        return String.format(Locale.ROOT, "%dс", activeCountdown.getRemSeconds());
-    }
-
-    public BlockPos getActiveTrapCenter() {
-        return activeTrapCenter;
+        entries.sort(Comparator.comparingLong((TimerEntry e) -> -e.startMillis()));
+        return List.copyOf(entries);
     }
 
     public void reset() {
-        activeCountdown = null;
-        activeTrapCenter = null;
+        timers.clear();
         resetClickState();
-        prevScrap = prevPrismarine = prevChorus = -1;
+        prevScrap = prevPrismarine = prevChorus = prevKelp = -1;
+        structureCheckDelay = 0;
     }
 
     private void resetClickState() {
         rightClicked = false;
         countBeforeClick = -1;
         pendingType = null;
+        pendingPlast = false;
+        pendingVertical = false;
     }
 
     private boolean isHolding(LocalPlayer p, net.minecraft.world.item.Item item) {
@@ -249,18 +234,25 @@ public class TrapCooldownTracker {
         return total;
     }
 
+
     public enum TrapType {
-        NORMAL(15000, "§a▶ §7Трапка (FT): §f%dс"),
-        DRAGON(30000, "§d▶ §7Драконья (FT): §f%dс"),
-        EXPLOSIVE(10000, "§9▶ §7Взрывная (FT): §f%dс"),
-        HOLYWORLD(10000, "§5▶ §7Трапка (HW): §f%dс");
+        NORMAL(15000, "§a▶ §7Трапка (FT): §f%dс", ChatFormatting.RED, TimerKind.TRAP),
+        DRAGON(30000, "§d▶ §7Драконья (FT): §f%dс", ChatFormatting.LIGHT_PURPLE, TimerKind.TRAP),
+        EXPLOSIVE(10000, "§9▶ §7Взрывная (FT): §f%dс", ChatFormatting.BLUE, TimerKind.TRAP),
+        HOLYWORLD(10000, "§5▶ §7Трапка (HW): §f%dс", ChatFormatting.DARK_PURPLE, TimerKind.TRAP),
+        PLAST_NORMAL(20000, "§6▶ §7Пласт: §f%dс", ChatFormatting.GOLD, TimerKind.PLAST_NORMAL),
+        PLAST_LONG(60000, "§6▶ §7Пласт (60с): §f%dс", ChatFormatting.GOLD, TimerKind.PLAST_LONG);
 
-        final long dur;
+        public final long dur;
         final String msg;
+        public final ChatFormatting bar;
+        public final TimerKind kind;
 
-        TrapType(long d, String m) {
+        TrapType(long d, String m, ChatFormatting bar, TimerKind kind) {
             this.dur = d;
             this.msg = m;
+            this.bar = bar;
+            this.kind = kind;
         }
 
         public String format(int sec) {
@@ -268,24 +260,32 @@ public class TrapCooldownTracker {
         }
     }
 
-    private static class TrapCountdown {
-        final TrapType type;
-        final long start = System.currentTimeMillis();
+    public enum TimerKind {
+        TRAP,
+        PLAST_NORMAL,
+        PLAST_LONG
+    }
 
-        TrapCountdown(TrapType t) {
-            this.type = t;
-        }
+    private record Timer(UUID id, TrapType type, long start, BlockPos center, Direction facing) {
+    }
 
-        boolean isFinished() {
-            return System.currentTimeMillis() - start >= type.dur;
+    public record TimerEntry(UUID id, TrapType type, String text, int remSeconds, float progress, BlockPos center, Direction facing) {
+        long startMillis() {
+            return System.currentTimeMillis() - Math.round((1.0F - progress) * type.dur);
         }
+    }
 
-        float getProgress() {
-            return Math.min(1f, (float) (System.currentTimeMillis() - start) / type.dur);
-        }
+    public static Component buildActionBar(TimerEntry entry, Color color) {
+        String text = entry.text();
+        String bar = buildBar(entry);
 
-        int getRemSeconds() {
-            return (int) Math.ceil((type.dur - (System.currentTimeMillis() - start)) / 1000.0);
-        }
+        return Component.literal(text + " ")
+                .withStyle(style -> style.withColor(color.getRGB()))
+                .append(Component.literal(bar));
+    }
+
+    public static String buildBar(TimerEntry entry) {
+        int filled = Mth.floor(entry.progress() * 10.0F);
+        return "§8▌" + entry.type().bar + "█".repeat(filled) + "§8" + "░".repeat(10 - filled) + "▌";
     }
 }

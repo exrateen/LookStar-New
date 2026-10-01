@@ -142,7 +142,7 @@ public class DrawEvents implements RenderGui {
         if (networkTab == 0) {
             funTime.mouseScrolled(mouseX, mouseY, amount);
         } else {
-            hollyWorld.mouseScrolled(amount);
+            hollyWorld.mouseScrolled(mouseX, mouseY, amount);
         }
     }
 

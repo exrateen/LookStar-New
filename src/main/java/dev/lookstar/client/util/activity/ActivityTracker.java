@@ -57,10 +57,6 @@ public final class ActivityTracker implements AutoCloseable {
 
             dailyLog(currentSessionStartMillis).recordLaunch();
 
-            // Start the worker before the save: if the write ever throws, the
-            // session would otherwise stay "active" with no autosave running and
-            // only flush at exit. The first tick is autosaveIntervalSeconds away,
-            // so this cannot race the save.
             beginAutosave();
 
             store.save(activity);
@@ -205,8 +201,6 @@ public final class ActivityTracker implements AutoCloseable {
         if (!sessionRunning || currentSessionStartMillis <= 0L) {
             return 0L;
         }
-        // Wall clock jumped backwards mid-session: report zero rather than a
-        // negative chunk, which would otherwise subtract from the stored totals.
         return Math.max(0L, System.currentTimeMillis() - currentSessionStartMillis);
     }
 

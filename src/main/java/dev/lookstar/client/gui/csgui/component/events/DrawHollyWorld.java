@@ -179,7 +179,15 @@ public class DrawHollyWorld {
         }
     }
 
-    public void mouseScrolled(double amount) {
+
+    public void mouseScrolled(float mouseX, float mouseY, double amount) {
+        float listX = getListX();
+        float listY = getListY();
+        float listWidth = getListWidth();
+        float listHeight = getListHeight();
+
+        if (!isInside(mouseX, mouseY, listX, listY, listWidth, listHeight)) return;
+
         if (maxScroll <= 0f) {
             targetScrollOffset = 0f;
             return;
