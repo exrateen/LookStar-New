@@ -204,6 +204,10 @@ public class MsdfTextRenderer {
         textRainbow(context, MsdfFontRegistry.getDefault(), text, x, y, size, speed, false);
     }
 
+    public static void textRainbow(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, float speed) {
+        textRainbow(context, font, text, x, y, size, speed, false);
+    }
+
     public static void textRainbow(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, float speed, boolean overrideContext) {
         if (overrideContext) {
             GuiRenderer.addOverrideTask(() -> textRainbow(context, font, text, x, y, size, speed, false));
@@ -211,17 +215,55 @@ public class MsdfTextRenderer {
         }
         if (font == null || text.isEmpty())
             return;
+        float z = GuiRenderer.isOverrideActive() ? 500.0f : 0.0f;
+        double base = cycleOffset(speed);
         int[] colors = new int[text.length()];
-        long time = System.currentTimeMillis();
         for (int i = 0; i < text.length(); i++) {
-            float hue = ((time * speed / 1000f) + i * 0.1f) % 1.0f;
+            float hue = (float) (((base + i * 0.07) % 1.0 + 1.0) % 1.0);
             colors[i] = hsbToRgb(hue, 1.0f, 1.0f);
         }
-        MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, 500.0f);
+        MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, z);
     }
 
     public static void textGradient(GuiGraphics context, String text, float x, float y, float size, int startColor, int endColor) {
         textGradient(context, MsdfFontRegistry.getDefault(), text, x, y, size, startColor, endColor, false);
+    }
+
+    public static void textGradientLooping(GuiGraphics context, String text, float x, float y, float size, int startColor,
+                                          int endColor, float speed) {
+        textGradientLooping(context, MsdfFontRegistry.getDefault(), text, x, y, size, startColor, endColor, speed, false);
+    }
+
+    public static void textGradientLooping(GuiGraphics context, MsdfFont font, String text, float x, float y, float size,
+                                          int startColor, int endColor, float speed) {
+        textGradientLooping(context, font, text, x, y, size, startColor, endColor, speed, false);
+    }
+
+    public static void textGradientLooping(GuiGraphics context, MsdfFont font, String text, float x, float y, float size,
+                                          int startColor, int endColor, float speed, boolean overrideContext) {
+        if (overrideContext) {
+            GuiRenderer.addOverrideTask(() -> textGradientLooping(context, font, text, x, y, size, startColor, endColor,
+                    speed, false));
+            return;
+        }
+        if (font == null || text.isEmpty())
+            return;
+        float z = GuiRenderer.isOverrideActive() ? 500.0f : 0.0f;
+        int start = ColorUtil.setAlpha(startColor, 255);
+        int end = ColorUtil.setAlpha(endColor, 255);
+        double base = cycleOffset(speed);
+        int n = text.length();
+        int[] colors = new int[n];
+        for (int i = 0; i < n; i++) {
+            double p = ((base + (n > 1 ? (double) i / (n - 1) : 0.0) * 0.5) % 1.0 + 1.0) % 1.0;
+            float tri = (float) (1.0 - Math.abs(2.0 * p - 1.0));
+            colors[i] = ColorUtil.lerpColor(start, end, tri);
+        }
+        MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, z);
+    }
+
+    public static void textGradient(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int startColor, int endColor) {
+        textGradient(context, font, text, x, y, size, startColor, endColor, false);
     }
 
     public static void textGradient(GuiGraphics context, MsdfFont font, String text, float x, float y, float size, int startColor, int endColor, boolean overrideContext) {
@@ -232,11 +274,12 @@ public class MsdfTextRenderer {
         if (font == null || text.isEmpty())
             return;
         int[] colors = new int[text.length()];
+        float z = GuiRenderer.isOverrideActive() ? 500.0f : 0.0f;
         for (int i = 0; i < text.length(); i++) {
             float t = text.length() > 1 ? (float) i / (text.length() - 1) : 0;
             colors[i] = ColorUtil.lerpColor(startColor, endColor, t);
         }
-        MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, 500.0f);
+        MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, z);
     }
 
     public static void textColored(GuiGraphics context, String text, float x, float y, float size, int... colors) {
@@ -253,6 +296,11 @@ public class MsdfTextRenderer {
             return;
         float z = GuiRenderer.isOverrideActive() ? 500.0f : 0.0f;
         MsdfTextRenderPipeline.drawStringColored(GuiRenderer.currentProjection(), font, text, x, y, size, colors, z);
+    }
+
+    private static double cycleOffset(float speed) {
+        double seconds = (System.currentTimeMillis() % 3_600_000L) / 1000.0;
+        return (seconds * speed / 1000.0) % 1.0;
     }
 
     private static int hsbToRgb(float hue, float saturation, float brightness) {
@@ -298,6 +346,6 @@ public class MsdfTextRenderer {
                 }
             }
         }
-        return ColorUtil.rgb(r, g, b);
+        return ColorUtil.getColor(r, g, b, 255);
     }
 }

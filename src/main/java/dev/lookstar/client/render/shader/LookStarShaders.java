@@ -25,7 +25,9 @@ public final class LookStarShaders {
     public static final ShaderProgram MENU_RAYS = program("ui/menu_rays/menu_rays");
     public static final ShaderProgram RAY_BACKGROUND = program("ui/ray_background/ray_background");
     public static final ShaderProgram MSDF_TEXT = program("ui/msdf_text/msdf_text");
-    public static final ShaderProgram MSDF_GLOW = program("ui/msdf_text/msdf_glow");
+    public static final Identifier GLOW_FULLSCREEN = id("ui/msdf_text/glow_fullscreen_vertex");
+    public static final Identifier GLOW_BLUR = id("ui/msdf_text/glow_blur_fragment");
+    public static final Identifier GLOW_COMPOSITE = id("ui/msdf_text/glow_composite_fragment");
     public static final ShaderProgram ROUNDED_OUTLINE = program("ui/rounded_outline/rounded_outline");
     public static final ShaderProgram ROUNDED_RECT = program("ui/rounded_rect/rounded_rect");
     public static final ShaderProgram SCANLINES = program("ui/scanlines/scanlines");
@@ -73,7 +75,6 @@ public final class LookStarShaders {
                 MENU_RAYS,
                 RAY_BACKGROUND,
                 MSDF_TEXT,
-                MSDF_GLOW,
                 ROUNDED_OUTLINE,
                 ROUNDED_RECT,
                 SCANLINES,
@@ -81,6 +82,10 @@ public final class LookStarShaders {
                 SCANWORLD_COMPOSITE,
                 TEXTURED_QUAD
         ));
+
+        refs.add(shader("ui/msdf_text/glow_fullscreen_vertex", ShaderType.VERTEX));
+        refs.add(shader("ui/msdf_text/glow_blur_fragment", ShaderType.FRAGMENT));
+        refs.add(shader("ui/msdf_text/glow_composite_fragment", ShaderType.FRAGMENT));
 
         refs.add(shader("post/fogblur/fogblur", ShaderType.VERTEX));
         refs.add(shader("post/fogblur/kawase", ShaderType.VERTEX));

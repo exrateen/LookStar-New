@@ -28,21 +28,20 @@ import java.util.OptionalInt;
 
 public class MsdfTextRenderPipeline {
 
-    private static final int MAX_GLYPHS = 128;
-    private static final int MSDF_DATA_SIZE = 128;
-    private static final int GLYPH_DATA_SIZE = MAX_GLYPHS * 2 * 16;
+    static final int MAX_GLYPHS = 128;
+    static final int MSDF_DATA_SIZE = 128;
+    static final int GLYPH_DATA_SIZE = MAX_GLYPHS * 2 * 16;
 
     private static RenderPipeline pipeline;
-    private static RenderPipeline glowPipeline;
     private static GpuBuffer msdfBuffer;
     private static GpuBuffer glyphBuffer;
-    private static ByteBuffer msdfData;
-    private static ByteBuffer glyphData;
+    static ByteBuffer msdfData;
+    static ByteBuffer glyphData;
     private static boolean initialized = false;
 
     public static void init() {
         if (initialized) {
-            initGlow();
+            MsdfGlowRenderer.init();
             return;
         }
 
@@ -75,31 +74,8 @@ public class MsdfTextRenderPipeline {
             msdfData = MemoryUtil.memAlloc(MSDF_DATA_SIZE);
             glyphData = MemoryUtil.memAlloc(GLYPH_DATA_SIZE);
             initialized = true;
-            initGlow();
         } catch (Exception e) {
             LookStarClient.LOGGER.error("Failed to initialize MSDF text pipeline", e);
-        }
-    }
-
-    private static void initGlow() {
-        if (glowPipeline != null) return;
-
-        try {
-            glowPipeline = RenderPipeline.builder()
-                    .withLocation(LookStarShaders.id("msdf_glow"))
-                    .withVertexShader(LookStarShaders.MSDF_GLOW.vertex())
-                    .withFragmentShader(LookStarShaders.MSDF_GLOW.fragment())
-                    .withVertexFormat(VertexFormat.builder().build(), VertexFormat.Mode.TRIANGLES)
-                    .withUniform("MsdfData", UniformType.UNIFORM_BUFFER)
-                    .withUniform("GlyphData", UniformType.UNIFORM_BUFFER)
-                    .withSampler("Sampler0")
-                    .withBlend(BlendFunction.TRANSLUCENT)
-                    .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
-                    .withDepthWrite(false)
-                    .withCull(false)
-                    .build();
-        } catch (Exception e) {
-            LookStarClient.LOGGER.error("Failed to initialize MSDF glow pipeline", e);
         }
     }
 
@@ -126,24 +102,17 @@ public class MsdfTextRenderPipeline {
 
     public static void drawStringGlow(Matrix4f matrix, MsdfFont font, String text, float x, float y, float size,
                                       int textColor, int glowColor, float glowIntensity, float z) {
-        if (!initialized || glowPipeline == null || font == null || font.isLoaded() || text.isEmpty())
+        if (!initialized || font == null || font.isLoaded() || text.isEmpty())
             return;
 
         float scale = size / font.getEmSize();
         float baseline = y + font.getAscender() * scale;
 
-        msdfData.clear();
-        putMatrix(msdfData, matrix);
-        putColor(msdfData, textColor);
-        putColor(msdfData, glowColor);
-        msdfData.putFloat(font.getPxRange()).putFloat(glowIntensity).putFloat(0).putFloat(0);
-        msdfData.putFloat(z).putFloat(0).putFloat(0).putFloat(0);
-        msdfData.flip();
-
         int glyphCount = writeGlyphs(font, text, x, baseline, scale);
         if (glyphCount == 0) return;
 
-        renderGlow(font, glyphCount);
+        MsdfGlowRenderer.draw(matrix, font, glyphCount, glowColor, glowIntensity, z);
+        drawString(matrix, font, text, x, y, size, textColor, 0.0f, z);
     }
 
     public static void drawStringColored(Matrix4f matrix, MsdfFont font, String text, float x, float y, float size,
@@ -193,7 +162,7 @@ public class MsdfTextRenderPipeline {
         return glyph.advance() * scale;
     }
 
-    private static int writeGlyphs(MsdfFont font, String text, float cursorX, float baseline, float scale) {
+    static int writeGlyphs(MsdfFont font, String text, float cursorX, float baseline, float scale) {
         glyphData.clear();
         int glyphCount = 0;
 
@@ -227,14 +196,14 @@ public class MsdfTextRenderPipeline {
         buffer.putFloat(glyph.u1() - glyph.u0()).putFloat(glyph.v1() - glyph.v0());
     }
 
-    private static void putMatrix(ByteBuffer buffer, Matrix4f matrix) {
+    static void putMatrix(ByteBuffer buffer, Matrix4f matrix) {
         buffer.putFloat(matrix.m00()).putFloat(matrix.m01()).putFloat(matrix.m02()).putFloat(matrix.m03());
         buffer.putFloat(matrix.m10()).putFloat(matrix.m11()).putFloat(matrix.m12()).putFloat(matrix.m13());
         buffer.putFloat(matrix.m20()).putFloat(matrix.m21()).putFloat(matrix.m22()).putFloat(matrix.m23());
         buffer.putFloat(matrix.m30()).putFloat(matrix.m31()).putFloat(matrix.m32()).putFloat(matrix.m33());
     }
 
-    private static void putColor(ByteBuffer buffer, int color) {
+    static void putColor(ByteBuffer buffer, int color) {
         buffer.putFloat(ColorUtil.redf(color));
         buffer.putFloat(ColorUtil.greenf(color));
         buffer.putFloat(ColorUtil.bluef(color));
@@ -266,32 +235,10 @@ public class MsdfTextRenderPipeline {
         }
     }
 
-    private static void renderGlow(MsdfFont font, int glyphCount) {
-        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
-        RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
-        GpuTextureView colorTexture = framebuffer.getColorTextureView();
-        GpuTextureView depthTexture = framebuffer.getDepthTextureView();
-        if (colorTexture == null || depthTexture == null || font.getTextureView() == null) return;
-        CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
-
-        encoder.writeToBuffer(msdfBuffer.slice(), msdfData);
-        encoder.writeToBuffer(glyphBuffer.slice(), glyphData);
-
-        try (RenderPass pass = encoder.createRenderPass(
-                () -> "MsdfGlow2D",
-                colorTexture,
-                OptionalInt.empty(),
-                null,
-                OptionalDouble.empty())) {
-            pass.setPipeline(glowPipeline);
-            pass.setUniform("MsdfData", msdfBuffer);
-            pass.setUniform("GlyphData", glyphBuffer);
-            pass.bindTexture("Sampler0", font.getTextureView(), sampler);
-            pass.draw(0, glyphCount * 6);
-        }
-    }
 
     public static void shutdown() {
+        MsdfGlowRenderer.shutdown();
+
         if (msdfBuffer != null) {
             msdfBuffer.close();
             msdfBuffer = null;
@@ -308,7 +255,6 @@ public class MsdfTextRenderPipeline {
             MemoryUtil.memFree(glyphData);
             glyphData = null;
         }
-        glowPipeline = null;
         initialized = false;
     }
 }
