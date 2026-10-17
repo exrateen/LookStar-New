@@ -18,7 +18,6 @@ import dev.lookstar.client.util.activity.ActivityTracker;
 import dev.lookstar.client.util.events.EventManager;
 import dev.lookstar.client.util.lang.TranslationManager;
 import dev.lookstar.client.util.music.MusicTracker;
-import dev.lookstar.client.util.player.PlayerToServerUtil;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
 import org.slf4j.Logger;
@@ -70,7 +69,6 @@ public final class LookStarClient implements ClientModInitializer {
         EventManager eventManager = new EventManager();
         IrcManager ircManager = new IrcManager();
         RpcManager rpcManager = new RpcManager();
-        PlayerToServerUtil playerToServerUtil = new PlayerToServerUtil();
         PotionEffectService potionEffectService = new PotionEffectService();
         GifCacheService gifStorageService = new GifCacheService();
         DiscordAvatarService discordAvatarService = new DiscordAvatarService();
@@ -89,7 +87,6 @@ public final class LookStarClient implements ClientModInitializer {
                 friendManager,
                 ircManager,
                 rpcManager,
-                playerToServerUtil,
                 potionEffectService,
                 gifStorageService,
                 discordAvatarService,
@@ -136,7 +133,6 @@ public final class LookStarClient implements ClientModInitializer {
 
         this.services.ircManager().start();
         this.services.rpcManager().start();
-        this.services.playerToServerUtil().connectionToServer(10);
 
         LOGGER.info("{} client initialized", MOD_ID);
     }
@@ -181,9 +177,6 @@ public final class LookStarClient implements ClientModInitializer {
         return services().rpcManager();
     }
 
-    public PlayerToServerUtil getPlayerToServerUtil() {
-        return services().playerToServerUtil();
-    }
 
     public PotionEffectService getPotionEffectService() {
         return services().potionEffectService();
@@ -230,7 +223,6 @@ public final class LookStarClient implements ClientModInitializer {
             FriendManager friendManager,
             IrcManager ircManager,
             RpcManager rpcManager,
-            PlayerToServerUtil playerToServerUtil,
             PotionEffectService potionEffectService,
             GifCacheService gifStorageService,
             DiscordAvatarService discordAvatarService,

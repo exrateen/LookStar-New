@@ -105,6 +105,68 @@ public class MsdfTextRenderer {
         MsdfTextRenderPipeline.drawString(matrix, font, text, x, y, size, color, 0.0f, 0.0f);
     }
 
+    /**
+     * Рендер шрифтов: та же строка, но шейдером с эффектами.
+     *
+     * @param effect настройки раскрытия/растворения/блика/свечения, см. {@link LyricTextEffect}
+     */
+    public static void textFx(GuiGraphics context, MsdfFont font, String text, float x, float y, float size,
+                              int color, LyricTextEffect effect) {
+        textFx(context, font, text, x, y, size, color, effect, false);
+    }
+
+    public static void textFx(GuiGraphics context, MsdfFont font, String text, float x, float y, float size,
+                              int color, LyricTextEffect effect, boolean overrideContext) {
+        if (hasFonts()) {
+            return;
+        }
+
+        if (font == null) {
+            font = MsdfFontRegistry.getDefault();
+        }
+        if (font == null || font.isLoaded() || effect == null) {
+            return;
+        }
+
+        if (overrideContext) {
+            MsdfFont finalFont = font;
+            LyricTextEffect finalEffect = effect;
+            GuiRenderer.addOverrideTask(() -> MsdfTextRenderPipeline.drawString(
+                    GuiRenderer.currentProjection(), finalFont, text, x, y, size, color, 0.0f, 500.0f, finalEffect));
+            return;
+        }
+
+        MsdfTextRenderPipeline.drawString(GuiRenderer.currentProjection(), font, text, x, y, size, color, 0.0f, 0.0f,
+                effect);
+    }
+
+    public static void textFx(GuiGraphics context, String text, float x, float y, float size, int color,
+                              LyricTextEffect effect) {
+        textFx(context, MsdfFontRegistry.getDefault(), text, x, y, size, color, effect, false);
+    }
+
+    public static void textFx(Matrix4f matrix, MsdfFont font, String text, float x, float y, float size, int color,
+                              LyricTextEffect effect) {
+        MsdfTextRenderPipeline.drawString(matrix, font, text, x, y, size, color, 0.0f, 0.0f, effect);
+    }
+
+    public static void textFx(Matrix4f matrix, String text, float x, float y, float size, int color,
+                              LyricTextEffect effect) {
+        textFx(matrix, MsdfFontRegistry.getDefault(), text, x, y, size, color, effect);
+    }
+
+    public static void textColored(Matrix4f matrix, String text, float x, float y, float size, int[] colors) {
+        textColored(matrix, MsdfFontRegistry.getDefault(), text, x, y, size, colors);
+    }
+
+    public static void textColored(Matrix4f matrix, String fontName, String text, float x, float y, float size, int[] colors) {
+        textColored(matrix, MsdfFontRegistry.get(fontName), text, x, y, size, colors);
+    }
+
+    public static void textColored(Matrix4f matrix, MsdfFont font, String text, float x, float y, float size, int[] colors) {
+        MsdfTextRenderPipeline.drawStringColored(matrix, font, text, x, y, size, colors, 0.0f);
+    }
+
     private static void fallbackText(GuiGraphics context, String text, float x, float y, float size, int color) {
         var client = Minecraft.getInstance();
         context.drawString(client.font, text, (int) x, (int) y, color, false);

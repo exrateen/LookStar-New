@@ -14,6 +14,7 @@ import com.mojang.blaze3d.textures.GpuSampler;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lookstar.client.LookStarClient;
+import dev.lookstar.client.render.font.LyricTextEffect;
 import dev.lookstar.client.render.font.MsdfFont;
 import dev.lookstar.client.render.font.MsdfGlyph;
 import dev.lookstar.client.render.shader.LookStarShaders;
@@ -33,8 +34,8 @@ public class MsdfTextRenderPipeline {
     static final int GLYPH_DATA_SIZE = MAX_GLYPHS * 2 * 16;
 
     private static RenderPipeline pipeline;
-    private static GpuBuffer msdfBuffer;
-    private static GpuBuffer glyphBuffer;
+    static GpuBuffer msdfBuffer;
+    static GpuBuffer glyphBuffer;
     static ByteBuffer msdfData;
     static ByteBuffer glyphData;
     private static boolean initialized = false;
@@ -42,6 +43,7 @@ public class MsdfTextRenderPipeline {
     public static void init() {
         if (initialized) {
             MsdfGlowRenderer.init();
+            MsdfLyricsPipeline.init();
             return;
         }
 
@@ -81,9 +83,19 @@ public class MsdfTextRenderPipeline {
 
     public static void drawString(Matrix4f matrix, MsdfFont font, String text, float x, float y, float size,
                                   int color, float rotation, float z) {
+        drawString(matrix, font, text, x, y, size, color, rotation, z, null);
+    }
+
+    /**
+     * Рисует строку. Если передан {@link LyricTextEffect} с включённым эффектом,
+     * используется шейдер рендера шрифтов, иначе — обычный MSDF.
+     */
+    public static void drawString(Matrix4f matrix, MsdfFont font, String text, float x, float y, float size,
+                                  int color, float rotation, float z, LyricTextEffect effect) {
         if (!initialized || font == null || font.isLoaded() || text.isEmpty())
             return;
 
+        boolean fancy = effect != null && effect.enabled;
         float scale = size / font.getEmSize();
         float baseline = y + font.getAscender() * scale;
 
@@ -96,6 +108,11 @@ public class MsdfTextRenderPipeline {
 
         int glyphCount = writeGlyphs(font, text, x, baseline, scale);
         if (glyphCount == 0) return;
+
+        if (fancy) {
+            MsdfLyricsPipeline.render(font, glyphCount, x, font.getStringWidth(text, size), effect);
+            return;
+        }
 
         render(font, glyphCount);
     }
@@ -142,10 +159,10 @@ public class MsdfTextRenderPipeline {
         }
     }
 
-    public static float drawGlyph(Matrix4f matrix, MsdfFont font, MsdfGlyph glyph, float cursorX, float baseline,
-                                  float scale, int color, float rotation, float z) {
+    public static void drawGlyph(Matrix4f matrix, MsdfFont font, MsdfGlyph glyph, float cursorX, float baseline,
+                                 float scale, int color, float rotation, float z) {
         if (!initialized || font == null || glyph == null)
-            return 0;
+            return;
 
         msdfData.clear();
         putMatrix(msdfData, matrix);
@@ -159,7 +176,6 @@ public class MsdfTextRenderPipeline {
         glyphData.flip();
 
         render(font, 1);
-        return glyph.advance() * scale;
     }
 
     static int writeGlyphs(MsdfFont font, String text, float cursorX, float baseline, float scale) {
@@ -238,6 +254,7 @@ public class MsdfTextRenderPipeline {
 
     public static void shutdown() {
         MsdfGlowRenderer.shutdown();
+        MsdfLyricsPipeline.shutdown();
 
         if (msdfBuffer != null) {
             msdfBuffer.close();

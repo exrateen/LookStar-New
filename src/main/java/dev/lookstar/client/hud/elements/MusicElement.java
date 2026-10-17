@@ -300,7 +300,7 @@ public class MusicElement extends HudElement {
         // TITLE + ARTIST
         float tx = cx + cs + 6f;
 
-        MsdfTextRenderer.text(ctx, MsdfTextRenderer.BOLD, cut(title, 17),
+        MsdfTextRenderer.text(ctx, MsdfTextRenderer.BOLD, cut(title, 40),
                 tx, y + 8, 7,
                 ColorUtil.reAlphaInt(HudColors.TEXT, a), false);
 

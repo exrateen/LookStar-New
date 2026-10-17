@@ -25,6 +25,7 @@ public final class LookStarShaders {
     public static final ShaderProgram MENU_RAYS = program("ui/menu_rays/menu_rays");
     public static final ShaderProgram RAY_BACKGROUND = program("ui/ray_background/ray_background");
     public static final ShaderProgram MSDF_TEXT = program("ui/msdf_text/msdf_text");
+    public static final ShaderProgram LYRICS_TEXT = program("ui/msdf_text/lyrics_text");
     public static final Identifier GLOW_FULLSCREEN = id("ui/msdf_text/glow_fullscreen_vertex");
     public static final Identifier GLOW_BLUR = id("ui/msdf_text/glow_blur_fragment");
     public static final Identifier GLOW_COMPOSITE = id("ui/msdf_text/glow_composite_fragment");
@@ -75,6 +76,7 @@ public final class LookStarShaders {
                 MENU_RAYS,
                 RAY_BACKGROUND,
                 MSDF_TEXT,
+                LYRICS_TEXT,
                 ROUNDED_OUTLINE,
                 ROUNDED_RECT,
                 SCANLINES,
