@@ -96,7 +96,7 @@ public final class KawaseBlurPipeline {
         return INSTANCE;
     }
 
-    @SuppressWarnings("AutoCloseableResource")
+    @SuppressWarnings({"AutoCloseableResource", "resource"})
     private void ensureInitialized() {
         if (initialized) return;
 
