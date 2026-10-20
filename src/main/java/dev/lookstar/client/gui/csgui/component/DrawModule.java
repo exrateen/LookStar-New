@@ -17,7 +17,6 @@ import dev.lookstar.client.util.color.ColorUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 
-import java.awt.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -362,8 +361,6 @@ public class DrawModule implements RenderGui {
                 module.toggle();
             } else if (button == 1) {
                 manager.openModuleSettings(module);
-            } else if (button == 2) {
-                // Заготовка под среднюю кнопку мыши (колёсико) для бинда
             }
 
             return;

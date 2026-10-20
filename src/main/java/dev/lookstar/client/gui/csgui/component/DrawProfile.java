@@ -15,7 +15,6 @@ import dev.lookstar.client.util.activity.PlaytimeFormatter;
 import dev.lookstar.client.util.animation.AnimationMath;
 import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.util.lang.TranslationManager;
-import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerSkin;
@@ -389,7 +388,7 @@ public class DrawProfile implements RenderGui {
 
     private int levelOf(long millis) {
         long minutes = Math.max(0L, millis) / 60_000L;
-        if (minutes <= 0L) return 0;
+        if (minutes == 0L) return 0;
         if (minutes < 30L) return 1;
         if (minutes < 90L) return 2;
         if (minutes < 180L) return 3;

@@ -54,7 +54,7 @@ public class FriendCommand extends Command {
                 String name = args[1].trim();
                 String self = selfName();
 
-                if (self != null && name.equalsIgnoreCase(self)) {
+                if (name.equalsIgnoreCase(self)) {
                     error(TranslationManager.translatePresent("lookstar.cmd.friend.self", "§cТы не можешь добавить себя в друзья!"));
                     return;
                 }

@@ -35,7 +35,7 @@ public class LyricsFetcher {
     private static final String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36";
     private static final String LRCLIB_USER_AGENT = "LookStar/2.0 (Minecraft client, lyrics display)";
     private static final long DURATION_TOLERANCE_SECONDS = 7L;
-    private static final Pattern LRC_TIME = Pattern.compile("\\[(\\d+):(\\d{1,2})(?:[.:](\\d{1,3}))?\\]");
+    private static final Pattern LRC_TIME = Pattern.compile("\\[(\\d+):(\\d{1,2})(?:[.:](\\d{1,3}))?]");
 
     private static final long TOTAL_BUDGET_MS = 15_000L;
     private static final long REQUEST_TIMEOUT_S = 5L;

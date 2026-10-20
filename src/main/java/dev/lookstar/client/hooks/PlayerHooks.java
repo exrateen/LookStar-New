@@ -6,7 +6,6 @@ import dev.lookstar.client.event.payload.player.PlayerAttackEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public final class PlayerHooks {

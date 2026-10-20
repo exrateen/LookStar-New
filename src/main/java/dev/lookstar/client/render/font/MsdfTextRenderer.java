@@ -130,9 +130,8 @@ public class MsdfTextRenderer {
 
         if (overrideContext) {
             MsdfFont finalFont = font;
-            LyricTextEffect finalEffect = effect;
             GuiRenderer.addOverrideTask(() -> MsdfTextRenderPipeline.drawString(
-                    GuiRenderer.currentProjection(), finalFont, text, x, y, size, color, 0.0f, 500.0f, finalEffect));
+                    GuiRenderer.currentProjection(), finalFont, text, x, y, size, color, 0.0f, 500.0f, effect));
             return;
         }
 

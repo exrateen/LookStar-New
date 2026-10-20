@@ -11,6 +11,7 @@ import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuSampler;
+import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -171,6 +172,10 @@ public final class MsdfGlowRenderer {
         GpuTextureView screenView = framebuffer.getColorTextureView();
         if (maskView == null || blurView == null || screenView == null) return false;
 
+        GpuTexture maskTexture = maskTarget.getColorTexture();
+
+        if (maskTexture == null) return false;
+
         float pixelsPerGuiUnit = framebuffer.width / (float) GuiRenderer.getFixedScaledWidth();
         float sigmaFramebuffer = Math.max(glowIntensity, 0.01f) * SIGMA_PER_INTENSITY * pixelsPerGuiUnit;
         float rawSigmaTexels = sigmaFramebuffer / 2.0f;
@@ -178,7 +183,6 @@ public final class MsdfGlowRenderer {
         float stepTexels = 1.0f;
         float stepU = stepTexels / targetWidth;
         float stepV = stepTexels / targetHeight;
-        float sigmaTaps = sigmaTexels;
 
         GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
@@ -192,7 +196,7 @@ public final class MsdfGlowRenderer {
 
         encoder.writeToBuffer(msdfBuffer.slice(), MsdfTextRenderPipeline.msdfData);
         encoder.writeToBuffer(glyphBuffer.slice(), MsdfTextRenderPipeline.glyphData);
-        encoder.clearColorTexture(maskTarget.getColorTexture(), 0);
+        encoder.clearColorTexture(maskTexture, 0);
 
         try (RenderPass pass = encoder.createRenderPass(
                 () -> "MsdfGlowMask",
@@ -207,7 +211,7 @@ public final class MsdfGlowRenderer {
             pass.draw(0, glyphCount * 6);
         }
 
-        writeBlurData(encoder, blurHBuffer, stepU, 0.0f, sigmaTaps, glowColor);
+        writeBlurData(encoder, blurHBuffer, stepU, 0.0f, sigmaTexels, glowColor);
         try (RenderPass pass = encoder.createRenderPass(
                 () -> "MsdfGlowBlurH",
                 blurView,
@@ -220,7 +224,7 @@ public final class MsdfGlowRenderer {
             pass.draw(0, 3);
         }
 
-        writeBlurData(encoder, blurVBuffer, 0.0f, stepV, sigmaTaps, glowColor);
+        writeBlurData(encoder, blurVBuffer, 0.0f, stepV, sigmaTexels, glowColor);
         try (RenderPass pass = encoder.createRenderPass(
                 () -> "MsdfGlowBlurV",
                 maskView,

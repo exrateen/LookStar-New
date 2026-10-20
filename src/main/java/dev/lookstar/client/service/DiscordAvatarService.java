@@ -149,11 +149,7 @@ public final class DiscordAvatarService {
             }
         }
 
-        if (lastError == null) {
-            LookStarClient.LOGGER.warn("Discord avatar unavailable (HTTP {})", lastStatus);
-        } else {
-            logFailure(lastError, lastStatus);
-        }
+        logFailure(lastError, lastStatus);
         return false;
     }
 

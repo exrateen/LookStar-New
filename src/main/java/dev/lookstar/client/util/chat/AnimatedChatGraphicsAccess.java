@@ -70,19 +70,19 @@ public final class AnimatedChatGraphicsAccess implements ChatComponent.ChatGraph
     }
 
     @Override
-    public boolean handleMessage(final int y, final float alpha, final FormattedCharSequence text) {
+    public boolean handleMessage(final int y, final float alpha, final @NonNull FormattedCharSequence text) {
         this.applyOffset(this.lineX);
         return this.delegate.handleMessage(y, alpha * this.lineAlphaScale, text);
     }
 
     @Override
-    public void handleTag(final int x1, final int y1, final int x2, final int y2, final float alpha, final GuiMessageTag tag) {
+    public void handleTag(final int x1, final int y1, final int x2, final int y2, final float alpha, final @NonNull GuiMessageTag tag) {
         this.applyOffset(this.lineX);
         this.delegate.handleTag(x1, y1, x2, y2, alpha * this.lineAlphaScale, tag);
     }
 
     @Override
-    public void handleTagIcon(final int x, final int y, final boolean hovered, final GuiMessageTag tag, final GuiMessageTag.Icon icon) {
+    public void handleTagIcon(final int x, final int y, final boolean hovered, final @NonNull GuiMessageTag tag, final GuiMessageTag.@NonNull Icon icon) {
         this.applyOffset(this.lineX);
         this.delegate.handleTagIcon(x, y, hovered, tag, icon);
     }

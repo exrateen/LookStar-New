@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 public final class EventManager {
 
     private static final Pattern NEXT_EVENT_PATTERN = Pattern.compile("(\\d+)\\s*мин\\s*(\\d+)\\s*сек");
-    private static final Pattern EVENT_PATTERN = Pattern.compile("\\[([^\\]]+)]");
+    private static final Pattern EVENT_PATTERN = Pattern.compile("\\[([^]]+)]");
     private static final Pattern COORD_PATTERN = Pattern.compile("(-?\\d+)\\s+(-?\\d+)\\s+(-?\\d+)");
 
     private final List<ActiveEvent> activeEvents = new CopyOnWriteArrayList<>();

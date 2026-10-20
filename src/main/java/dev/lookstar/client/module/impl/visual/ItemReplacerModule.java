@@ -32,8 +32,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.*;
 
 @ModuleMetadata(name = "ItemReplacer", description = "Замена моделей мечей и топоров на кастомные", category = ModuleCategory.VISUAL)

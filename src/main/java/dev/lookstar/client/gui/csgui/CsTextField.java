@@ -205,7 +205,7 @@ public class CsTextField {
 
     private boolean paste() {
         String clipboard = Minecraft.getInstance().keyboardHandler.getClipboard();
-        if (clipboard == null || clipboard.isEmpty()) return true;
+        if (clipboard.isEmpty()) return true;
 
         insert(clipboard);
         return true;
@@ -275,7 +275,7 @@ public class CsTextField {
             char c = raw.charAt(i);
 
             if (c == '\n' || c == '\r' || c == '\t') {
-                if (builder.length() == 0 || builder.charAt(builder.length() - 1) == ' ') continue;
+                if (builder.isEmpty() || builder.charAt(builder.length() - 1) == ' ') continue;
                 c = ' ';
             }
 

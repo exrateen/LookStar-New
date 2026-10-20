@@ -40,12 +40,10 @@ public class CubesRenderer implements TargetESPRenderer {
             float val = 1.2F - 0.5F;
             float sin = (float) (Math.sin(Math.toRadians(i + time)) * width * val);
             float cos = (float) (Math.cos(Math.toRadians(i + time)) * width * val);
-            double x = sin;
-            double z = cos;
             double y = target.getBbHeight() * Math.abs(Math.sin(i));
 
             stack.pushPose();
-            stack.translate(x, y, z);
+            stack.translate(sin, y, cos);
             stack.mulPose(mc.gameRenderer.getMainCamera().rotation());
             float gs = 0.6F * sizeFI;
             stack.scale(gs, gs, gs);
@@ -61,18 +59,16 @@ public class CubesRenderer implements TargetESPRenderer {
             float val = 1.2F - 0.5F;
             float sin = (float) (Math.sin(Math.toRadians(i + time)) * width * val);
             float cos = (float) (Math.cos(Math.toRadians(i + time)) * width * val);
-            double x = sin;
-            double z = cos;
             double y = target.getBbHeight() * Math.abs(Math.sin(i));
 
             Vector3f directionToTarget = new Vector3f(
-                    targetVec.x - (float) x,
+                    targetVec.x - sin,
                     targetVec.y - (float) y,
-                    targetVec.z - (float) z
+                    targetVec.z - cos
             ).normalize();
 
             stack.pushPose();
-            stack.translate(x, y, z);
+            stack.translate(sin, y, cos);
             stack.mulPose(new Quaternionf().rotationTo(new Vector3f(0, 1, 0), directionToTarget));
             Matrix4f m = stack.last().pose();
             float size = 0.06F * sizeFI;

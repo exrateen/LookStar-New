@@ -52,8 +52,5 @@ public class DrawSettings implements RenderGui {
 
     @Override
     public void mouseClicked(float mouseX, float mouseY, int button) {
-        if (!manager.isExtraSelected() || manager.getSelectedExtraIndex() != 3 || button != 0) {
-            return;
-        }
     }
 }

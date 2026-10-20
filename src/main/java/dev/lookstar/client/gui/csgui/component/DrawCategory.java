@@ -85,16 +85,14 @@ public class DrawCategory implements RenderGui {
         return switch (index) {
             case 0 -> 45f;
             case 1 -> 53f;
-            case 2 -> 51f;
-            case 3 -> 51f;
+            case 2, 3 -> 51f;
             default -> 47f;
         };
     }
 
     private float extraNameX(int index) {
         return switch (index) {
-            case 0 -> 45f;
-            case 1 -> 45f;
+            case 0, 1 -> 45f;
             case 2 -> 43f;
             case 3 -> 44f;
             case 4 -> 38f;

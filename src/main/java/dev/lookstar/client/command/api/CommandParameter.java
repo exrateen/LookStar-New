@@ -9,14 +9,12 @@ import java.util.function.Supplier;
  */
 public class CommandParameter {
 
-    private final Command command;
     private final String name;
 
     private boolean noUsage;
     private Supplier<List<String>> suggestions;
 
-    public CommandParameter(String name,Command command) {
-        this.command = command;
+    public CommandParameter(String name, Command command) {
         this.name = name;
 
         command.registerParameter(this);
