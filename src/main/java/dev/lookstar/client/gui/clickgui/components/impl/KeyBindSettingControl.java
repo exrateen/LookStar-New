@@ -29,7 +29,7 @@ public class KeyBindSettingControl extends SettingControl {
         KeyBindSetting s = (KeyBindSetting) setting;
 
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getDisplayName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
 
 
         String keyName = listening ? "..." : s.getKeyName();

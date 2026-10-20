@@ -1,6 +1,7 @@
 package dev.lookstar.client.gui.csgui;
 
 import dev.lookstar.client.gui.csgui.component.*;
+import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.util.animation.Animation;
@@ -19,8 +20,11 @@ public class CsGuiManager {
     private static int selectedExtraIndex = 0;
     private static String searchQuery = "";
 
+    private ClientModule settingsModule;
+
     private final Animation openAnim = new Animation(220, Easing.CUBIC_OUT);
     private final Animation bgAnim = new Animation(450, Easing.SINE_IN_OUT);
+    private final Animation settingsAnim = new Animation(260, Easing.CUBIC_OUT);
 
     public CsGuiManager() {
         init();
@@ -45,7 +49,8 @@ public class CsGuiManager {
         add(new DrawFriends(this));
         add(new DrawWaypoints(this));
         add(new DrawInventory(this));
-        add(new DrawSetting(this));
+        add(new DrawProfile(this));
+        add(new DrawModuleSettings(this));
     }
 
     private void add(RenderGui renderGui) {
@@ -55,6 +60,12 @@ public class CsGuiManager {
 
     public void render(GuiGraphics context, Matrix4f projection, float mouseX, float mouseY, float delta) {
         CsGuiLayout.compute();
+
+        // Панель настроек доиграла своё закрытие — сбрасываем модуль
+        if (settingsModule != null && settingsAnim.isReversed() && (float) settingsAnim.getOutput() <= 0.001f) {
+            settingsModule = null;
+        }
+
         float p = getOpenProgress();
 
         float centerX = CsGuiLayout.x + CsGuiLayout.w / 2f;
@@ -98,6 +109,7 @@ public class CsGuiManager {
     public void onClose() {
         openAnim.reverse();
         bgAnim.reverse();
+        settingsAnim.reverse();
         for (RenderGui gui : renderGuis) {
             gui.onClose();
         }
@@ -113,6 +125,37 @@ public class CsGuiManager {
 
     public boolean isCloseFinished() {
         return openAnim.isReversed() && openAnim.isFinished();
+    }
+
+    /**
+     * Открыть настройки модуля (ПКМ по карточке). Повторный ПКМ по тому же модулю — закрыть.
+     */
+    public void openModuleSettings(ClientModule module) {
+        if (module == null) return;
+        if (settingsModule == module) {
+            if (settingsAnim.isReversed()) settingsAnim.start();
+            else settingsAnim.reverse();
+        } else {
+            settingsModule = module;
+            settingsAnim.start();
+        }
+    }
+
+    public void closeModuleSettings() {
+        settingsAnim.reverse();
+    }
+
+    public ClientModule getSettingsModule() {
+        return settingsModule;
+    }
+
+    /** Прогресс выезда панели настроек: 0 — закрыта, 1 — открыта. */
+    public float getSettingsProgress() {
+        return (float) settingsAnim.getOutput();
+    }
+
+    public boolean isSettingsOpen() {
+        return settingsModule != null && (float) settingsAnim.getOutput() > 0.001f;
     }
 
     public ModuleCategory getSelectedCategory() {

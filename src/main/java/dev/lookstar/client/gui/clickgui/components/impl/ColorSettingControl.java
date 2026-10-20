@@ -33,7 +33,7 @@ public class ColorSettingControl extends SettingControl {
         float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(), null);
 
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getDisplayName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
         float previewX = x + width - 22;
         GuiRenderer.drawRoundedRect(matrix, previewX + 4, y + 3, 10, 10, 3, c.getRGB(), false);
         GuiRenderer.drawOutline(matrix, previewX + 4, y + 3, 10, 10, 3, 1f, 0x40FFFFFF, false);

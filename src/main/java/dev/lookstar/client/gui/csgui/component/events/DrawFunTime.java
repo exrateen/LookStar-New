@@ -11,6 +11,7 @@ import dev.lookstar.client.render.texture.gif.GifTexture;
 import dev.lookstar.client.render.texture.gif.GifTextureStorage;
 import dev.lookstar.client.util.animation.AnimationMath;
 import dev.lookstar.client.util.color.ColorUtil;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.lookstar.client.util.server.funtime.FunTimeApi;
 import dev.lookstar.client.util.server.funtime.FunTimeConnect;
 import net.minecraft.client.gui.GuiGraphics;
@@ -34,7 +35,11 @@ public class DrawFunTime {
     private float targetScrollOffset = 0f;
     private float maxScroll = 0f;
 
-    private static final String[] EVENT_TAB_KEYS = {"Текущие", "Ближайшие", "Шахты"};
+    private static final String[] EVENT_TAB_KEYS = {
+            "lookstar.ft.tab.current",
+            "lookstar.ft.tab.upcoming",
+            "lookstar.ft.tab.mines"
+    };
 
     private static final int EVENT_ACTIVE_COLOR = new Color(28, 26, 27, 255).getRGB();
     private static final int EVENT_INACTIVE_COLOR = new Color(24, 22, 23, 255).getRGB();
@@ -112,12 +117,11 @@ public class DrawFunTime {
             int alpha = (int) (120 + tabAlphas[i] * 135) & 0xFF;
             int color = CsGuiStyle.withAlpha(textColor, alpha);
 
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, EVENT_TAB_KEYS[i], currentX + EVENT_TEXT_X, currentY + EVENT_TEXT_Y, EVENT_TEXT_SIZE, color, false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate(EVENT_TAB_KEYS[i]), currentX + EVENT_TEXT_X, currentY + EVENT_TEXT_Y, EVENT_TEXT_SIZE, color, false);
 
             currentX += EVENT_TAB_WIDTH + EVENT_TAB_GAP;
         }
     }
-
     public void render(GuiGraphics context, Matrix4f projection) {
         FunTimeApi.poll();
 
@@ -165,8 +169,8 @@ public class DrawFunTime {
                 eventsGif.draw(gifX, gifY, gifW, gifH, progress);
             }
 
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "На сервере пока-что нет ивентов :(", listX + 115f, listY + 160f, 8f, CsGuiStyle.withAlpha(textColor, 100), false);
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Подожди немного, скоро начнутся", listX + 122f, listY + 170f, 7f, CsGuiStyle.withAlpha(textColor, 100), false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.events.empty.title"), listX + 115f, listY + 160f, 8f, CsGuiStyle.withAlpha(textColor, 100), false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.events.empty.sub"), listX + 122f, listY + 170f, 7f, CsGuiStyle.withAlpha(textColor, 100), false);
             return;
         }
 
@@ -204,7 +208,7 @@ public class DrawFunTime {
         float buttonY = currentY + EventStyle.JOIN_Y;
 
         GuiRenderer.drawRoundedRect(projection, buttonX, buttonY, EventStyle.JOIN_WIDTH, EventStyle.JOIN_HEIGHT, EventStyle.JOIN_RADIUS, al(EventStyle.JOIN_COLOR), false);
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Join", buttonX + EventStyle.JOIN_TEXT_X, buttonY + EventStyle.JOIN_TEXT_Y, EventStyle.JOIN_TEXT_SIZE, textColor, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.ft.join"), buttonX + EventStyle.JOIN_TEXT_X, buttonY + EventStyle.JOIN_TEXT_Y, EventStyle.JOIN_TEXT_SIZE, textColor, false);
 
         joinButtons.add(new float[]{buttonX, buttonY, EventStyle.JOIN_WIDTH, EventStyle.JOIN_HEIGHT, index});
 

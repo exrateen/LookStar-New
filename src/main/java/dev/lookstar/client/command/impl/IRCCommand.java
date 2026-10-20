@@ -7,6 +7,7 @@ import dev.lookstar.client.command.api.CommandParameter;
 import dev.lookstar.client.irc.IrcManager;
 import dev.lookstar.client.module.impl.client.IrcModule;
 import dev.lookstar.client.service.ClientUserProfile;
+import dev.lookstar.client.util.lang.TranslationManager;
 
 @CommandInfo(name = "irc", description = "IRC управление", syntax = ",irc <message> | ,irc status | ,irc reconnect")
 public class IRCCommand extends Command {
@@ -29,14 +30,14 @@ public class IRCCommand extends Command {
         IrcManager manager = ircManager();
 
         if (module == null || manager == null) {
-            error("IRC компоненты не найдены");
+            error(TranslationManager.translatePresent("lookstar.cmd.irc.not_found", "IRC компоненты не найдены"));
             return;
         }
 
         switch (args[0].toLowerCase()) {
 
             case "status" -> {
-                sendMessage("§bLookStar IRC статус:");
+                sendMessage(TranslationManager.translatePresent("lookstar.cmd.irc.status_header", "§bLookStar IRC статус:"));
                 sendMessage(String.format("§7User: §f%s", ClientUserProfile.getUsername()));
                 sendMessage(String.format("§7Role: §f%s", ClientUserProfile.getUserRole()));
                 sendMessage(String.format("§7Module Enabled: §f%s", module.isState()));
@@ -44,7 +45,7 @@ public class IRCCommand extends Command {
             }
 
             case "reconnect" -> {
-                sendMessage("§eПереподключение фонового IRC сервиса...");
+                sendMessage(TranslationManager.translatePresent("lookstar.cmd.irc.reconnect", "§eПереподключение фонового IRC сервиса..."));
                 manager.stop();
                 manager.start();
             }
@@ -57,14 +58,14 @@ public class IRCCommand extends Command {
 
                 if (wait > 0) {
                     long secs = Math.max(1L, (wait + 999L) / 1000L);
-                    sendMessage("§eIRC: слишком часто, подожди ещё " + secs + " сек.");
+                    sendMessage(TranslationManager.format("lookstar.cmd.irc.cooldown", secs));
                     return;
                 }
 
                 sendMessage(String.format("§7[IRC] %s: %s", ClientUserProfile.getUsername(), text));
 
                 if (!manager.isJoined()) {
-                    sendMessage("§eIRC ещё не подключён — сообщение отправится автоматически после подключения.");
+                    sendMessage(TranslationManager.translatePresent("lookstar.cmd.irc.not_joined", "§eIRC ещё не подключён — сообщение отправится автоматически после подключения."));
                 }
             }
         }

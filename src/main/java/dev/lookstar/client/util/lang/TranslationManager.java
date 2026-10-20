@@ -65,6 +65,7 @@ public final class TranslationManager {
 
         currentLang = lang;
         TRANSLATION_CACHE.clear();
+        LangStorage.save(lang.code);
     }
 
     public static void setLanguage(String lang) {
@@ -80,6 +81,81 @@ public final class TranslationManager {
 
     public static String translate(String key) {
         return translate(key, currentLang);
+    }
+
+    /** Перевод с гарантированным конечным пробелом (файл .lang его обрезает). */
+    public static String translateSpaced(String key, String fallback) {
+        return translatePresent(key, fallback).trim() + " ";
+    }
+
+    /**
+     * Перевод только из текущего языка, без поиска в дефолтном.
+     * Если ключа нет — возвращается fallback. Используется для текстов,
+     * у которых уже есть хорошее значение "по умолчанию" (описания модулей,
+     * названия настроек, значения режимов): RU-текст живёт прямо в коде,
+     * а en_us.lang добавляет только английскую версию.
+     */
+    public static String translatePresent(String key, String fallback) {
+        if (key == null) {
+            return fallback;
+        }
+
+        String value = get(currentLang.code, key);
+        return value != null && !value.isBlank() ? value : fallback;
+    }
+
+    /** Ключ перевода для значения режима/опции: lookstar.value.<текст латиницей>. */
+    public static String valueKey(String value) {
+        if (value == null) {
+            return "lookstar.value.null";
+        }
+        return "lookstar.value." + toAsciiKey(value);
+    }
+
+    /** Ключ перевода для названия настройки: lookstar.setting.<текст латиницей>. */
+    public static String settingKey(String name) {
+        if (name == null) {
+            return "lookstar.setting.null";
+        }
+        return "lookstar.setting." + toAsciiKey(name);
+    }
+
+    /**
+     * Нормализация текста в ASCII-ключ: нижний регистр, кириллица -> латиница,
+     * пробелы в '_'. Алгоритм должен полностью совпадать с трансформацией
+     * ключей в en_us.lang / ru_ru.lang.
+     */
+    public static String toAsciiKey(String text) {
+        String base = text.trim().toLowerCase(Locale.ROOT).replace(' ', '_');
+
+        StringBuilder sb = new StringBuilder(base.length());
+        for (int i = 0; i < base.length(); i++) {
+            int index = RUSSIAN.indexOf(base.charAt(i));
+            sb.append(index >= 0 ? LATIN[index] : String.valueOf(base.charAt(i)));
+        }
+        return sb.toString();
+    }
+
+    /** Русский алфавит в том же порядке, что и LAT IN (33 буквы). */
+    private static final String RUSSIAN = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+    private static final String[] LATIN = {
+            "a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m",
+            "n", "o", "p", "r", "s", "t", "u", "f", "h", "ts", "ch", "sh", "sh",
+            "", "y", "", "e", "yu", "ya"
+    };
+
+    /** Загружает сохранённый в конфиге язык до первого перевода текстов. */
+    public static void loadStoredLanguage() {
+        String code = LangStorage.load();
+        if (code == null) {
+            return;
+        }
+
+        Lang parsed = parseLanguage(code);
+        if (parsed != null && parsed != currentLang) {
+            currentLang = parsed;
+            TRANSLATION_CACHE.clear();
+        }
     }
 
     public static String translate(String key, Lang lang) {
@@ -209,6 +285,9 @@ public final class TranslationManager {
 
         String key = line.substring(0, separator).trim();
         String value = line.substring(separator + 1).trim();
+
+        // \n в значениях файлов — перенос строки (пробелы по краям парсер всё равно съедает)
+        value = value.replace("\\n", "\n");
 
         if (key.isEmpty()) {
             LOGGER.warn("[Lang] Пустой ключ в строке {} в {}", lineNumber, path);

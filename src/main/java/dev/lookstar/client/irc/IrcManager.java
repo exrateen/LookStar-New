@@ -5,6 +5,7 @@ import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.module.impl.client.IrcModule;
 import dev.lookstar.client.service.ClientUserProfile;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -185,7 +186,7 @@ public class IrcManager {
             for (int i = 3; i > 0; i--) {
                 if (!running.get()) return;
                 if (module != null && module.isState()) {
-                    printSystem("Сервер недоступен. Переподключение через " + i + " сек...");
+                    printSystem(TranslationManager.format("lookstar.irc.reconnect", i));
                 }
                 sleep();
             }
@@ -219,7 +220,7 @@ public class IrcManager {
             }
             IrcModule module = LookStarClient.getInstance().getModuleRegistry().getModule(IrcModule.class);
             if (module != null && module.isState()) {
-                printSystem("Подключено к каналу " + CHANNEL);
+                printSystem(TranslationManager.format("lookstar.irc.joined", CHANNEL));
             }
             return;
         }

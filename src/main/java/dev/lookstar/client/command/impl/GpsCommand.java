@@ -5,6 +5,7 @@ import dev.lookstar.client.command.api.Command;
 import dev.lookstar.client.command.api.CommandInfo;
 import dev.lookstar.client.command.api.CommandParameter;
 import dev.lookstar.client.module.impl.visual.WaypointModule;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.world.phys.Vec3;
 
 @CommandInfo(name = "gps", description = "Устанавливает точку назначения с названием", syntax = ",gps <name> <x> <y> <z> | ,gps off")
@@ -18,7 +19,7 @@ public class GpsCommand extends Command {
         WaypointModule gps = LookStarClient.getInstance().getModuleRegistry().getModule(WaypointModule.class);
 
         if (gps == null) {
-            error("Модуль GPS не найден!");
+            error(TranslationManager.translatePresent("lookstar.cmd.gps.module_missing", "Модуль GPS не найден!"));
             return;
         }
 
@@ -26,12 +27,12 @@ public class GpsCommand extends Command {
             gps.targetPos = null;
             gps.targetName = "Target";
 
-            sendMessage("GPS точка §cудалена");
+            sendMessage(TranslationManager.translatePresent("lookstar.cmd.gps.removed", "GPS точка §cудалена"));
             return;
         }
 
         if (args.length < 4) {
-            error("Нужно указать: <название> <x> <y> <z>");
+            error(TranslationManager.translatePresent("lookstar.cmd.gps.args_needed", "Нужно указать: <название> <x> <y> <z>"));
             return;
         }
 
@@ -49,11 +50,11 @@ public class GpsCommand extends Command {
                 gps.setState(true);
             }
 
-            sendMessage(String.format("GPS [§b%s§f] установлен на: §b%.1f %.1f %.1f", name, x, y, z));
-            sendMessage("§eЧтобы выключить, напиши: §f,gps off");
+            sendMessage(TranslationManager.format("lookstar.cmd.gps.set", name, x, y, z));
+            sendMessage(TranslationManager.translatePresent("lookstar.cmd.gps.off_hint", "§eЧтобы выключить, напиши: §f,gps off"));
 
         } catch (NumberFormatException e) {
-            error("Координаты должны быть числами!");
+            error(TranslationManager.translatePresent("lookstar.cmd.gps.not_number", "Координаты должны быть числами!"));
         }
     }
 }

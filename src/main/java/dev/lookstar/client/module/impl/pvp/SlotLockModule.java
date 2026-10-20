@@ -35,6 +35,7 @@ public class SlotLockModule extends ClientModule {
 
         for (int i = 0; i < 9; i++) {
             slots[i] = new BooleanSetting("Слот " + (i + 1), false);
+            slots[i].withTranslationKey("lookstar.setting.slot_" + (i + 1));
             addSettings(slots[i]);
         }
     }

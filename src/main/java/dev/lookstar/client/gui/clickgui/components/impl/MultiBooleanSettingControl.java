@@ -4,6 +4,7 @@ import dev.lookstar.client.gui.clickgui.components.SettingControl;
 import dev.lookstar.client.module.setting.impl.MultiBooleanSetting;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 
@@ -28,13 +29,13 @@ public class MultiBooleanSettingControl extends SettingControl {
         String[] options = s.getOptions();
         boolean[] states = s.getStates();
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getName(), x + 10, y + 4, 8.5f, TEXT_COLOR, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getDisplayName(), x + 10, y + 4, 8.5f, TEXT_COLOR, false);
 
         float sy = y + 20;
         for (int i = 0; i < options.length; i++) {
             boolean active = states[i];
 
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, options[i], x + 18, sy, 7.5f, active ? TEXT_COLOR : TEXT_DIM, false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translatePresent(TranslationManager.valueKey(options[i]), options[i]), x + 18, sy, 7.5f, active ? TEXT_COLOR : TEXT_DIM, false);
 
             float rx = x + width - 18, rs = 7.5f;
             GuiRenderer.drawRoundedRect(matrix, rx, sy, rs, rs, rs / 2f, COLOR_OUTLINE, false);

@@ -7,6 +7,7 @@ import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -84,7 +85,7 @@ public class ItemPickupModule extends ClientModule {
 
         boolean donation = isDonationItem(stack);
 
-        message.append(Component.literal("Вы подобрали ").withStyle(ChatFormatting.GRAY));
+        message.append(Component.literal(TranslationManager.translateSpaced("lookstar.module.itempickup.picked", "Вы подобрали ")).withStyle(ChatFormatting.GRAY));
 
         message.append(Component.literal(stack.getCount() + "x ").withStyle(ChatFormatting.GREEN));
 

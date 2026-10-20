@@ -2,6 +2,7 @@ package dev.lookstar.client.util.server.hollyworld;
 
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.hud.notifications.NotificationType;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.lookstar.client.util.server.ServerMatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -25,9 +26,26 @@ public final class HollyWorldConnect {
 
     private HollyWorldConnect() {}
 
+    /** Постит ERROR-уведомление с общим заголовком «Ошибка» и переводимым текстом. */
+    private static void notify(String ruFallback, String key) {
+        LookStarClient.getInstance().getNotificationManager().post(
+                TranslationManager.translatePresent("lookstar.service.error.title", "Ошибка"),
+                TranslationManager.translatePresent(key, ruFallback),
+                NotificationType.ERROR);
+    }
+
+    /** Постит ERROR-уведомление с общим заголовком «Ошибка» и форматированным текстом. */
+    private static void notify(String ruFallback, Object arg, String key) {
+        LookStarClient.getInstance().getNotificationManager().post(
+                TranslationManager.translatePresent("lookstar.service.error.title", "Ошибка"),
+                TranslationManager.format(key, arg),
+                NotificationType.ERROR);
+    }
+
+
     public static void join(String serverId) {
         if (mc.player == null || mc.gameMode == null) {
-            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Игрок или взаимодействие недоступны", NotificationType.ERROR);
+            notify("Игрок или взаимодействие недоступны", "lookstar.service.hw.player_unavailable");
             return;
         }
 
@@ -35,13 +53,13 @@ public final class HollyWorldConnect {
         boolean isHollyWorld = currentIp.toLowerCase().contains("holyworld") || currentIp.toLowerCase().contains("holly");
 
         if (!isHollyWorld) {
-            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Эта функция доступна только на сервере HollyWorld!", NotificationType.ERROR);
+            notify("Эта функция доступна только на сервере HollyWorld!", "lookstar.service.hw.wrong_server");
             return;
         }
 
         String num = digits(serverId);
         if (num.isEmpty()) {
-            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Не удалось определить номер анархии: " + serverId, NotificationType.ERROR);
+            notify("Не удалось определить номер анархии: %s", serverId, "lookstar.service.hw.anarchy_detect_failed");
             return;
         }
 
@@ -49,7 +67,7 @@ public final class HollyWorldConnect {
         try {
             anarchyNumber = Integer.parseInt(num);
         } catch (NumberFormatException e) {
-            LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Неверный номер анархии: " + num, NotificationType.ERROR);
+            notify("Неверный номер анархии: %s", num, "lookstar.service.hw.anarchy_invalid");
             return;
         }
 
@@ -76,13 +94,14 @@ public final class HollyWorldConnect {
                     join116(anarchyNumber);
                 }
 
-                LookStarClient.getInstance().getNotificationManager().post("HollyWorld", "Подключение к Анархия-" + anarchyNumber, NotificationType.INFO);
+                LookStarClient.getInstance().getNotificationManager().post("HollyWorld",
+                        TranslationManager.format("lookstar.service.hw.connecting", anarchyNumber),
+                        NotificationType.INFO);
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             } catch (Exception e) {
-                LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Сбой автоперехода: " + e.getClass().getSimpleName(), NotificationType.ERROR
-                );
+                notify("Сбой автоперехода: %s", e.getClass().getSimpleName(), "lookstar.service.hw.auto_join_failed");
             }
         });
     }
@@ -129,7 +148,7 @@ public final class HollyWorldConnect {
             }
         }
 
-        LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Армор-стенд (режим " + count + ") не найден в меню", NotificationType.ERROR);
+        notify("Армор-стенд (режим %d) не найден в меню", count, "lookstar.service.hw.armor_stand_not_found");
     }
 
     private static int findArmorStandSlot(int count) {
@@ -159,7 +178,7 @@ public final class HollyWorldConnect {
             }
         }
 
-        LookStarClient.getInstance().getNotificationManager().post("Ошибка", "Голова Анархия-" + anarchyNumber + " не найдена в меню", NotificationType.ERROR);
+        notify("Голова Анархия-%d не найдена в меню", anarchyNumber, "lookstar.service.hw.head_not_found");
     }
 
     private static int findHeadSlot(int anarchyNumber) {

@@ -10,6 +10,7 @@ import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.restriction.ModuleVisibilityRule;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -29,6 +30,10 @@ public class RWJoinerModule extends ClientModule {
 
     private static final String SUCCESS_MESSAGE = "Вход на гриф #%s: успешно";
     private static final String FAILURE_MESSAGE = "Вход на гриф #%s: неудачно";
+
+    private static String localizedMessage(String key, String fallback) {
+        return TranslationManager.translatePresent(key, fallback);
+    }
 
     public final NumberSetting serverNumberSetting = new NumberSetting("Номер грифа", 1, 1, 70);
     private int targetServerNumber;
@@ -100,14 +105,16 @@ public class RWJoinerModule extends ClientModule {
         }
         if (lower.contains("сервер переполнен")) {
             event.cancel();
-            addChatMessage(ChatFormatting.RED, FAILURE_MESSAGE, targetServerNumber);
-            LookStarClient.getInstance().getNotificationManager().post("RWJoiner", String.format(FAILURE_MESSAGE, targetServerNumber), NotificationType.ERROR);
+            addChatMessage(ChatFormatting.RED, localizedMessage("lookstar.module.rwjoiner.join_fail", FAILURE_MESSAGE), targetServerNumber);
+            LookStarClient.getInstance().getNotificationManager().post("RWJoiner",
+                    String.format(localizedMessage("lookstar.module.rwjoiner.join_fail", FAILURE_MESSAGE), targetServerNumber), NotificationType.ERROR);
             onDisable();
             return;
         }
         if (lower.contains("вы успешно") || lower.contains("успешно подключены")) {
-            addChatMessage(ChatFormatting.GREEN, SUCCESS_MESSAGE, targetServerNumber);
-            LookStarClient.getInstance().getNotificationManager().post("RWJoiner", String.format(SUCCESS_MESSAGE, targetServerNumber), NotificationType.ENABLE);
+            addChatMessage(ChatFormatting.GREEN, localizedMessage("lookstar.module.rwjoiner.join_success", SUCCESS_MESSAGE), targetServerNumber);
+            LookStarClient.getInstance().getNotificationManager().post("RWJoiner",
+                    String.format(localizedMessage("lookstar.module.rwjoiner.join_success", SUCCESS_MESSAGE), targetServerNumber), NotificationType.ENABLE);
             onDisable();
         }
     }

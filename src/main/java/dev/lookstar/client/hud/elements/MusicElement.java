@@ -13,6 +13,7 @@ import dev.lookstar.client.util.color.ColorUtil;
 import dev.lookstar.client.util.music.AudioMeter;
 import dev.lookstar.client.util.music.LyricsFetcher;
 import dev.lookstar.client.util.music.MusicTracker;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.redstones.mediaplayerinfo.IMediaSession;
 import dev.redstones.mediaplayerinfo.MediaInfo;
 import net.minecraft.client.gui.GuiGraphics;
@@ -257,7 +258,7 @@ public class MusicElement extends HudElement {
 
         String title = has && media.title() != null
                 ? media.title()
-                : "Ничего не играет";
+                : TranslationManager.translatePresent("lookstar.hud.music.no_track", "Ничего не играет");
 
         String artist = has && media.artist() != null
                 ? media.artist()
@@ -312,11 +313,11 @@ public class MusicElement extends HudElement {
         String lyric = getCurrentLyric(music.getSmoothPositionMs());
 
         if (lyricsLoading) {
-            lyric = "Загрузка текста...";
+            lyric = TranslationManager.translatePresent("lookstar.hud.music.lyrics_loading", "Загрузка текста...");
         }
 
         if (lyric == null || lyric.isBlank()) {
-            lyric = "Текст не найден";
+            lyric = TranslationManager.translatePresent("lookstar.hud.music.lyrics_not_found", "Текст не найден");
         }
 
         MsdfTextRenderer.text(ctx, MsdfTextRenderer.BOLD, lyric,

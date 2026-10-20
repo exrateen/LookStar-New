@@ -2,6 +2,7 @@ package dev.lookstar.client.gui.clickgui.components;
 
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -41,7 +42,7 @@ public class SearchTextField {
         float textY = y + 7;
         float fontSize = 8.0F;
         if (text.isEmpty() && !focused) {
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Search...", textX, textY, fontSize, TEXT_DIM, false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.search.placeholder"), textX, textY, fontSize, TEXT_DIM, false);
         } else {
             int color = focused ? TEXT_COLOR : TEXT_DIM;
             if (RollingTextRenderer.draw(context, text, lastText, lastAnimStart, textX, textY, fontSize, 5.0F, color)) {

@@ -10,6 +10,7 @@ import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.service.ClientUserProfile;
 import dev.lookstar.client.service.DiscordAvatarService;
 import dev.lookstar.client.util.color.ColorUtil;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerSkin;
@@ -64,13 +65,12 @@ public class DrawUserInfo implements RenderGui {
             }
         }
 
-        String  discordName = avatar.getDiscordUsername();
+        String discordName = avatar.getDiscordUsername();
         String displayName = (discordName != null && !discordName.isEmpty()) ? discordName : ClientUserProfile.getUsername();
-
         String role = ClientUserProfile.getUserRole();
 
         drawTwoPartText(context, role + ": ", displayName, x + 30f, y + 8f);
-        drawTwoPartText(context, "Build: ", "26.08.2026", x + 30f, y + 14f);
+        drawTwoPartText(context, TranslationManager.translate("lookstar.userinfo.build") + " ", "26.08.2026", x + 30f, y + 14f);
 
         MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "H", x + 95f, y + 10f, 6.5f, al(CsGuiStyle.COL_DESIGN_LOGO_TEXT), false);
     }

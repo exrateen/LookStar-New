@@ -7,6 +7,7 @@ import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -77,20 +78,19 @@ public class TotemTrackerModule extends ClientModule {
         MutableComponent msg = ChatTextFormatter.getClientPrefix();
 
         if (self) {
-            System.out.println("test");
-            msg.append(Component.literal("Вам ").withStyle(ChatFormatting.GRAY)).append(Component.literal("сбили ").withStyle(ChatFormatting.WHITE));
+            msg.append(Component.literal(TranslationManager.translateSpaced("lookstar.module.totemtracker.you", "Вам ")).withStyle(ChatFormatting.GRAY)).append(Component.literal(TranslationManager.translateSpaced("lookstar.module.totemtracker.popped", "сбили ")).withStyle(ChatFormatting.WHITE));
         } else {
-            String name = player.isInvisible() ? "Кто-то" : player.getGameProfile().name();
-            msg.append(Component.literal(name).withStyle(ChatFormatting.GOLD)).append(Component.literal(" сбил ").withStyle(ChatFormatting.GRAY));
+            String name = player.isInvisible() ? TranslationManager.translatePresent("lookstar.module.totemtracker.someone", "Кто-то") : player.getGameProfile().name();
+            msg.append(Component.literal(name).withStyle(ChatFormatting.GOLD)).append(Component.literal(TranslationManager.translateSpaced("lookstar.module.totemtracker.popped_by", " сбил ")).withStyle(ChatFormatting.GRAY));
         }
 
         if (enchanted) {
-            msg.append(Component.literal("зачарованный ").withStyle(ChatFormatting.LIGHT_PURPLE));
+            msg.append(Component.literal(TranslationManager.translateSpaced("lookstar.module.totemtracker.enchanted", "зачарованный ")).withStyle(ChatFormatting.LIGHT_PURPLE));
         } else {
-            msg.append(Component.literal("обычный ").withStyle(ChatFormatting.YELLOW));
+            msg.append(Component.literal(TranslationManager.translateSpaced("lookstar.module.totemtracker.plain", "обычный ")).withStyle(ChatFormatting.YELLOW));
         }
 
-        msg.append(Component.literal("тотем ").withStyle(ChatFormatting.GRAY)).append(Component.literal("(" + count + ")").withStyle(ChatFormatting.RED));
+        msg.append(Component.literal(TranslationManager.translateSpaced("lookstar.module.totemtracker.totem", "тотем ")).withStyle(ChatFormatting.GRAY)).append(Component.literal("(" + count + ")").withStyle(ChatFormatting.RED));
 
         mc.gui.getChat().addMessage(msg);
     }

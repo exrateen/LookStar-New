@@ -10,9 +10,12 @@ import dev.lookstar.client.render.font.MsdfTextRenderer;
 import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.scissor.ScissorStack;
 import dev.lookstar.client.util.animation.AnimationMath;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
+
+import java.util.function.Supplier;
 
 public class DrawSearch implements RenderGui {
 
@@ -26,7 +29,7 @@ public class DrawSearch implements RenderGui {
     private long lastAnimStart;
     private String lastRenderedQuery = "";
 
-    private static final String PLACEHOLDER = "Search modules";
+    private static final Supplier<String> PLACEHOLDER = () -> TranslationManager.translate("lookstar.search.placeholder");
     private static final float TEXT_X = 31f;
     private static final float TEXT_Y = 10f;
     private static final float TEXT_SIZE = 7.5f;
@@ -92,14 +95,14 @@ public class DrawSearch implements RenderGui {
         if (query.isEmpty() && !focused) {
             placeholderAlpha = AnimationMath.lerp(placeholderAlpha, 1f, 0.1f);
             int color = CsGuiStyle.withAlpha(CsGuiStyle.COL_DESIGN_LOGO_TEXT, placeholderAlpha * manager.getOpenProgress());
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, PLACEHOLDER, textBaseX, textBaseY, TEXT_SIZE, color, false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, PLACEHOLDER.get(), textBaseX, textBaseY, TEXT_SIZE, color, false);
             return;
         }
 
         placeholderAlpha = AnimationMath.lerp(placeholderAlpha, 0f, 0.15f);
         if (placeholderAlpha > 0.01f) {
             int phColor = CsGuiStyle.withAlpha(CsGuiStyle.COL_DESIGN_LOGO_TEXT, placeholderAlpha * manager.getOpenProgress());
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, PLACEHOLDER, textBaseX, textBaseY, TEXT_SIZE, phColor, false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, PLACEHOLDER.get(), textBaseX, textBaseY, TEXT_SIZE, phColor, false);
         }
 
         float textWidth = MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, query, TEXT_SIZE);

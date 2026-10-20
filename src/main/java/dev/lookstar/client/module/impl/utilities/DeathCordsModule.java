@@ -7,6 +7,7 @@ import dev.lookstar.client.module.api.ClientModule;
 import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.network.chat.Component;
@@ -30,7 +31,7 @@ public class DeathCordsModule extends ClientModule {
             int y = (int) mc.player.getY();
             int z = (int) mc.player.getZ();
 
-            MutableComponent message = ChatTextFormatter.getClientPrefix().append(Component.literal("Координаты смерти: ").withStyle(ChatFormatting.YELLOW)).append(Component.literal(x + " " + y + " " + z).withStyle(ChatFormatting.GREEN));
+            MutableComponent message = ChatTextFormatter.getClientPrefix().append(Component.literal(TranslationManager.translateSpaced("lookstar.module.deathcords.coords", "Координаты смерти: ")).withStyle(ChatFormatting.YELLOW)).append(Component.literal(x + " " + y + " " + z).withStyle(ChatFormatting.GREEN));
 
             mc.gui.getChat().addMessage(message);
             death = false;

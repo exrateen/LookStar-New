@@ -8,6 +8,7 @@ import dev.lookstar.client.gui.csgui.RenderGui;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
 import dev.lookstar.client.render.texture.gif.GifTexture;
 import dev.lookstar.client.render.texture.gif.GifTextureStorage;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 
@@ -25,7 +26,8 @@ public class DrawSetting implements RenderGui {
             return;
         }
 
-        float p = manager.getOpenProgress();
+        float p = manager.getOpenProgress() * (1f - manager.getSettingsProgress());
+        if (p <= 0.01f) return;
 
         GifTexture settingGif = LookStarClient.getInstance().getGifStorageService().getGif(GifTextureStorage.SETTING_GIF);
 
@@ -44,8 +46,8 @@ public class DrawSetting implements RenderGui {
         int value = CsGuiStyle.withAlpha(CsGuiStyle.COL_DESIGN_VALUE, p);
         int label = CsGuiStyle.withAlpha(CsGuiStyle.COL_DESIGN_LABEL, p);
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Ничего не открыто", textCenterX - 35f, textStartY, 7.5f, value, false);
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "После того как вы откроете модуль", textCenterX - 52f, textStartY + 14f, 6f, label, false);
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "здесь будут отображаться настройки", textCenterX - 55f, textStartY + 22f, 6f, label, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.settings.empty.title"), textCenterX - 35f, textStartY, 7.5f, value, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.settings.empty.line1"), textCenterX - 52f, textStartY + 14f, 6f, label, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.settings.empty.line2"), textCenterX - 55f, textStartY + 22f, 6f, label, false);
     }
 }

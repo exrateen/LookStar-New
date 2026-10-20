@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.lookstar.client.LookStarClient;
+import dev.lookstar.client.util.lang.TranslationManager;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -96,7 +97,7 @@ public final class HollyWorldApi {
                 if (!el.isJsonObject()) continue;
                 JsonObject ev = el.getAsJsonObject();
 
-                String eventName = "Событие";
+                String eventName = TranslationManager.translatePresent("lookstar.hw.event.default", "Событие");
                 if (ev.has("metadata") && ev.get("metadata").isJsonObject()) {
                     JsonObject meta = ev.getAsJsonObject("metadata");
                     if (meta.has("displayName") && meta.get("displayName").isJsonPrimitive()) {
@@ -107,7 +108,8 @@ public final class HollyWorldApi {
                 }
 
                 String instanceId = ev.has("instanceId") ? ev.get("instanceId").getAsString() : null;
-                rows.add(new String[]{serverRu, eventName, "Идёт", sid, instanceId});
+                rows.add(new String[]{serverRu, eventName,
+                        TranslationManager.translatePresent("lookstar.hw.phase.running", "Идёт"), sid, instanceId});
             }
         }
 

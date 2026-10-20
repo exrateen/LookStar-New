@@ -9,6 +9,7 @@ import dev.lookstar.client.module.setting.impl.KeyBindSetting;
 import dev.lookstar.client.module.setting.impl.ModeSetting;
 import dev.lookstar.client.module.setting.impl.StringSetting;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
@@ -84,10 +85,12 @@ public class CoordSenderModule extends ClientModule {
     }
 
     private void printError() {
-        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix().append(Component.literal("Ошибка: " + "Ник не указан!").withStyle(style -> style.withColor(Color.RED.getRGB()))));
+        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix().append(Component.literal(TranslationManager.translatePresent("lookstar.module.coordsender.error", "Ошибка: Ник не указан!")).withStyle(style -> style.withColor(Color.RED.getRGB()))));
     }
 
     private void printSuccess(String destination) {
-        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix().append(Component.literal("Отправлено в ").withStyle(style -> style.withColor(Color.WHITE.getRGB()))).append(Component.literal(destination).withStyle(style -> style.withColor(new Color(0, 255, 255).getRGB()))));
+        mc.gui.getChat().addMessage(ChatTextFormatter.getClientPrefix()
+                .append(Component.literal(TranslationManager.translateSpaced("lookstar.module.coordsender.sent", "Отправлено в ")).withStyle(style -> style.withColor(Color.WHITE.getRGB())))
+                .append(Component.literal(destination).withStyle(style -> style.withColor(new Color(0, 255, 255).getRGB()))));
     }
 }

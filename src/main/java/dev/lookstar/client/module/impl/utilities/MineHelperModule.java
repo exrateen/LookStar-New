@@ -9,6 +9,7 @@ import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.module.setting.impl.BooleanSetting;
 import dev.lookstar.client.module.setting.impl.NumberSetting;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.BossHealthOverlay;
@@ -179,7 +180,7 @@ public class MineHelperModule extends ClientModule {
         Map<UUID, LerpingBossEvent> map = bossOverlay.events;
 
         MutableComponent titleComponent = Component.literal("")
-                .append(Component.literal("Шахта через ").withStyle(getMineFormatting(mineType)))
+                .append(Component.literal(TranslationManager.translateSpaced("lookstar.module.minehelper.mine_in", "Шахта через ")).withStyle(getMineFormatting(mineType)))
                 .append(Component.literal(mineType).withStyle(getMineFormatting(mineType)))
                 .append(Component.literal(" " + timeStr).withStyle(ChatFormatting.RESET));
 

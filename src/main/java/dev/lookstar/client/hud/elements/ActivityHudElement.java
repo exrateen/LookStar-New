@@ -15,6 +15,7 @@ import dev.lookstar.client.util.activity.ActivityTracker;
 import dev.lookstar.client.util.activity.DailyActivityLog;
 import dev.lookstar.client.util.activity.PlaytimeFormatter;
 import dev.lookstar.client.util.color.ColorUtil;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
@@ -136,26 +137,51 @@ public class ActivityHudElement extends HudElement {
     }
 
     private void buildRows(ActivityTracker tracker) {
+        String noData = TranslationManager.translatePresent("lookstar.hud.activity.no_data", "нет данных");
+
         if (showTodayLaunches.isEnabled()) {
             DailyActivityLog today = tracker.getToday();
             boolean measured = today.hasLaunchData();
-            rows.add(new Row("Запуски: сегодня", measured ? String.valueOf(today.launchCount()) : "нет данных", measured ? null : SESSION_OFF));
+            rows.add(new Row(
+                    TranslationManager.translatePresent("lookstar.hud.activity.launches_today", "Запуски: сегодня"),
+                    measured ? String.valueOf(today.launchCount()) : noData,
+                    measured ? null : SESSION_OFF));
         }
         if (showTotalLaunches.isEnabled()) {
             String total = String.valueOf(tracker.getTotalLaunchCount());
-            rows.add(new Row("Запуски: всего", total, null));
+            rows.add(new Row(
+                    TranslationManager.translatePresent("lookstar.hud.activity.launches_total", "Запуски: всего"),
+                    total,
+                    null));
         }
         if (showTodayPlaytime.isEnabled()) {
-            rows.add(new Row("Плейтайм: сегодня", PlaytimeFormatter.toHoursAndMinutes(tracker.getTodayPlayedMillis()), null));
+            rows.add(new Row(
+                    TranslationManager.translatePresent("lookstar.hud.activity.playtime_today", "Плейтайм: сегодня"),
+                    PlaytimeFormatter.toHoursAndMinutes(tracker.getTodayPlayedMillis()),
+                    null));
         }
         if (showTotalPlaytime.isEnabled()) {
-            rows.add(new Row("Плейтайм: всего", tracker.getFormattedTotalPlaytime(), null));
+            rows.add(new Row(
+                    TranslationManager.translatePresent("lookstar.hud.activity.playtime_total", "Плейтайм: всего"),
+                    tracker.getFormattedTotalPlaytime(),
+                    null));
         }
         if (showSession.isEnabled()) {
-            rows.add(tracker.isSessionRunning() ? new Row("Сессия", PlaytimeFormatter.toHoursAndMinutes(tracker.getTodayPlayedMillis()), SESSION_ON) : new Row("Сессия", "нет данных", null));
+            rows.add(tracker.isSessionRunning()
+                    ? new Row(
+                            TranslationManager.translatePresent("lookstar.hud.activity.session", "Сессия"),
+                            PlaytimeFormatter.toHoursAndMinutes(tracker.getTodayPlayedMillis()),
+                            SESSION_ON)
+                    : new Row(
+                            TranslationManager.translatePresent("lookstar.hud.activity.session", "Сессия"),
+                            noData,
+                            null));
         }
         if (showDays.isEnabled()) {
-            rows.add(new Row("Дней в логе", String.valueOf(tracker.getTrackedDayCount()), null));
+            rows.add(new Row(
+                    TranslationManager.translatePresent("lookstar.hud.activity.days_in_log", "Дней в логе"),
+                    String.valueOf(tracker.getTrackedDayCount()),
+                    null));
         }
     }
 

@@ -361,7 +361,7 @@ public class DrawModule implements RenderGui {
             if (button == 0) {
                 module.toggle();
             } else if (button == 1) {
-                // Заготовка под открытие настроек модуля (правая кнопка мыши)
+                manager.openModuleSettings(module);
             } else if (button == 2) {
                 // Заготовка под среднюю кнопку мыши (колёсико) для бинда
             }

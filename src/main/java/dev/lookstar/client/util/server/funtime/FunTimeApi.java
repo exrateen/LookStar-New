@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.lookstar.client.LookStarClient;
+import dev.lookstar.client.util.lang.TranslationManager;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -102,7 +103,8 @@ public final class FunTimeApi {
         }
         for (String[] r : startedRows.values()) {
             if (!have.add(rowKey(r))) continue;
-            out.add(new String[]{r[0], r[1], "Лутается", r.length > 3 ? r[3] : null, null});
+            out.add(new String[]{r[0], r[1], TranslationManager.translatePresent("lookstar.ft.phase.looting", "Лутается"),
+                    r.length > 3 ? r[3] : null, null});
         }
         return filterSort(out);
     }
@@ -286,13 +288,17 @@ public final class FunTimeApi {
     }
 
     private static String phaseName(String phase) {
-        if (phase == null) return "Неизвестно";
+        if (phase == null) return translatePhase("Неизвестно", "lookstar.ft.phase.unknown");
         return switch (phase.toUpperCase()) {
-            case "LOOTING" -> "Лутается";
-            case "RUNNING" -> "Идёт";
-            case "OPENED" -> "Открыт";
-            default -> "Неизвестно";
+            case "LOOTING" -> translatePhase("Лутается", "lookstar.ft.phase.looting");
+            case "RUNNING" -> translatePhase("Идёт", "lookstar.ft.phase.running");
+            case "OPENED" -> translatePhase("Открыт", "lookstar.ft.phase.opened");
+            default -> translatePhase("Неизвестно", "lookstar.ft.phase.unknown");
         };
+    }
+
+    private static String translatePhase(String ruFallback, String key) {
+        return TranslationManager.translatePresent(key, ruFallback);
     }
 
     private static boolean isLive(String phase) {
@@ -303,15 +309,17 @@ public final class FunTimeApi {
     private static String eventName(JsonObject e) {
         String id = str(e, "id");
         String eventName = switch (id == null ? "" : id) {
-            case "airdrop"     -> "Аирдроп";
-            case "meteor_rain" -> "Метеоритный дождь";
-            case "myst_beacon" -> "Мистический маяк";
-            case "beacon"      -> "Маяк";
-            case "vulkan"      -> "Вулкан";
-            case "geyser"      -> "Гейзер";
-            case "deathchest"  -> "Сундук смерти";
-            case "hellm"       -> "Адская шахта";
-            default -> "user".equalsIgnoreCase(str(e, "event-type")) ? "Игрок" : "Событие";
+            case "airdrop"     -> TranslationManager.translatePresent("lookstar.ft.event.airdrop", "Аирдроп");
+            case "meteor_rain" -> TranslationManager.translatePresent("lookstar.ft.event.meteor_rain", "Метеоритный дождь");
+            case "myst_beacon" -> TranslationManager.translatePresent("lookstar.ft.event.myst_beacon", "Мистический маяк");
+            case "beacon"      -> TranslationManager.translatePresent("lookstar.ft.event.beacon", "Маяк");
+            case "vulkan"      -> TranslationManager.translatePresent("lookstar.ft.event.vulkan", "Вулкан");
+            case "geyser"      -> TranslationManager.translatePresent("lookstar.ft.event.geyser", "Гейзер");
+            case "deathchest"  -> TranslationManager.translatePresent("lookstar.ft.event.deathchest", "Сундук смерти");
+            case "hellm"       -> TranslationManager.translatePresent("lookstar.ft.event.hellm", "Адская шахта");
+            // «Игрок» оставлен без перевода: литерал участвует в сравнении (findServer).
+            default -> "user".equalsIgnoreCase(str(e, "event-type")) ? "Игрок"
+                    : TranslationManager.translatePresent("lookstar.ft.event.default", "Событие");
         };
         String loot = str(e, "loot");
         if (loot != null && !loot.isBlank() && !loot.equalsIgnoreCase("null")) eventName += " - " + loot;
@@ -347,17 +355,17 @@ public final class FunTimeApi {
 
     private static String formatMineName(String rarity, String nextRarity) {
         String r = switch (rarity == null ? "" : rarity.toLowerCase()) {
-            case "mythical"  -> "Мифическая";
-            case "legendary" -> "Легендарная";
-            default -> "Обычная";
+            case "mythical"  -> TranslationManager.translatePresent("lookstar.ft.mine.mythical", "Мифическая");
+            case "legendary" -> TranslationManager.translatePresent("lookstar.ft.mine.legendary", "Легендарная");
+            default -> TranslationManager.translatePresent("lookstar.ft.mine.common", "Обычная");
         };
         String nr = switch (nextRarity == null ? "" : nextRarity.toLowerCase()) {
-            case "mythical"  -> "Мифическая";
-            case "legendary" -> "Легендарная";
+            case "mythical"  -> TranslationManager.translatePresent("lookstar.ft.mine.mythical", "Мифическая");
+            case "legendary" -> TranslationManager.translatePresent("lookstar.ft.mine.legendary", "Легендарная");
             default -> "";
         };
-        if (nr.isEmpty()) return "Шахта (" + r + ")";
-        return "Шахта (" + r + ") -> " + nr;
+        if (nr.isEmpty()) return TranslationManager.format("lookstar.ft.mine.name", r);
+        return TranslationManager.format("lookstar.ft.mine.name_next", r, nr);
     }
 
     private static String serverRu(String id) {

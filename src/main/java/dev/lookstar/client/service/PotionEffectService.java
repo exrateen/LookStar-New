@@ -2,6 +2,7 @@ package dev.lookstar.client.service;
 
 import dev.lookstar.client.event.SubscribeEvent;
 import dev.lookstar.client.event.payload.game.ClientTickEvent;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
@@ -33,14 +34,18 @@ public class PotionEffectService {
 
     public PotionEffectService() {
         this.groups = Arrays.asList(
-                new PotionGroup("Зелье Радиации", Arrays.asList(new EffectRequirement(MobEffects.POISON, 1), new EffectRequirement(MobEffects.SLOWNESS, 2)), MobEffects.POISON, true),
-                new PotionGroup("Снотворное", Arrays.asList(new EffectRequirement(MobEffects.WEAKNESS, 1), new EffectRequirement(MobEffects.WITHER, 2)), MobEffects.WITHER, true),
-                new PotionGroup("Хлопушка", List.of(new EffectRequirement(MobEffects.SPEED, 4)), MobEffects.SPEED, false),
-                new PotionGroup("Святая вода", Arrays.asList(new EffectRequirement(MobEffects.REGENERATION, 2, 400), new EffectRequirement(MobEffects.INVISIBILITY, 2)), MobEffects.REGENERATION, false),
-                new PotionGroup("Зелье гнева", Arrays.asList(new EffectRequirement(MobEffects.STRENGTH, 5), new EffectRequirement(MobEffects.SLOWNESS, 4)), MobEffects.STRENGTH, false),
-                new PotionGroup("Зелье Палладина", List.of(new EffectRequirement(MobEffects.HEALTH_BOOST, 2)), MobEffects.HEALTH_BOOST, false),
-                new PotionGroup("Зелье Ассасина", Arrays.asList(new EffectRequirement(MobEffects.STRENGTH, 4), new EffectRequirement(MobEffects.SPEED, 3)), MobEffects.STRENGTH, false)
+                new PotionGroup(potionName("Зелье Радиации", "lookstar.service.potion.radiation"), Arrays.asList(new EffectRequirement(MobEffects.POISON, 1), new EffectRequirement(MobEffects.SLOWNESS, 2)), MobEffects.POISON, true),
+                new PotionGroup(potionName("Снотворное", "lookstar.service.potion.sleeping"), Arrays.asList(new EffectRequirement(MobEffects.WEAKNESS, 1), new EffectRequirement(MobEffects.WITHER, 2)), MobEffects.WITHER, true),
+                new PotionGroup(potionName("Хлопушка", "lookstar.service.potion.clapper"), List.of(new EffectRequirement(MobEffects.SPEED, 4)), MobEffects.SPEED, false),
+                new PotionGroup(potionName("Святая вода", "lookstar.service.potion.holy_water"), Arrays.asList(new EffectRequirement(MobEffects.REGENERATION, 2, 400), new EffectRequirement(MobEffects.INVISIBILITY, 2)), MobEffects.REGENERATION, false),
+                new PotionGroup(potionName("Зелье гнева", "lookstar.service.potion.rage"), Arrays.asList(new EffectRequirement(MobEffects.STRENGTH, 5), new EffectRequirement(MobEffects.SLOWNESS, 4)), MobEffects.STRENGTH, false),
+                new PotionGroup(potionName("Зелье Палладина", "lookstar.service.potion.palladin"), List.of(new EffectRequirement(MobEffects.HEALTH_BOOST, 2)), MobEffects.HEALTH_BOOST, false),
+                new PotionGroup(potionName("Зелье Ассасина", "lookstar.service.potion.assassin"), Arrays.asList(new EffectRequirement(MobEffects.STRENGTH, 4), new EffectRequirement(MobEffects.SPEED, 3)), MobEffects.STRENGTH, false)
         );
+    }
+
+    private static String potionName(String ruFallback, String key) {
+        return TranslationManager.translatePresent(key, ruFallback);
     }
 
     @SubscribeEvent
@@ -208,7 +213,7 @@ public class PotionEffectService {
             this.remainingTicks = remainingTicks;
             this.isBad = isBad;
             this.formattedTime = formatSeconds(remainingTicks / 20);
-            this.description = name + " закончится через: " + this.formattedTime;
+            this.description = TranslationManager.format("lookstar.service.potion.desc", name, this.formattedTime);
         }
 
         public PotionEffectInfo(String name, Holder<MobEffect> effect, int remainingTicks, boolean isBad) {
@@ -219,7 +224,7 @@ public class PotionEffectService {
             this.remainingTicks = remainingTicks;
             this.isBad = isBad;
             this.formattedTime = formatSeconds(remainingTicks / 20);
-            this.description = name + " закончится через: " + this.formattedTime;
+            this.description = TranslationManager.format("lookstar.service.potion.desc", name, this.formattedTime);
         }
 
         private static String formatSeconds(int seconds) {

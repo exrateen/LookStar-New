@@ -1,6 +1,7 @@
 package dev.lookstar.client.service;
 
 import dev.lookstar.client.module.impl.pvp.TrapCooldownsModule;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -17,7 +18,6 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.UUID;
 
 public class TrapCooldownTracker {
@@ -236,27 +236,27 @@ public class TrapCooldownTracker {
 
 
     public enum TrapType {
-        NORMAL(15000, "§a▶ §7Трапка (FT): §f%dс", ChatFormatting.RED, TimerKind.TRAP),
-        DRAGON(30000, "§d▶ §7Драконья (FT): §f%dс", ChatFormatting.LIGHT_PURPLE, TimerKind.TRAP),
-        EXPLOSIVE(10000, "§9▶ §7Взрывная (FT): §f%dс", ChatFormatting.BLUE, TimerKind.TRAP),
-        HOLYWORLD(10000, "§5▶ §7Трапка (HW): §f%dс", ChatFormatting.DARK_PURPLE, TimerKind.TRAP),
-        PLAST_NORMAL(20000, "§6▶ §7Пласт: §f%dс", ChatFormatting.GOLD, TimerKind.PLAST_NORMAL),
-        PLAST_LONG(60000, "§6▶ §7Пласт (60с): §f%dс", ChatFormatting.GOLD, TimerKind.PLAST_LONG);
+        NORMAL(15000, "lookstar.service.cooldown.trap_ft", ChatFormatting.RED, TimerKind.TRAP),
+        DRAGON(30000, "lookstar.service.cooldown.dragon_ft", ChatFormatting.LIGHT_PURPLE, TimerKind.TRAP),
+        EXPLOSIVE(10000, "lookstar.service.cooldown.explosive_ft", ChatFormatting.BLUE, TimerKind.TRAP),
+        HOLYWORLD(10000, "lookstar.service.cooldown.trap_hw", ChatFormatting.DARK_PURPLE, TimerKind.TRAP),
+        PLAST_NORMAL(20000, "lookstar.service.cooldown.plast", ChatFormatting.GOLD, TimerKind.PLAST_NORMAL),
+        PLAST_LONG(60000, "lookstar.service.cooldown.plast_long", ChatFormatting.GOLD, TimerKind.PLAST_LONG);
 
         public final long dur;
-        final String msg;
+        final String key;
         public final ChatFormatting bar;
         public final TimerKind kind;
 
-        TrapType(long d, String m, ChatFormatting bar, TimerKind kind) {
+        TrapType(long d, String key, ChatFormatting bar, TimerKind kind) {
             this.dur = d;
-            this.msg = m;
+            this.key = key;
             this.bar = bar;
             this.kind = kind;
         }
 
         public String format(int sec) {
-            return String.format(Locale.ROOT, msg, sec);
+            return TranslationManager.format(key, sec);
         }
     }
 

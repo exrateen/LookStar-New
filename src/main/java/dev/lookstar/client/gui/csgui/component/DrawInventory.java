@@ -5,6 +5,7 @@ import dev.lookstar.client.gui.csgui.CsGuiManager;
 import dev.lookstar.client.gui.csgui.CsGuiStyle;
 import dev.lookstar.client.gui.csgui.RenderGui;
 import dev.lookstar.client.render.font.MsdfTextRenderer;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 
@@ -29,7 +30,6 @@ public class DrawInventory implements RenderGui {
         float x = CsGuiLayout.x + 130f;
         float y = CsGuiLayout.y + 150f;
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Inventory", x, y, 10, value, false);
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "раздел в разработке", x, y + 14f, 6f, label, false);
-    }
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.page.inventory"), x, y, 10, value, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.place.development"), x, y + 14f, 6f, label, false);    }
 }

@@ -26,7 +26,7 @@ public class BooleanSettingControl extends SettingControl {
     public void draw(GuiGraphics context, Matrix4f matrix, int mouseX, int mouseY) {
         BooleanSetting s = (BooleanSetting) setting;
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getDisplayName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
 
         float size = 10;
         float cx = x + width - 18;

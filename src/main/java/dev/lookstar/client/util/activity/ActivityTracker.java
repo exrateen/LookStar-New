@@ -212,6 +212,39 @@ public final class ActivityTracker implements AutoCloseable {
         return PlaytimeFormatter.toHoursAndMinutes(getTotalPlayedMillis());
     }
 
+    /**
+     * Ключ (ISO-дата) самого раннего дня в логе — день первого запуска клиента.
+     * Если данных ещё нет, возвращает сегодняшний день.
+     */
+    public String getFirstSeenDayKey() {
+        synchronized (sessionLock) {
+            if (activity.isEmpty()) {
+                return dayKeyOf(System.currentTimeMillis());
+            }
+            String earliest = null;
+            for (String key : activity.keySet()) {
+                if (earliest == null || key.compareTo(earliest) < 0) {
+                    earliest = key;
+                }
+            }
+            return earliest;
+        }
+    }
+
+    /** Наигранное время за конкретный день. Для сегодняшнего дня учитывает текущую сессию. */
+    public long getPlayedMillisOn(LocalDate day) {
+        long millis = getDay(day.format(DAY_FORMAT)).totalPlayedMillis();
+        if (day.equals(LocalDate.now(ZONE))) {
+            millis += currentSessionMillis();
+        }
+        return millis;
+    }
+
+    /** Количество запусков за конкретный день. */
+    public int getLaunchCountOn(LocalDate day) {
+        return getDay(day.format(DAY_FORMAT)).launchCount();
+    }
+
     @Override
     public void close() {
         endSession();

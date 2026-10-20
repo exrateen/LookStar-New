@@ -10,6 +10,7 @@ import dev.lookstar.client.render.scissor.ScissorStack;
 import dev.lookstar.client.render.texture.gif.GifTexture;
 import dev.lookstar.client.render.texture.gif.GifTextureStorage;
 import dev.lookstar.client.util.animation.AnimationMath;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.lookstar.client.util.server.hollyworld.HollyWorldApi;
 import dev.lookstar.client.util.server.hollyworld.HollyWorldConnect;
 import net.minecraft.client.gui.GuiGraphics;
@@ -108,8 +109,8 @@ public class DrawHollyWorld {
                 eventsGif.draw(gifX, gifY, gifW, gifH, progress);
             }
 
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "На сервере пока-что нет ивентов :(", listX + 115f, listY + 160f, 8f, CsGuiStyle.withAlpha(textColor, 100), false);
-            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Подожди немного, скоро начнутся", listX + 122f, listY + 170f, 7f, CsGuiStyle.withAlpha(textColor, 100), false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.events.empty.title"), listX + 115f, listY + 160f, 8f, CsGuiStyle.withAlpha(textColor, 100), false);
+            MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.events.empty.sub"), listX + 122f, listY + 170f, 7f, CsGuiStyle.withAlpha(textColor, 100), false);
             return;
         }
 
@@ -148,7 +149,7 @@ public class DrawHollyWorld {
         float buttonY = currentY + EventStyle.JOIN_Y;
 
         GuiRenderer.drawRoundedRect(projection, buttonX, buttonY, EventStyle.JOIN_WIDTH, EventStyle.JOIN_HEIGHT, EventStyle.JOIN_RADIUS, al(EventStyle.JOIN_COLOR), false);
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "Join", buttonX + EventStyle.JOIN_TEXT_X, buttonY + EventStyle.JOIN_TEXT_Y, EventStyle.JOIN_TEXT_SIZE, textColor, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.ft.join"), buttonX + EventStyle.JOIN_TEXT_X, buttonY + EventStyle.JOIN_TEXT_Y, EventStyle.JOIN_TEXT_SIZE, textColor, false);
 
         joinButtons.add(new float[]{buttonX, buttonY, EventStyle.JOIN_WIDTH, EventStyle.JOIN_HEIGHT, index});
 

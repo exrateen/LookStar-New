@@ -56,12 +56,18 @@ public class RoundedOutlinePipeline {
         }
     }
 
-    public static void draw(Matrix4f matrix, float x, float y, float width, float height, float tl, float tr, float br, float bl, float thickness, float z, int... colors) {
+    public static void draw(Matrix4f matrix, float x, float y, float width, float height,
+                            float tl, float tr, float br, float bl,
+                            float thickness, float z, int... colors) {
         if (pipeline == null) {
             init();
         }
         if (pipeline == null || uniformBuffer == null || dataBuffer == null)
             return;
+
+        RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
+        GpuTextureView colorTexture = framebuffer.getColorTextureView();
+        if (colorTexture == null) return;
 
         int[] finalColors = normalizeColors(colors);
 
@@ -77,7 +83,7 @@ public class RoundedOutlinePipeline {
         buffer.putFloat(tr).putFloat(br).putFloat(tl).putFloat(bl);
         buffer.putFloat(thickness);
         buffer.putFloat(z);
-        buffer.putFloat(0).putFloat(0);
+        buffer.putFloat(framebuffer.width).putFloat(framebuffer.height); // _pad = размер фреймбуфера в пикселях
 
         buffer.position(112);
         for (int i = 0; i < 9; i++) {
@@ -91,10 +97,6 @@ public class RoundedOutlinePipeline {
 
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         encoder.writeToBuffer(uniformBuffer.slice(), buffer);
-
-        RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
-        GpuTextureView colorTexture = framebuffer.getColorTextureView();
-        if (colorTexture == null) return;
 
         try (RenderPass pass = encoder.createRenderPass(
                 () -> "Outline2D",

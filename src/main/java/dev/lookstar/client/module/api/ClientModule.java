@@ -4,6 +4,7 @@ import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.module.restriction.ModuleVisibilityRule;
 import dev.lookstar.client.module.setting.ModuleSetting;
 import dev.lookstar.client.module.setting.impl.KeyBindSetting;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -86,7 +87,13 @@ public abstract class ClientModule {
     }
 
     public String getDesc() {
-        return this.desc;
+        // Описания переводимы через en_us.lang / ru_ru.lang (ключ lookstar.module.<имя>.desc),
+        // при отсутствии ключа показывается текст из аннотации модуля
+        return TranslationManager.translatePresent(descKey(), this.desc);
+    }
+
+    private String descKey() {
+        return "lookstar.module." + TranslationManager.toAsciiKey(this.name) + ".desc";
     }
 
     public ModuleCategory getCategory() {

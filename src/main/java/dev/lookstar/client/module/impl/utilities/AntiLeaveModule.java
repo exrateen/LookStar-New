@@ -8,6 +8,7 @@ import dev.lookstar.client.module.api.ModuleCategory;
 import dev.lookstar.client.module.api.ModuleMetadata;
 import dev.lookstar.client.service.CombatStateService;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.network.chat.Component;
 
@@ -77,8 +78,9 @@ public class AntiLeaveModule extends ClientModule {
                 }
             }
         },
-                Component.literal("§c§lВНИМАНИЕ! §r§7(AntiLeave)"),
-                Component.literal("§fВы находитесь в §cрежиме боя§f.\n§7Использование команд или выход может привести к потере вещей.\n\n§fВы уверены?"),
+                Component.literal("§c§l" + TranslationManager.translatePresent("lookstar.module.antileave.warning", "ВНИМАНИЕ!") + " §r§7(AntiLeave)"),
+                Component.literal(String.format(TranslationManager.translatePresent("lookstar.module.antileave.confirm",
+                        "§fВы находитесь в §cрежиме боя§f.\n§7Использование команд или выход может привести к потере вещей.\n\n§fВы уверены?"))),
                 Component.translatable("gui.yes"),
                 Component.translatable("gui.no"));
 

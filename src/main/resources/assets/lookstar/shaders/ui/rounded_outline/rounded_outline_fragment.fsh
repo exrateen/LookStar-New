@@ -11,7 +11,10 @@ layout (std140) uniform Uniforms {
 };
 
 in vec2 vUV;
-in vec2 vSize;
+flat in vec2 vPixSize;
+flat in vec4 vRadiiPx;
+flat in float vThickPx;
+flat in float vAlphaMul;
 
 out vec4 fragColor;
 
@@ -53,17 +56,17 @@ vec4 sampleColor(vec2 uv) {
 }
 
 void main() {
-    vec2 pixelPos = vUV * vSize;
-    vec2 center = vSize * 0.5;
+    vec2 pixelPos = vUV * vPixSize;
+    vec2 center = vPixSize * 0.5;
 
-    float dist = sdRoundedBox(pixelPos - center, center, uRadii);
-    float edge = fwidth(dist);
+    float dist = sdRoundedBox(pixelPos - center, center, vRadiiPx);
+    const float edge = 0.5;   // полпикселя
 
-    float d2 = abs(dist + uThickness * 0.5) - uThickness * 0.5;
+    float d2 = abs(dist + vThickPx * 0.5) - vThickPx * 0.5;
     float alpha = 1.0 - smoothstep(-edge, edge, d2);
 
     if (alpha <= 0.0) discard;
 
     vec4 color = sampleColor(vUV);
-    fragColor = vec4(color.rgb, color.a * alpha);
+    fragColor = vec4(color.rgb, color.a * alpha * vAlphaMul);
 }

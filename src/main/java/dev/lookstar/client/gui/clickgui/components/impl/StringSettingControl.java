@@ -40,7 +40,7 @@ public class StringSettingControl extends SettingControl {
         StringSetting s = (StringSetting) setting;
         String currentText = s.getText();
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getDisplayName(), x + 10, y + 2, 8.5f, TEXT_COLOR, false);
 
         GuiRenderer.drawRoundedRect(matrix, x + 10, y + 14, width - 20, 14, 4, SETTING_BG, false);
 

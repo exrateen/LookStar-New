@@ -46,7 +46,7 @@ public class NumberSettingControl extends SettingControl {
         }
         float progress = (float) ((current - s.getMin()) / (s.getMax() - s.getMin()));
 
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getName(), x + 10, y + 4, 8.5f, TEXT_COLOR, false);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, s.getDisplayName(), x + 10, y + 4, 8.5f, TEXT_COLOR, false);
         MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, valueText, x + width - 30, y + 4, 8.5f, TEXT_DIM, false);
 
         GuiRenderer.drawRoundedRect(matrix, barX, barY, barW, 2.5f, 1.25f, COLOR_OUTLINE, false);

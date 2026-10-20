@@ -5,6 +5,7 @@ import dev.lookstar.client.command.api.Command;
 import dev.lookstar.client.command.api.CommandInfo;
 import dev.lookstar.client.command.api.CommandParameter;
 import dev.lookstar.client.config.ConfigManager;
+import dev.lookstar.client.util.lang.TranslationManager;
 
 import java.util.List;
 
@@ -26,39 +27,39 @@ public class ConfigCommand extends Command {
         switch (action) {
             case "save" -> {
                 if (args.length < 2) {
-                    error("Укажите название для сохранения!");
+                    error(TranslationManager.translatePresent("lookstar.cmd.config.save_name_needed", "Укажите название для сохранения!"));
                     return;
                 }
                 String name = args[1];
                 configManager.saveConfig(name);
-                sendMessage("Конфиг §f" + name + " §7успешно §aсохранен§7.");
+                sendMessage(TranslationManager.format("lookstar.cmd.config.saved", name));
             }
             case "load" -> {
                 if (args.length < 2) {
-                    error("Укажите название конфига!");
+                    error(TranslationManager.translatePresent("lookstar.cmd.config.load_name_needed", "Укажите название конфига!"));
                     return;
                 }
                 String name = args[1];
                 if (!configManager.getAvailableConfigs().contains(name)) {
-                    error("Конфиг '" + name + "' не найден!");
+                    error(TranslationManager.format("lookstar.cmd.config.not_found", name));
                     return;
                 }
                 configManager.loadConfig(name);
-                sendMessage("Конфиг §f" + name + " §7успешно §bзагружен§7.");
+                sendMessage(TranslationManager.format("lookstar.cmd.config.loaded", name));
             }
             case "list" -> {
                 List<String> configs = configManager.getAvailableConfigs();
                 if (configs.isEmpty()) {
-                    sendMessage("§cСписок конфигов пуст.");
+                    sendMessage(TranslationManager.translatePresent("lookstar.cmd.config.list_empty", "§cСписок конфигов пуст."));
                 } else {
-                    sendMessage("Доступные конфиги: §f" + String.join(", ", configs));
+                    sendMessage(TranslationManager.format("lookstar.cmd.config.list", String.join(", ", configs)));
                 }
             }
             case "open" -> {
                 configManager.openConfigFolder();
-                sendMessage("§7Папка с конфигами §eоткрыта§7.");
+                sendMessage(TranslationManager.translatePresent("lookstar.cmd.config.opened", "§7Папка с конфигами §eоткрыта§7."));
             }
-            default -> error("Неизвестное действие. Использование: " + getSyntax());
+            default -> error(TranslationManager.format("lookstar.cmd.config.unknown_action", getSyntax()));
         }
     }
 }

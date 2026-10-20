@@ -105,7 +105,6 @@ public final class LookStarClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-
         if (services != null) {
             throw new IllegalStateException("LookStar client services are already initialized");
         }
@@ -116,10 +115,12 @@ public final class LookStarClient implements ClientModInitializer {
 
         this.services.gifStorageService().preloadGifs();
 
-        // One launch per client start. Must happen before the shutdown hook below,
-        // otherwise endSession() has nothing to flush.
+        // Один запуск за старт клиента. Должно произойти до shutdown hook'a ниже,
+        // иначе endSession() нечего будет записать.
         this.services.activityTracker().startSession();
 
+        // Выбранный язык храним в LookStar/language.txt и поднимаем до первых переводов
+        TranslationManager.loadStoredLanguage();
         TranslationManager.preloadAll();
 
 

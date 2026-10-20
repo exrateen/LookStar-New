@@ -2,6 +2,7 @@ package dev.lookstar.client.util.server.funtime;
 
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.hud.notifications.NotificationType;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.lookstar.client.util.server.ServerMatcher;
 import net.minecraft.client.Minecraft;
 
@@ -14,7 +15,9 @@ public final class FunTimeConnect {
     private FunTimeConnect() {}
 
     public static void join(String serverId) {
-        join(serverId, "Ошибка", "Эта функция доступна только на сервере FunTime!");
+        join(serverId,
+                TranslationManager.translatePresent("lookstar.service.error.title", "Ошибка"),
+                TranslationManager.translatePresent("lookstar.service.ft.wrong_server", "Эта функция доступна только на сервере FunTime!"));
     }
 
     public static void join(String serverId, String title, String message) {

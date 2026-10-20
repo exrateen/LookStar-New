@@ -4,6 +4,7 @@ import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.command.api.Command;
 import dev.lookstar.client.command.api.CommandInfo;
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.lookstar.client.util.runtime.AnnotatedComponentLoader;
 
 import java.util.Arrays;
@@ -35,7 +36,7 @@ public class CommandRegistry {
             try {
                 command.executeCommand(args);
             } catch (Exception e) {
-                command.error("Использование: " + command.getSyntax());
+                command.error(TranslationManager.format("lookstar.cmd.usage", command.getSyntax()));
             }
             return true;
         }

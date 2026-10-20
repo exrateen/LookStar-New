@@ -4,6 +4,7 @@ import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.command.api.Command;
 import dev.lookstar.client.command.api.CommandInfo;
 import dev.lookstar.client.command.api.CommandParameter;
+import dev.lookstar.client.util.lang.TranslationManager;
 
 import java.util.List;
 import java.util.Objects;
@@ -46,7 +47,7 @@ public class FriendCommand extends Command {
 
             case "add" -> {
                 if (args.length < 2) {
-                    error("Использование: .friend add <name>");
+                    error(TranslationManager.format("lookstar.cmd.usage", ".friend add <name>"));
                     return;
                 }
 
@@ -54,45 +55,45 @@ public class FriendCommand extends Command {
                 String self = selfName();
 
                 if (self != null && name.equalsIgnoreCase(self)) {
-                    error("§cТы не можешь добавить себя в друзья!");
+                    error(TranslationManager.translatePresent("lookstar.cmd.friend.self", "§cТы не можешь добавить себя в друзья!"));
                     return;
                 }
 
                 if (fm.isFriend(name)) {
-                    error("§e" + name + " §7уже находится в списке друзей!");
+                    error(TranslationManager.format("lookstar.cmd.friend.already", name));
                     return;
                 }
 
                 fm.addFriend(name);
-                sendMessage("Добавлен в друзья: §b" + name);
+                sendMessage(TranslationManager.format("lookstar.cmd.friend.added", name));
             }
 
             case "del" -> {
                 if (args.length < 2) {
-                    error("Использование: .friend del <name>");
+                    error(TranslationManager.format("lookstar.cmd.usage", ".friend del <name>"));
                     return;
                 }
 
                 String name = args[1].trim();
 
                 if (!fm.removeFriend(name)) {
-                    error("§cНик §f" + name + " §cне найден в списке друзей!");
+                    error(TranslationManager.format("lookstar.cmd.friend.not_found", name));
                     return;
                 }
 
-                sendMessage("Удалён из друзей: §c" + name);
+                sendMessage(TranslationManager.format("lookstar.cmd.friend.removed", name));
             }
 
             case "list" -> {
-                sendMessage("§bДрузья:");
+                sendMessage(TranslationManager.translatePresent("lookstar.cmd.friend.list_header", "§bДрузья:"));
 
                 if (fm.getFriends().isEmpty()) {
-                    sendMessage("§7(пусто)");
+                    sendMessage(TranslationManager.translatePresent("lookstar.cmd.friend.list_empty", "§7(пусто)"));
                     return;
                 }
 
                 for (String name : fm.getFriends()) {
-                    sendMessage("§7- §f" + name);
+                    sendMessage(TranslationManager.format("lookstar.cmd.friend.list_item", name));
                 }
             }
 

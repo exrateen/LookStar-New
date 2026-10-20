@@ -1,6 +1,7 @@
 package dev.lookstar.client.command.api;
 
 import dev.lookstar.client.util.chat.ChatTextFormatter;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
@@ -30,7 +31,7 @@ public abstract class Command {
 
     public void executeCommand(String[] args) {
         if (args.length == 0 && !allowEmptyArgs()) {
-            error("Использование: " + getSyntax());
+            error(TranslationManager.format("lookstar.cmd.usage", getSyntax()));
             return;
         }
 

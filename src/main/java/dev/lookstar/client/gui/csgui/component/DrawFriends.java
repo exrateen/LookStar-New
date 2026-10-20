@@ -12,6 +12,7 @@ import dev.lookstar.client.render.gui.GuiRenderer;
 import dev.lookstar.client.render.scissor.ScissorStack;
 import dev.lookstar.client.util.animation.AnimationMath;
 import dev.lookstar.client.util.color.ColorUtil;
+import dev.lookstar.client.util.lang.TranslationManager;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
@@ -347,8 +348,8 @@ public class DrawFriends implements RenderGui {
         GuiRenderer.drawRoundedRect(projection, x, y, ADD_BTN_W, FIELD_H, ROW_RADIUS, al(bg), false);
         GuiRenderer.drawOutline(projection, x, y, ADD_BTN_W, FIELD_H, ROW_RADIUS, 1f, al(CsGuiStyle.COL_DESIGN_OUTLINE), false);
 
-        float textW = MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, "add", TEXT_SIZE);
-        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, "add", x + (ADD_BTN_W / 2f) - (textW / 2f), y + 6f, TEXT_SIZE, al(color), false);
+        float textW = MsdfTextRenderer.width(MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.friends.add"), TEXT_SIZE);
+        MsdfTextRenderer.text(context, MsdfTextRenderer.ROUNDBOLD, TranslationManager.translate("lookstar.friends.add"), x + (ADD_BTN_W / 2f) - (textW / 2f), y + 6f, TEXT_SIZE, al(color), false);
     }
 
     private void renderInfo(GuiGraphics context, Matrix4f projection) {

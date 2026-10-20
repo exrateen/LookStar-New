@@ -3,6 +3,7 @@ package dev.lookstar.client.util.music;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.lookstar.client.LookStarClient;
 import dev.lookstar.client.util.color.ColorUtil;
+import dev.lookstar.client.util.lang.TranslationManager;
 import dev.redstones.mediaplayerinfo.IMediaSession;
 import dev.redstones.mediaplayerinfo.MediaInfo;
 import dev.redstones.mediaplayerinfo.MediaPlayerInfo;
@@ -138,8 +139,8 @@ public class MusicTracker {
                     mc.execute(() -> {
                         if (mc.player != null) {
                             mc.player.displayClientMessage(
-                                    Component.literal("Музыка не показывается: зависла служба Windows NPSMSvc. "
-                                            + "Лечится перезагрузкой ПК."),
+                                    Component.literal(TranslationManager.translatePresent("lookstar.service.music.os_error",
+                                            "Музыка не показывается: зависла служба Windows NPSMSvc. Лечится перезагрузкой ПК.")),
                                     false);
                         }
                     });
