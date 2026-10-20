@@ -86,12 +86,10 @@ public class ColorSettingControl extends SettingControl {
             float horizontal = Math.clamp((mouseX - pX) / pW, 0, 1);
 
             if (draggingSB) {
-                float sat = horizontal;
                 float bri = 1f - Math.clamp((mouseY - pY) / pH, 0, 1);
-                s.setColor(copyAlpha(Color.getHSBColor(hsb[0], sat, bri), c.getAlpha()));
+                s.setColor(copyAlpha(Color.getHSBColor(hsb[0], horizontal, bri), c.getAlpha()));
             } else if (draggingHue) {
-                float hue = horizontal;
-                s.setColor(copyAlpha(Color.getHSBColor(hue, hsb[1], hsb[2]), c.getAlpha()));
+                s.setColor(copyAlpha(Color.getHSBColor(horizontal, hsb[1], hsb[2]), c.getAlpha()));
             } else if (draggingAlpha) {
                 int nextAlpha = (int) (horizontal * 255);
                 s.setColor(new Color(c.getRed(), c.getGreen(), c.getBlue(), nextAlpha));

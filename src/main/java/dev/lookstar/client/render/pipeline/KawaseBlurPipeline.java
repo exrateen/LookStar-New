@@ -114,12 +114,7 @@ public final class KawaseBlurPipeline {
 
         this.passUniformBuffers = new GpuBuffer[MAX_PASSES];
         for (int i = 0; i < MAX_PASSES; i++) {
-            final int idx = i;
-            passUniformBuffers[i] = RenderSystem.getDevice().createBuffer(
-                    () -> "lookstar:kawase_uniform_" + idx,
-                    GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
-                    UNIFORM_DATA_SIZE
-            );
+            passUniformBuffers[i] = createUniformBuffer(i);
         }
 
         this.downTextures = new GpuTexture[MAX_ITERATIONS];
@@ -132,6 +127,14 @@ public final class KawaseBlurPipeline {
         this.upHeights = new int[MAX_ITERATIONS];
 
         initialized = true;
+    }
+
+    private GpuBuffer createUniformBuffer(int index) {
+        return RenderSystem.getDevice().createBuffer(
+                () -> "lookstar:kawase_uniform_" + index,
+                GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
+                UNIFORM_DATA_SIZE
+        );
     }
 
     private void ensureFramebuffers(int width, int height) {

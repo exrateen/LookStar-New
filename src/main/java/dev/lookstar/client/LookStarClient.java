@@ -129,9 +129,6 @@ public final class LookStarClient implements ClientModInitializer {
             this.services.activityTracker().close();
             this.services.musicTracker().shutdown();
         }));
-//        Runtime.getRuntime().addShutdownHook(new Thread(() -> this.services.activityTracker().close()));
-
-
         this.services.ircManager().start();
         this.services.rpcManager().start();
 

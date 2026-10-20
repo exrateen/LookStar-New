@@ -13,7 +13,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-public final class ActivityTracker implements AutoCloseable {
+public final class ActivityTracker {
 
     private static final DateTimeFormatter DAY_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
     private static final ZoneId ZONE = ZoneId.systemDefault();
@@ -245,7 +245,6 @@ public final class ActivityTracker implements AutoCloseable {
         return getDay(day.format(DAY_FORMAT)).launchCount();
     }
 
-    @Override
     public void close() {
         endSession();
     }

@@ -7,13 +7,11 @@ public class WindowsMediaSession
 implements IMediaSession {
     private final MediaInfo media;
     private final String owner;
-    private final int index;
     public static int cycle = -1;
 
     public WindowsMediaSession(MediaInfo media, String owner, int index) {
         this.media = media;
         this.owner = owner;
-        this.index = index;
     }
 
     @Override

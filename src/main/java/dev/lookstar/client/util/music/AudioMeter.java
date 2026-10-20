@@ -54,6 +54,7 @@ public final class AudioMeter {
         thread.start();
     }
 
+    @SuppressWarnings("BusyWait")
     private static void run() {
         try {
             Ole32.INSTANCE.CoInitializeEx(null, Ole32.COINIT_MULTITHREADED);

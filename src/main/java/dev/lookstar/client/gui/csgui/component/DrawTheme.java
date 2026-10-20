@@ -382,12 +382,10 @@ public class DrawTheme implements RenderGui {
         float horizontal = Math.clamp((mouseX - pX) / pW, 0, 1);
 
         if (draggingSB) {
-            float sat = horizontal;
             float bri = 1f - Math.clamp((mouseY - pY) / pH, 0, 1);
-            customColors[customElement] = copyAlpha(Color.getHSBColor(hsb[0], sat, bri), c.getAlpha()).getRGB();
+            customColors[customElement] = copyAlpha(Color.getHSBColor(hsb[0], horizontal, bri), c.getAlpha()).getRGB();
         } else if (draggingHue) {
-            float hue = horizontal;
-            customColors[customElement] = copyAlpha(Color.getHSBColor(hue, hsb[1], hsb[2]), c.getAlpha()).getRGB();
+            customColors[customElement] = copyAlpha(Color.getHSBColor(horizontal, hsb[1], hsb[2]), c.getAlpha()).getRGB();
         } else if (draggingAlpha || draggingSBAlpha) {
             int nextAlpha = (int) (horizontal * 255);
             customColors[customElement] = ColorUtil.withAlpha(customColors[customElement], nextAlpha);

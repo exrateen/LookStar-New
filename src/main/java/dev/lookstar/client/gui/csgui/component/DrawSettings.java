@@ -49,8 +49,4 @@ public class DrawSettings implements RenderGui {
         GuiRenderer.drawRoundedRect(projection, rectX, rectY, rectWidth, rectHeight, 5f, al(CsGuiStyle.COL_DESIGN_BG), false);
         GuiRenderer.drawOutline(projection, rectX, rectY, rectWidth, rectHeight, 5f, 1.0f, CsGuiStyle.COL_DESIGN_OUTLINE, false);
     }
-
-    @Override
-    public void mouseClicked(float mouseX, float mouseY, int button) {
-    }
 }
