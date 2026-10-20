@@ -5,19 +5,10 @@ import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
 import org.joml.Matrix3x2f;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
 
-/**
- * Обёртка над {@link ChatComponent.ChatGraphicsAccess}, которая позволяет двигать и делать прозрачными
- * отдельные строки чата, а также смещать весь блок чата целиком.
- * <p>
- * Смещение строки применяется через повторный {@code updatePose}, потому что ванильная реализация
- * кеширует матрицу в {@code parameters} один раз перед отрисовкой всех строк.
- * <p>
- * В режиме {@link #setTextOnly(boolean) «только текст»} подложка строки остаётся на месте и не
- * меняет прозрачность — двигается и проявляется только сам текст вместе с индикатором тега.
- */
 public final class AnimatedChatGraphicsAccess implements ChatComponent.ChatGraphicsAccess {
 
     private final ChatComponent.ChatGraphicsAccess delegate;
@@ -46,10 +37,7 @@ public final class AnimatedChatGraphicsAccess implements ChatComponent.ChatGraph
         this.lineAlphaScale = alphaScale;
     }
 
-    /**
-     * Если включено, смещение и прозрачность применяются только к тексту строки, а её подложка
-     * рисуется как обычно.
-     */
+
     public void setTextOnly(final boolean textOnly) {
         this.textOnly = textOnly;
     }
@@ -60,9 +48,7 @@ public final class AnimatedChatGraphicsAccess implements ChatComponent.ChatGraph
     }
 
     @Override
-    public void updatePose(final Consumer<Matrix3x2f> consumer) {
-        // Ванильный render вызывает updatePose ровно один раз за кадр и задаёт базовую матрицу,
-        // поэтому с этого момента смещение строки снова считается от нуля.
+    public void updatePose(final @NonNull Consumer<Matrix3x2f> consumer) {
         this.appliedX = 0.0F;
 
         this.delegate.updatePose(matrix -> {
@@ -101,11 +87,6 @@ public final class AnimatedChatGraphicsAccess implements ChatComponent.ChatGraph
         this.delegate.handleTagIcon(x, y, hovered, tag, icon);
     }
 
-    /**
-     * Смещение задаётся дельтой относительно уже применённого: матрица {@code graphics.pose()}
-     * общая для всех строк и не сбрасывается между ними и между проходами, поэтому простое
-     * {@code translate(lineX)} накапливалось бы и уводило вместе с новой строкой все строки выше.
-     */
     private void applyOffset(final float target) {
         float delta = target - this.appliedX;
 

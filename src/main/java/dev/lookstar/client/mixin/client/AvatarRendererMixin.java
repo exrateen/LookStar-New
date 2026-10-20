@@ -1,7 +1,6 @@
 package dev.lookstar.client.mixin.client;
 
-import dev.lookstar.client.module.impl.visual.playerhat.HaloFeatureRenderer;
-import dev.lookstar.client.module.impl.visual.playerhat.PlayerHatFeatureRenderer;
+import dev.lookstar.client.hooks.AvatarRendererHooks;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -13,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
- 
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin extends LivingEntityRenderer<AbstractClientPlayer, AvatarRenderState, PlayerModel> {
 
@@ -23,7 +21,6 @@ public abstract class AvatarRendererMixin extends LivingEntityRenderer<AbstractC
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void onInit(EntityRendererProvider.Context ctx, boolean slim, CallbackInfo ci) {
-        this.addLayer(new PlayerHatFeatureRenderer(this));
-        this.addLayer(new HaloFeatureRenderer(this));
+        AvatarRendererHooks.constructorEnd(this, this::addLayer);
     }
 }
